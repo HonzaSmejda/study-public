@@ -3,6 +3,34 @@
 (function () {
   "use strict";
   var D = window.LIT;
+
+  /* ---------- rozsah: jen kapitoly z D.kapitoly ---------- */
+  (function () {
+    var kap = D.kapitoly || D.obdobi.map(function (o) { return { obdobi: o.id }; });
+    var vyrazenaObdobi = D.obdobi.filter(function (o) { return !kap.some(function (k) { return k.obdobi === o.id; }); }).map(function (o) { return o.nazev; });
+    D.obdobi = kap.map(function (k) {
+      var o = D.obdobi.filter(function (x) { return x.id === k.obdobi; })[0], n = {};
+      for (var x in o) n[x] = o[x];
+      n.kapitola = k.nazev || o.nazev;
+      if (k.kratce) n.kratceKapitoly = k.kratce;
+      n.jenAutori = k.autori || null;
+      return n;
+    });
+    var autori = {};
+    Object.keys(D.autori).forEach(function (id) {
+      var a = D.autori[id], o = D.obdobi.filter(function (x) { return x.id === a.obdobi; })[0];
+      if (o && (!o.jenAutori || o.jenAutori.indexOf(id) >= 0)) autori[id] = a;
+    });
+    D.autori = autori;
+    var temata = {};
+    Object.keys(D.temata).forEach(function (t) { var o = D.obdobi.filter(function (x) { return x.id === D.temata[t].obdobi; })[0]; if (o && !o.jenAutori) temata[t] = D.temata[t]; });
+    D.temata = temata;
+    var cviceni = {};
+    Object.keys(D.cviceni).forEach(function (id) { if (autori[id]) cviceni[id] = D.cviceni[id]; });
+    D.cviceni = cviceni;
+    D.citaty = D.citaty.filter(function (c) { return autori[c.autor]; });
+    D.vyrazenaObdobi = vyrazenaObdobi;
+  })();
   var app = document.getElementById("app");
   var KLIC = "aprendo-literatura-v1";
 
@@ -20,6 +48,10 @@
   /* ---------- uložený postup ---------- */
   var S = { a: {}, chyby: [] };
   try { var ulozeno = JSON.parse(localStorage.getItem(KLIC)); if (ulozeno && ulozeno.a) S = ulozeno; if (!S.chyby) S.chyby = []; } catch (e) { /* bez úložiště to funguje taky */ }
+  S.chyby = S.chyby.filter(function (c) {
+    if (c.autor && !D.autori[c.autor]) return false;
+    return [].concat(c.spravne).every(function (x) { return D.vyrazenaObdobi.indexOf(x) < 0; });
+  });
   function uloz() { try { localStorage.setItem(KLIC, JSON.stringify(S)); } catch (e) { /* nic */ } }
   function stavAutora(id) { return S.a[id] || (S.a[id] = { kroky: {}, umim: false }); }
   function kroky(id) { return D.cviceni[id] ? 4 : 2; }
@@ -265,7 +297,7 @@
     D.obdobi.forEach(function (o, i) {
       var vpravo = o.od - OD > sirka * 0.55;
       h += '<a class="osa-pruh" href="#/obdobi/' + o.id + '" style="top:' + (4 + i * 36) + "px;left:" + x(o.od) + ";width:calc(" + x(o.do) + " - " + x(o.od) + ")" +
-        (vpravo ? ";justify-content:flex-end;overflow:visible" : "") + '"><span' + (vpravo ? ' style="position:absolute;right:8px"' : "") + ">" + esc(o.nazev) + "</span></a>";
+        (vpravo ? ";justify-content:flex-end;overflow:visible" : "") + '"><span' + (vpravo ? ' style="position:absolute;right:8px"' : "") + ">" + esc(o.kapitola === o.nazev ? o.nazev : o.nazev + ": " + o.kapitola) + "</span></a>";
     });
     var kotvy = [[1620, "Bílá hora 1620"], [1789, "revoluce 1789"]];
     kotvy.forEach(function (k) { h += '<span class="osa-kotva" style="left:' + x(k[0]) + '" title="' + esc(k[1]) + '"></span>'; });
@@ -276,12 +308,12 @@
   }
 
   function domu() {
-    var h = "<h1>Literatura</h1><p class=\"veta\">Od baroka po preromantismus. Jen klikání, nic se nepíše.</p>";
+    var h = "<h1>Literatura</h1><p class=\"veta\">" + esc(D.obdobi.map(function (o, i) { var t = o.kapitola === o.nazev ? o.nazev.toLowerCase() : o.kapitola; return (i && i === D.obdobi.length - 1 ? "a " : "") + t; }).join(", ").replace(", a ", " a ")) + ". Jen klikání, nic se nepíše.</p>";
     h += osa();
-    h += "<h2>Období</h2><ul class=\"karty\">";
+    h += "<h2>Kapitoly</h2><ul class=\"karty\">";
     D.obdobi.forEach(function (o) {
       var ids = autoriObdobi(o.id), umim = ids.filter(function (x) { return S.a[x] && S.a[x].umim; }).length;
-      h += '<li><a class="karta" href="#/obdobi/' + o.id + '"><div class="radek"><strong>' + esc(o.nazev) + '</strong><span class="mala">' + esc(o.roky) + '</span></div><span class="mala">' + esc(o.kratce) + " · umím " + umim + " z " + ids.length + "</span></a></li>";
+      h += '<li><a class="karta" href="#/obdobi/' + o.id + '"><div class="radek"><strong>' + esc(o.kapitola) + '</strong><span class="mala">' + esc(o.kapitola === o.nazev ? o.roky : o.nazev) + '</span></div><span class="mala">' + esc(o.kratceKapitoly || o.kratce) + " · umím " + umim + " z " + ids.length + "</span></a></li>";
     });
     h += "</ul><h2>Procvičování</h2><div class=\"mrizka2 vic\">";
     h += '<a class="tl hlavni" href="#/procvicovani/michane">Míchané</a>';
@@ -298,11 +330,15 @@
 
   function strankaObdobi(oid) {
     var o = obdobi(oid); if (!o) return domu();
-    var h = '<a class="zpet" href="#/">← Časová osa</a><p class="stitek">' + esc(o.roky) + "</p><h1>" + esc(o.nazev) + '</h1><p class="veta">' + esc(o.kratce) + "</p>";
-    h += '<a class="tl hlavni siroke" href="#/procvicovani/obdobi-' + oid + '">Procvičit celé období</a>';
-    h += '<h2>Doba a kontext</h2><div class="blok"><ul class="body">' + o.kontext.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
-    h += '<h2>Znaky</h2><div class="blok"><ul class="body">' + o.znaky.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
-    h += "<h2>Autoři</h2>";
+    var jinyNazev = o.kapitola !== o.nazev;
+    var h = '<a class="zpet" href="#/">← Časová osa</a><p class="stitek">' + esc((jinyNazev ? o.nazev + " · " : "") + o.roky) + "</p><h1>" + esc(o.kapitola) + '</h1><p class="veta">' + esc(o.kratceKapitoly || o.kratce) + "</p>";
+    h += '<a class="tl hlavni siroke" href="#/procvicovani/obdobi-' + oid + '">Procvičit ' + (jinyNazev ? "kapitolu" : "celé období") + "</a>";
+    if (jinyNazev) h += '<p class="mala">Z období ' + esc(o.nazev.toLowerCase()) + " se učíš jen Komenského. Doba a znaky období jsou níž jako pozadí.</p>";
+    var hk = '';
+    hk += '<h2>' + (jinyNazev ? esc(o.nazev) + ": doba a kontext" : "Doba a kontext") + '</h2><div class="blok"><ul class="body">' + o.kontext.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
+    hk += '<h2>' + (jinyNazev ? "Znaky: " + esc(o.nazev.toLowerCase()) : "Znaky") + '</h2><div class="blok"><ul class="body">' + o.znaky.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul></div>";
+    var ha = '';
+    ha += "<h2>" + (autoriObdobi(oid).length > 1 ? "Autoři" : "Lekce") + "</h2>";
     var ids = autoriObdobi(oid);
     var skupiny = {};
     ids.forEach(function (id) { var a = autor(id), s = a.skupina ? a.zeme + ": " + a.skupina : a.zeme; (skupiny[s] = skupiny[s] || []).push(id); });
@@ -311,13 +347,14 @@
       return hy - hx;
     });
     poradi.forEach(function (s) {
-      h += "<h3>" + esc(s) + '</h3><ul class="karty">';
+      ha += "<h3>" + esc(s) + '</h3><ul class="karty">';
       skupiny[s].sort(function (x, y) { return (autor(y).hlavni ? 1 : 0) - (autor(x).hlavni ? 1 : 0); }).forEach(function (id) {
         var a = autor(id);
-        h += '<li><a class="karta" href="#/autor/' + id + '/1"><div class="radek"><strong>' + esc(a.jmeno) + (a.hlavni ? '<span class="hlavni-autor">sešit</span>' : "") + "</strong>" + stitekStavu(id) + '</div><span class="mala">' + esc(a.kratce) + "</span></a></li>";
+        ha += '<li><a class="karta" href="#/autor/' + id + '/1"><div class="radek"><strong>' + esc(a.jmeno) + (a.hlavni ? '<span class="hlavni-autor">sešit</span>' : "") + "</strong>" + stitekStavu(id) + '</div><span class="mala">' + esc(a.kratce) + "</span></a></li>";
       });
-      h += "</ul>";
+      ha += "</ul>";
     });
+    h += jinyNazev ? ha + hk : hk + ha;
     Object.keys(D.temata).forEach(function (tid) {
       var t = D.temata[tid]; if (t.obdobi !== oid) return;
       h += "<h3>" + esc(t.nazev) + '</h3><div class="blok"><ul class="body">' + t.body.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div>";
@@ -328,7 +365,7 @@
   function hlavickaAutora(id, krok) {
     var a = autor(id), o = obdobi(a.obdobi), n = kroky(id), st = stavAutora(id);
     var nazvy = n === 4 ? ["Seznam se", "Doplň", "Poznej", "Rozbor"] : ["Seznam se", "Procvič"];
-    var h = '<a class="zpet" href="#/obdobi/' + o.id + '">← ' + esc(o.nazev) + "</a>";
+    var h = '<a class="zpet" href="#/obdobi/' + o.id + '">← ' + esc(o.kapitola) + "</a>";
     h += '<p class="stitek">' + esc(a.zeme) + (zivotRoky(a) ? " · " + zivotRoky(a) : "") + "</p><h1>" + esc(a.jmeno) + "</h1>";
     h += '<nav class="kroky' + (n === 2 ? " dva" : "") + '">' + nazvy.map(function (nz, i) {
       var k = i + 1;
@@ -422,7 +459,7 @@
     else if (typ === "dila") { nadpis = "Kdo co napsal"; otazky = vyplnit([function () { return genDiloAutor(vyber(autoriIds)); }], 10); }
     else if (typ === "uryvky") { nadpis = "Čí je to text"; otazky = vyplnit([function () { return genCiUryvek(); }], 8); }
     else if (typ === "obdobi") { nadpis = "Zařaď do období"; otazky = vyplnit([function () { return genAutorObdobi(vyber(autoriIds)); }, function () { return genDiloObdobi(vyber(autoriIds)); }, function () { return genZnak(); }], 10); }
-    else if (typ && typ.indexOf("obdobi-") === 0) { var oid = typ.slice(7), o = obdobi(oid); if (!o) return domu(); nadpis = "Procvičit: " + o.nazev; zpet = "#/obdobi/" + oid; otazky = michane([oid], 12); }
+    else if (typ && typ.indexOf("obdobi-") === 0) { var oid = typ.slice(7), o = obdobi(oid); if (!o) return domu(); nadpis = "Procvičit: " + o.kapitola; zpet = "#/obdobi/" + oid; otazky = michane([oid], 12); }
     else { nadpis = "Míchané procvičování"; otazky = michane(null, 12); }
     spustKviz({ otazky: otazky, nadpis: nadpis, zpet: zpet });
   }
@@ -430,14 +467,14 @@
   function test(rozsah) {
     if (!rozsah) {
       var h = '<a class="zpet" href="#/">← Časová osa</a><h1>Test</h1><p class="veta">15 otázek jako v písemce. Výsledek a vysvětlení uvidíš až na konci.</p><div class="karty" style="display:grid;gap:10px">';
-      h += '<a class="tl hlavni siroke" href="#/test/vse">Všechna období</a>';
-      D.obdobi.forEach(function (o) { h += '<a class="tl siroke" href="#/test/' + o.id + '">' + esc(o.nazev) + "</a>"; });
+      h += '<a class="tl hlavni siroke" href="#/test/vse">Všechny kapitoly</a>';
+      D.obdobi.forEach(function (o) { h += '<a class="tl siroke" href="#/test/' + o.id + '">' + esc(o.kapitola) + "</a>"; });
       app.innerHTML = h + "</div>";
       return;
     }
     var oids = rozsah === "vse" ? null : [rozsah];
     if (oids && !obdobi(rozsah)) return test();
-    spustKviz({ otazky: michane(oids, 15), nadpis: "Test: " + (oids ? obdobi(rozsah).nazev : "všechna období"), zpet: "#/test", test: true });
+    spustKviz({ otazky: michane(oids, 15), nadpis: "Test: " + (oids ? obdobi(rozsah).kapitola : "všechny kapitoly"), zpet: "#/test", test: true });
   }
 
   function chyby() {
@@ -451,7 +488,7 @@
   function tahak() {
     var h = '<a class="zpet neprint" href="#/">← Časová osa</a><h1>Tahák</h1><p class="veta neprint">Celá látka na jedné stránce. <button class="tl" onclick="window.print()" style="min-height:36px;padding:4px 12px">Vytisknout</button></p>';
     D.obdobi.forEach(function (o) {
-      h += "<h2>" + esc(o.nazev) + ' <span class="mala">' + esc(o.roky) + "</span></h2><p class=\"mala\">" + esc(o.znaky.slice(0, 4).join(" · ")) + "</p>";
+      h += "<h2>" + esc(o.kapitola) + ' <span class="mala">' + esc((o.kapitola !== o.nazev ? o.nazev + ", " : "") + o.roky) + "</span></h2><p class=\"mala\">" + esc(o.znaky.slice(0, 4).join(" · ")) + "</p>";
       h += '<div style="overflow-x:auto"><table class="tahak-tab"><thead><tr><th>Autor</th><th>Díla</th></tr></thead><tbody>';
       autoriObdobi(o.id).forEach(function (id) {
         var a = autor(id);

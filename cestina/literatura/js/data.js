@@ -9,6 +9,15 @@
    - rozbor: [{dilo, text, otazky:[…]}]  úryvek a k němu otázky */
 
 window.LIT = {
+  /* Kapitoly, které se právě učí (pořadí = pořadí na webu). Z baroka jen Komenský.
+     Ostatní období a autoři zůstávají v datech níže, ale web je nezobrazuje.
+     Vrátit je zpět: přidat kapitolu, případně smazat `autori`, pak se ukážou všichni autoři období. */
+  kapitoly: [
+    { obdobi: "baroko", nazev: "Komenský", kratce: "Baroko, exulant a Učitel národů.", autori: ["komensky"] },
+    { obdobi: "klasicismus" },
+    { obdobi: "osvicenstvi" }
+  ],
+
   obdobi: [
     {
       id: "baroko", nazev: "Baroko", od: 1580, do: 1780, roky: "konec 16. – konec 18. stol.",
