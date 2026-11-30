@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jazyky světa – Aprendo</title>
+  <meta name="description" content="Čeština: jazyk a jeho funkce, jazyky světa, slovanské jazyky, charakteristika češtiny, útvary národního jazyka. Přehled, kartičky, kvíz a test. Jen klikání.">
+  <meta name="theme-color" content="#f5c518">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5c518'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%231d2430' font-family='serif' font-weight='bold'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <style>
+/* Jazyky světa – mobile first. Stejný vzhled jako Literatura (čeština = žlutá). */
+:root {
+  --pozadi: #f6f4ee; --plocha: #ffffff; --plocha-2: #efece3; --text: #1d2430; --text-2: #5b6575; --okraj: #dcd8cc;
+  --zluta: #f5c518; --zluta-text: #1d2430; --akcent: #8a6100; --zluta-jemna: #fdf3cf;
+  --dobre: #1f7a4d; --dobre-jemna: #dcf1e5; --spatne: #b3382f; --spatne-jemna: #f9e1de;
+  --radius: 10px;
+  --pismo: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pozadi: #14181f; --plocha: #1d232c; --plocha-2: #252c37; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
+    --zluta: #f5c518; --zluta-text: #14181f; --akcent: #f5c518; --zluta-jemna: #3a3215;
+    --dobre: #6fd3a6; --dobre-jemna: #15332a; --spatne: #f09186; --spatne-jemna: #3a211f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --pozadi: #14181f; --plocha: #1d232c; --plocha-2: #252c37; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
+  --zluta: #f5c518; --zluta-text: #14181f; --akcent: #f5c518; --zluta-jemna: #3a3215;
+  --dobre: #6fd3a6; --dobre-jemna: #15332a; --spatne: #f09186; --spatne-jemna: #3a211f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--pozadi); color: var(--text); font-family: var(--pismo); font-size: 16px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+a { color: var(--akcent); }
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+
+.lista { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--pozadi); border-bottom: 1px solid var(--okraj); }
+.domu { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--okraj); border-radius: var(--radius); text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; }
+.domu:hover { border-color: var(--akcent); }
+.nazev { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 120px; outline: none; }
+main:focus-visible { outline: none; }
+h1 { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; margin: 4px 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+.veta { color: var(--text-2); margin: 0 0 20px; }
+.mala { font-size: 0.85rem; color: var(--text-2); }
+.stitek { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--akcent); }
+.zpet { display: flex; width: fit-content; align-items: center; gap: 4px; font-size: 0.9rem; color: var(--text-2); text-decoration: none; padding: 4px 0; }
+.zpet:hover { color: var(--text); }
+
+.tl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; border-radius: var(--radius);
+  border: 1px solid var(--okraj); background: var(--plocha); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; }
+.tl:hover { border-color: var(--akcent); }
+.tl.hlavni { background: var(--zluta); border-color: var(--zluta); color: var(--zluta-text); }
+.tl.siroke { width: 100%; }
+
+.mrizka2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.karta { display: block; background: var(--plocha); border: 1px solid var(--okraj); border-radius: var(--radius); padding: 12px; text-decoration: none; color: var(--text); }
+a.karta:hover { border-color: var(--akcent); }
+.karta strong { display: block; font-size: 1rem; line-height: 1.25; }
+.karta .mala { display: block; margin-top: 2px; line-height: 1.35; }
+.karta.hl { border-color: var(--zluta); background: var(--zluta-jemna); }
+
+.blok { background: var(--plocha); border: 1px solid var(--okraj); border-radius: var(--radius); padding: 14px 16px; margin: 10px 0; }
+.blok h3 { margin: 0 0 6px; font-size: 1rem; }
+.body { margin: 0; padding-left: 20px; }
+.body li { margin: 4px 0; }
+.pozn { margin-top: 8px; font-size: 0.88rem; color: var(--text-2); border-left: 3px solid var(--zluta); padding: 2px 0 2px 10px; }
+.skup { padding: 8px 0; border-top: 1px solid var(--okraj); }
+.skup:first-of-type { border-top: 0; padding-top: 0; }
+.skup b { display: block; }
+.obsah { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; }
+.obsah a { display: inline-block; padding: 4px 10px; border: 1px solid var(--okraj); border-radius: 999px; text-decoration: none; color: var(--text); font-size: 0.85rem; background: var(--plocha); }
+.obsah a:hover { border-color: var(--akcent); }
+
+.prubeh { height: 6px; background: var(--plocha-2); border-radius: 99px; overflow: hidden; margin: 6px 0 16px; }
+.prubeh i { display: block; height: 100%; background: var(--zluta); transition: width 0.2s; }
+.otazka { font-size: 1.15rem; font-weight: 600; margin: 0 0 14px; line-height: 1.35; }
+.velke { font-family: var(--serif); font-size: 2rem; font-weight: 700; text-align: center; margin: 8px 0 18px; }
+.moznosti { display: grid; gap: 8px; }
+.moznosti.dve { grid-template-columns: 1fr 1fr; }
+.moznost { text-align: left; min-height: 52px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--okraj); background: var(--plocha); cursor: pointer; line-height: 1.35; }
+.moznosti.dve .moznost { text-align: center; font-weight: 600; }
+.moznost:hover:not(:disabled) { border-color: var(--akcent); }
+.moznost:disabled { cursor: default; }
+.moznost.spravne { background: var(--dobre-jemna); border-color: var(--dobre); }
+.moznost.spatne { background: var(--spatne-jemna); border-color: var(--spatne); }
+.moznost.vybrano { border-color: var(--zluta); background: var(--zluta-jemna); }
+.vysledek { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius); background: var(--plocha); border: 1px solid var(--okraj); }
+.vysledek.ok { border-color: var(--dobre); }
+.vysledek.ne { border-color: var(--spatne); }
+.vysledek strong { display: block; margin-bottom: 2px; }
+.vysledek.ok strong { color: var(--dobre); }
+.vysledek.ne strong { color: var(--spatne); }
+
+.dole { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--pozadi); border-top: 1px solid var(--okraj); z-index: 5; }
+.dole .tl { width: 100%; max-width: 728px; margin: 0 auto; display: flex; }
+.dole .dvoj { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 728px; margin: 0 auto; }
+.dole .dvoj .tl { width: auto; }
+
+.kartic { min-height: 220px; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 22px 18px; cursor: pointer;
+  background: var(--plocha); border: 1px solid var(--okraj); border-radius: var(--radius); }
+.kartic .predni { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.kartic .zadni { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--okraj); font-family: var(--serif); font-size: 1.1rem; line-height: 1.45; }
+.kartic .pokyn { margin-top: 14px; font-size: 0.82rem; color: var(--text-2); }
+
+.skore { font-family: var(--serif); font-size: 3rem; font-weight: 700; line-height: 1; margin: 10px 0 4px; }
+.chyba-polozka { padding: 10px 0; border-top: 1px solid var(--okraj); }
+.chyba-polozka .spravna { color: var(--dobre); font-weight: 600; }
+
+@media (min-width: 640px) {
+  main { padding-top: 32px; }
+  h1 { font-size: 2.8rem; }
+  .mrizka2.vic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .prubeh i { transition: none; } }
+@media print { .lista, .dole, .neprint { display: none !important; } body { background: #fff; color: #000; } main { padding: 0; max-width: none; } }
+  </style>
+</head>
+<body>
+  <header class="lista">
+    <a class="domu" href="https://honzasmejda.github.io/study-public/" aria-label="Aprendo, všechny předměty">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Aprendo</span>
+    </a>
+    <a class="nazev" href="#/">Jazyky světa</a>
+  </header>
+  <main id="app" tabindex="-1"></main>
+
+<script>
+/* ---------- obsah: podle prezentace Český jazyk 3 ---------- */
+var JAZYKY = [
+  // [jazyk, skupina, podskupina slovanských]
+  ["čeština", "slovanské", "západoslovanské"], ["slovenština", "slovanské", "západoslovanské"], ["polština", "slovanské", "západoslovanské"],
+  ["lužická srbština", "slovanské", "západoslovanské"], ["kašubština", "slovanské", "západoslovanské"],
+  ["srbština", "slovanské", "jihoslovanské"], ["chorvatština", "slovanské", "jihoslovanské"], ["slovinština", "slovanské", "jihoslovanské"],
+  ["makedonština", "slovanské", "jihoslovanské"], ["bulharština", "slovanské", "jihoslovanské"],
+  ["ruština", "slovanské", "východoslovanské"], ["ukrajinština", "slovanské", "východoslovanské"], ["běloruština", "slovanské", "východoslovanské"], ["rusínština", "slovanské", "východoslovanské"],
+  ["němčina", "germánské"], ["angličtina", "germánské"], ["švédština", "germánské"], ["norština", "germánské"], ["islandština", "germánské"], ["vlámština", "germánské"], ["dánština", "germánské"],
+  ["italština", "románské"], ["rumunština", "románské"], ["portugalština", "románské"], ["španělština", "románské"], ["francouzština", "románské"], ["moldavština", "románské"], ["rétorománština", "románské"],
+  ["bretonština", "keltské"], ["irština", "keltské"], ["skotština (gaelština)", "keltské"], ["velština", "keltské"],
+  ["lotyština", "baltské"], ["litevština", "baltské"],
+  ["hindština", "indoíránské"], ["bengálština", "indoíránské"], ["sanskrt", "indoíránské"], ["romština", "indoíránské"], ["kurdština", "indoíránské"], ["perština", "indoíránské"],
+  ["maďarština", "ugrofinské (neindoevropské)"], ["finština", "ugrofinské (neindoevropské)"], ["estonština", "ugrofinské (neindoevropské)"],
+  ["arménština", "samostatná větev"], ["albánština", "samostatná větev"], ["řečtina", "samostatná větev"]
+];
+var SKUPINY = ["slovanské", "germánské", "románské", "keltské", "baltské", "indoíránské", "ugrofinské (neindoevropské)", "samostatná větev"];
+var VYSVETLENI_SKUPIN = {
+  "samostatná větev": "Arménština, albánština a řečtina jsou indoevropské, ale každá tvoří samostatnou větev.",
+  "ugrofinské (neindoevropské)": "Maďarština, finština a estonština jsou v Evropě, ale nejsou indoevropské. Patří k uralským (ugrofinským) jazykům."
+};
+
+/* Otázky: a[0] je správně. ano = otázka ANO/NE. v = vysvětlení. */
+var OTAZKY = [
+  // Jazyk a jeho funkce
+  { q: "Co je jazyk?", a: ["Systém znaků a pravidel vázaný na určité společenství", "Jen soubor slov ve slovníku", "Písmo, kterým se zapisuje řeč", "Nářečí jednoho kraje"], v: "Jazyk slouží k dorozumívání mezi lidmi. Je to systém pravidel a znaků vázaný na určité společenství." },
+  { q: "Která funkce jazyka znamená, že někoho chci ovlivnit (přimět něco udělat)?", a: ["Výzvová", "Estetická", "Myšlenková", "Reprezentativní"], v: "Výzvová funkce = ovlivňovat druhé. Např. „Zavři okno!“" },
+  { q: "Která funkce jazyka souvisí s pochopením skutečnosti?", a: ["Myšlenková", "Citová", "Výzvová", "Estetická"], v: "Myšlenková funkce: jazykem myslíme a chápeme svět." },
+  { q: "Která funkce jazyka je nejvíc vidět v básni?", a: ["Estetická", "Výzvová", "Dorozumívací", "Myšlenková"], v: "Estetická funkce: jazyk jako umění, krása slov." },
+  { q: "Která z možností NENÍ funkce jazyka podle prezentace?", a: ["Matematická", "Citová", "Reprezentativní", "Dorozumívací"], v: "Funkce: dorozumívací, myšlenková, citová, výzvová (ovlivňovat), estetická, reprezentativní." },
+  { q: "Esperanto je jazyk…", a: ["umělý", "přirozený", "mrtvý", "slovanský"], v: "Umělé jazyky: esperanto, ido, slovio, programovací jazyky." },
+  { ano: true, q: "Programovací jazyky patří mezi umělé jazyky.", v: "Ano. Umělé jsou esperanto, ido, slovio i programovací jazyky." },
+  { ano: false, q: "Ido je přirozený jazyk.", v: "Ne. Ido je umělý jazyk, stejně jako esperanto a slovio." },
+  // Světové jazyky
+  { q: "Který jazyk NENÍ mezi jazyky s nejvíce mluvčími podle prezentace?", a: ["Němčina", "Čínština", "Španělština", "Ruština"], v: "Nejvíc mluvčích: angličtina, francouzština, španělština, ruština, čínština." },
+  { q: "Který jazyk je mrtvý?", a: ["Latina", "Islandština", "Rétorománština", "Litevština"], v: "Mrtvé jazyky: latina, sumerština. Už je nikdo nemá jako mateřský jazyk." },
+  { q: "Kolik jazyků je zhruba na světě?", a: ["3 až 5 tisíc", "Asi 300", "Asi 50 tisíc", "Přesně 1 000"], v: "3 až 5 tisíc. Přesně to nejde, protože u některých jazyků nelze rozlišit jazyk a nářečí." },
+  { q: "Proč nejde přesně spočítat, kolik je na světě jazyků?", a: ["U některých nelze rozlišit jazyk a nářečí", "Žádné jazyky se nikdy nesčítaly", "Každý rok jich polovina vymře", "Programovací jazyky se počítají zvlášť"], v: "Hlavně u některých (nejen afrických) národů nelze rozlišit jazyk a nářečí." },
+  { q: "Klingonština, sindarin a quenijština jsou…", a: ["sci-fi a fantasy jazyky", "mrtvé jazyky", "keltské jazyky", "nářečí"], v: "Vymyšlené jazyky ze sci-fi a fantasy (Star Trek, Pán prstenů)." },
+  { q: "Kdy přibližně vznikly společné jazykové skupiny, ze kterých má mnoho jazyků původ?", a: ["9. až 7. tisíciletí př. n. l.", "Ve 2. století n. l.", "V 19. století", "Ve 3. tisíciletí n. l."], v: "Mnohé jazyky mají původ ve stejné jazykové skupině z 9. až 7. tis. př. n. l. Ta se postupně dělila na menší rodiny." },
+  // Skupiny
+  { q: "Do které velké skupiny patří čeština?", a: ["Indoevropské", "Uralské", "Altajské", "Sinotibetské"], v: "Indoevropské → slovanské → západoslovanské." },
+  { q: "Kam patří japonština, korejština a mongolské jazyky podle prezentace?", a: ["Altajské", "Sinotibetské", "Uralské", "Indoevropské"], v: "Altajské: japonština, korejština, mongolské jazyky." },
+  { q: "Ugrofinské jazyky jsou součástí skupiny…", a: ["uralské", "altajské", "indoevropské", "kavkazské"], v: "Uralské jazyky (včetně ugrofinských)." },
+  { q: "Kterou skupinu tvoří jazyky původních obyvatel Austrálie a Tasmánie?", a: ["Austrálské", "Indiánské", "Eskymácké", "Altajské"], v: "Austrálské jazyky: původní obyvatelé Austrálie, Tasmánie a dalších ostrovů." },
+  { q: "Semito-hamitská skupina patří k jazykům…", a: ["severoafrickým", "kavkazským", "indiánským", "uralským"], v: "Severoafrické jazyky, zvlášť skupina semito-hamitská." },
+  { q: "Která indoevropská větev má přes 1 miliardu mluvčích?", a: ["Indoíránská", "Slovanská", "Germánská", "Keltská"], v: "Indoíránské jazyky: hindština, bengálština, perština… přes 1 mld mluvčích." },
+  { q: "Která větev je Slovanům nejbližší?", a: ["Baltská", "Germánská", "Románská", "Keltská"], v: "Baltské (lotyština, litevština). Do 2. tis. př. n. l. měly se slovanskými společnou jazykovou skupinu." },
+  { q: "Které tři jazyky tvoří v prezentaci samostatné indoevropské větve?", a: ["Arménština, albánština, řečtina", "Maďarština, finština, estonština", "Baskičtina, sumerština, latina", "Lotyština, litevština, polština"], v: "Indoevropské větve 7, 8 a 9: arménština, albánština, řečtina." },
+  // Zajímavosti
+  { q: "Kolik je asi izolovaných jazyků (bez příbuzných)?", a: ["Asi 88", "Asi 8", "Asi 880", "Žádný"], v: "Asi 88 izolovaných jazyků. Bez Ameriky, Austrálie a Papuy jich je 14, např. baskičtina a sumerština." },
+  { q: "Který jazyk je izolovaný (nemá příbuzné)?", a: ["Baskičtina", "Španělština", "Bretonština", "Portugalština"], v: "Baskičtina je izolovaný jazyk, i když se mluví ve Španělsku a Francii." },
+  { q: "Který evropský jazyk NENÍ indoevropský?", a: ["Maďarština", "Litevština", "Albánština", "Irština"], v: "Maďarština, finština a estonština jsou ugrofinské (uralské)." },
+  { ano: false, q: "Finština je indoevropský jazyk.", v: "Ne. Finština je ugrofinská, stejně jako maďarština a estonština." },
+  { ano: true, q: "Sumerština je mrtvý a izolovaný jazyk.", v: "Ano, vymřelá sumerština je mezi izolovanými jazyky a je to i mrtvý jazyk." },
+  { ano: true, q: "Romština patří k indoíránským jazykům.", v: "Ano. Romština je indoíránská (indická) jako hindština." },
+  // Slovanské
+  { q: "Kolik je asi mluvčích slovanských jazyků?", a: ["300 milionů", "30 milionů", "1 miliarda", "3 miliony"], v: "Asi 300 milionů mluvčích. Původ v praslovanštině." },
+  { q: "Z jakého jazyka vznikly slovanské jazyky?", a: ["Z praslovanštiny", "Z latiny", "Z řečtiny", "Z ruštiny"], v: "Všechny slovanské jazyky mají původ v praslovanštině." },
+  { q: "Na kolik skupin se dělí slovanské jazyky?", a: ["3", "2", "4", "5"], v: "Západoslovanské, jihoslovanské, východoslovanské." },
+  { ano: false, q: "Slovinština je západoslovanský jazyk.", v: "Ne. Slovinština je jihoslovanská. Západoslovanská je slovenština." },
+  { ano: true, q: "Kašubština a lužická srbština jsou západoslovanské.", v: "Ano. Západoslovanské: čeština, slovenština, polština, lužická srbština, kašubština." },
+  { ano: false, q: "Bulharština je východoslovanský jazyk.", v: "Ne. Bulharština je jihoslovanská." },
+  // Čeština
+  { q: "Kolik souhlásek má čeština?", a: ["25", "5", "30", "42"], v: "25 souhlásek, 5 samohlásek (krátké i dlouhé), jedna dvojhláska ou." },
+  { q: "Kolik samohlásek má čeština (bez rozlišení délky)?", a: ["5", "10", "7", "25"], v: "a, e, i, o, u. Každá krátká i dlouhá." },
+  { q: "Která dvojhláska je v češtině?", a: ["ou", "au", "eu", "ia"], v: "Prezentace uvádí jednu dvojhlásku: OU." },
+  { q: "Která hláska je česká rarita?", a: ["ř", "š", "ch", "ů"], v: "Hláska ř je rarita, jinde ve světě skoro není." },
+  { q: "Na které slabice je v češtině přízvuk?", a: ["Na první", "Na poslední", "Na předposlední", "Pokaždé jinde"], v: "Přízvuk je vždy na první slabice." },
+  { q: "Jakým způsobem tvoří čeština nová slova nejčastěji?", a: ["Odvozováním (předpony, přípony)", "Skládáním", "Zkracováním", "Přejímáním z angličtiny"], v: "Hlavně odvozování pomocí předpon a přípon. Další způsoby: skládání, nastavování, zkracování, překrucování." },
+  { q: "Která část jazykovědy se zabývá skloňováním a časováním?", a: ["Tvarosloví", "Skladba", "Hláskosloví", "Slovotvorba"], v: "Tvarosloví: ohýbání slov, tedy skloňování a časování." },
+  { q: "Která část jazykovědy řeší pořádek slov ve větě?", a: ["Skladba", "Tvarosloví", "Hláskosloví", "Slovotvorba"], v: "Skladba: pořádek slov je volný, ale ne libovolný." },
+  { q: "Jaký je pořádek slov v české větě?", a: ["Volný, ale ne libovolný", "Pevně daný", "Úplně libovolný", "Vždy podmět–přísudek–předmět"], v: "Volný, ale ne libovolný. Slova můžeš přehazovat, ale ne úplně jakkoli." },
+  { q: "Jakým písmem píšeme česky?", a: ["Latinkou", "Cyrilicí", "Hlaholicí", "Alfabetou"], v: "Latinkou. Jedna hláska = zpravidla jedno písmeno." },
+  { q: "Která diakritická znaménka čeština má?", a: ["Čárka, kroužek, háček", "Čárka, přehláska, háček", "Jen háček", "Kroužek, stříška, čárka"], v: "Čárka (á), kroužek (ů), háček (č)." },
+  { ano: true, q: "V češtině zpravidla platí: jedna hláska = jedno písmeno.", v: "Ano, zpravidla. Výjimkou je třeba ch (jedna hláska, dvě písmena)." },
+  { ano: false, q: "Čeština je jazyk, který slova neohýbá.", v: "Ne. Čeština slova ohýbá (skloňuje a časuje)." },
+  // Národní jazyk
+  { q: "Co je národní jazyk?", a: ["Jazyk lidí se stejným původem a kulturou na společném území", "Jen spisovná čeština", "Jazyk úřadů a státu", "Nářečí hlavního města"], v: "Národní jazyk je společný lidem se stejným původem a kulturou, kteří obývají společné území." },
+  { q: "Na jaké dvě části se dělí spisovná čeština?", a: ["Knižní a hovorová", "Obecná a nářeční", "Psaná a mluvená", "Stará a nová"], v: "Spisovná čeština: a) jazyk knižní, b) hovorový." },
+  { ano: true, q: "Hovorová čeština je spisovná.", v: "Ano! Hovorový jazyk je spisovný. Nespisovná je obecná čeština." },
+  { ano: false, q: "Obecná čeština je spisovná.", v: "Ne. Obecná čeština je nadnářečí, tedy nespisovný útvar." },
+  { q: "Které jazykové prostředky se hodí do každého projevu?", a: ["Neutrální", "Knižní", "Hovorové", "Nářeční"], v: "Neutrální prostředky jsou vhodné pro každý projev. Knižní hlavně v psaných textech, hovorové v běžné komunikaci." },
+  { q: "Kde se používají hlavně knižní prostředky?", a: ["V psaných projevech", "V běžné komunikaci", "Jen v nářečí", "V SMS kamarádům"], v: "Knižní prostředky patří hlavně do psaných projevů." },
+  { q: "Jak se jinak říká nadnářečí?", a: ["Interdialekt", "Dialekt", "Slang", "Argot"], v: "Nadnářečí = interdialekt. Nářečí = dialekt." },
+  { q: "Které nadnářečí je největší?", a: ["Obecná čeština", "Obecná hanáčtina", "Laština", "Moravská slovenština"], v: "Obecná čeština (na území Čech). Vznikla sjednocením nářečí na větším území." },
+  { q: "Jak se jinak říká nářečí?", a: ["Dialekt", "Interdialekt", "Spisovný jazyk", "Hovorová čeština"], v: "Nářečí = dialekt, oblastní mluva." },
+  { q: "Které z toho je nářečí v Čechách?", a: ["Chodské", "Obecná čeština", "Laština", "Hovorová čeština"], v: "Nářečí v Čechách: domažlické (chodské), podkrkonošské, východočeské. V Čechách jsou málo zachovaná a upadají." },
+  { q: "Laština, obecná hanáčtina a moravská slovenština jsou…", a: ["nadnářečí (interdialekty)", "spisovné útvary", "mrtvé jazyky", "slangy"], v: "Patří k nadnářečím, stejně jako obecná čeština." },
+  { ano: true, q: "Nářečí v Čechách jsou málo zachovaná a upadají.", v: "Ano. Na Moravě se nářečí drží víc." }
+];
+
+var KARTICKY = [
+  ["Funkce jazyka (6)", "dorozumívací, myšlenková, citová, výzvová (ovlivňovat), estetická, reprezentativní"],
+  ["Přirozený vs. umělý jazyk", "umělé: esperanto, ido, slovio, programovací jazyky"],
+  ["Jazyky s nejvíc mluvčími", "angličtina, francouzština, španělština, ruština, čínština"],
+  ["Mrtvé jazyky", "latina, sumerština"],
+  ["Kolik je jazyků na světě", "3 až 5 tisíc (jazyk a nářečí nejde vždy rozlišit)"],
+  ["Sci-fi a fantasy jazyky", "quenijština (kwenyjština), sindarin, klingonština"],
+  ["Velké skupiny jazyků", "indoevropské, uralské (ugrofinské), altajské, austrálské, černošské, severoafrické, indiánské, eskymácké, kavkazské, sinotibetské"],
+  ["Altajské jazyky", "japonština, korejština, mongolské jazyky"],
+  ["Indoíránské jazyky", "přes 1 mld mluvčích: hindština, bengálština, sanskrt, romština, kurdština, perština, afghánština"],
+  ["Románské jazyky", "italština, rumunština, portugalština, španělština, francouzština, moldavština, rétorománština"],
+  ["Germánské jazyky", "němčina, angličtina, švédština, norština, islandština, vlámština, dánština"],
+  ["Keltské jazyky", "bretonština, irština, skotština, velština"],
+  ["Baltské jazyky", "lotyština, litevština (Slovanům nejbližší)"],
+  ["Samostatné indoevropské větve", "arménština, albánština, řečtina"],
+  ["Izolované jazyky", "asi 88, např. baskičtina, sumerština"],
+  ["Neindoevropské jazyky v Evropě", "ugrofinské: maďarština, finština, estonština"],
+  ["Slovanské jazyky", "300 mil. mluvčích, původ v praslovanštině, 3 skupiny"],
+  ["Západoslovanské", "čeština, slovenština, polština, lužická srbština (horní a dolní), kašubština"],
+  ["Jihoslovanské", "srbština, chorvatština, slovinština, makedonština, bulharština"],
+  ["Východoslovanské", "ruština, ukrajinština, běloruština, rusínština"],
+  ["Hláskosloví češtiny", "25 souhlásek, 5 samohlásek (krátké i dlouhé), dvojhláska ou, rarita ř, přízvuk na 1. slabice"],
+  ["Slovotvorba češtiny", "hlavně odvozování (předpony, přípony); dál skládání, nastavování, zkracování, překrucování"],
+  ["Tvarosloví", "ohýbání: skloňování a časování"],
+  ["Skladba", "pořádek slov volný, ale ne libovolný"],
+  ["Písmo", "latinka, 1 hláska = 1 písmeno (zpravidla), diakritika: čárka, kroužek, háček"],
+  ["Národní jazyk", "společný lidem se stejným původem a kulturou na společném území"],
+  ["Spisovná čeština", "knižní a hovorová (hovorová je spisovná!)"],
+  ["Knižní / neutrální / hovorové prostředky", "knižní: psané projevy; neutrální: každý projev; hovorové: běžná komunikace"],
+  ["Nadnářečí (interdialekt)", "pro větší území: obecná čeština (největší), obecná hanáčtina, laština, moravská slovenština"],
+  ["Nářečí (dialekt)", "oblastní mluva; v Čechách upadá: domažlické (chodské), podkrkonošské, východočeské"]
+];
+
+/* ---------- aplikace ---------- */
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var KLIC = "aprendo-jazyky-sveta-v1";
+  var S = { chyby: [], nejlepsi: null };
+  try { var u = JSON.parse(localStorage.getItem(KLIC)); if (u && u.chyby) S = u; } catch (e) { /* bez úložiště to jde taky */ }
+  function uloz() { try { localStorage.setItem(KLIC, JSON.stringify(S)); } catch (e) { /* nic */ } }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function zamichat(p) { p = p.slice(); for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = p[i]; p[i] = p[j]; p[j] = t; } return p; }
+
+  function norm(o) {
+    if (o.ano != null) return { q: o.q, moznosti: ["ANO", "NE"], spravne: o.ano ? "ANO" : "NE", v: o.v, dve: true };
+    return { q: o.q, moznosti: zamichat(o.a), spravne: o.a[0], v: o.v };
+  }
+  function genSkupina(j) {
+    var jine = zamichat(SKUPINY.filter(function (s) { return s !== j[1]; })).slice(0, 3);
+    return { q: "Do které skupiny patří tento jazyk?", velke: j[0], moznosti: zamichat([j[1]].concat(jine)), spravne: j[1],
+      v: VYSVETLENI_SKUPIN[j[1]] || (j[0] + " patří mezi " + j[1] + " jazyky" + (j[2] ? " (" + j[2] + ")." : ".")) };
+  }
+  function genSlovansky(j) {
+    return { q: "Do které skupiny slovanských jazyků patří?", velke: j[0], moznosti: ["západoslovanské", "jihoslovanské", "východoslovanské"], spravne: j[2],
+      v: j[0] + " je " + j[2].replace("ské", "ský") + " jazyk." };
+  }
+  function klic(o) { return (o.velke || "") + "|" + o.q + "|" + o.spravne; }
+  function zapisChybu(o) { var k = klic(o); if (!S.chyby.some(function (c) { return klic(c) === k; })) S.chyby.push({ q: o.q, velke: o.velke, moznosti: o.moznosti, spravne: o.spravne, v: o.v, dve: o.dve }); uloz(); }
+  function smazChybu(o) { var k = klic(o); S.chyby = S.chyby.filter(function (c) { return klic(c) !== k; }); uloz(); }
+
+  function sadaKviz(n) {
+    var z = zamichat(OTAZKY).slice(0, n - 3).map(norm);
+    zamichat(JAZYKY).slice(0, 3).forEach(function (j) { z.push(genSkupina(j)); });
+    return zamichat(z);
+  }
+  function sadaSkupiny(n) { return zamichat(JAZYKY).slice(0, n).map(genSkupina); }
+  function sadaSlovanske() { return zamichat(JAZYKY.filter(function (j) { return j[2]; })).map(genSlovansky); }
+
+  /* ---------- obrazovky ---------- */
+  function start() {
+    var nch = S.chyby.length;
+    app.innerHTML =
+      '<span class="stitek">Čeština</span><h1>Jazyky světa</h1>' +
+      '<p class="veta">Jazyk a jeho funkce, jazyky světa, slovanské jazyky, čeština a její útvary. Podle prezentace z hodiny.</p>' +
+      '<div class="mrizka2 vic">' +
+      karta("#/prehled", "Přehled", "Všechno podstatné na jedné stránce", true) +
+      karta("#/karticky", "Kartičky", KARTICKY.length + " pojmů, otoč a ohodnoť se") +
+      karta("#/kviz", "Kvíz", "12 otázek, hned vidíš, co je správně") +
+      karta("#/skupiny", "Roztřiď jazyky", "Kam patří maďarština? A velština?") +
+      karta("#/slovanske", "Slovanské jazyky", "Západní, jižní, nebo východní?") +
+      karta("#/test", "Test", "20 otázek, výsledek až na konci" + (S.nejlepsi != null ? ". Nejlepší: " + S.nejlepsi + " %" : "")) +
+      (nch ? karta("#/chyby", "Opakuj chyby", nch + " " + (nch === 1 ? "otázka" : nch < 5 ? "otázky" : "otázek") + " k zopakování") : "") +
+      '</div>' +
+      '<p class="mala" style="margin-top:24px">Postup si pamatuje jen tenhle prohlížeč.</p>';
+  }
+  function karta(h, t, m, hl) { return '<a class="karta' + (hl ? " hl" : "") + '" href="' + h + '"><strong>' + t + '</strong><span class="mala">' + m + '</span></a>'; }
+  function zpet() { return '<a class="zpet" href="#/">‹ Zpět</a>'; }
+
+  function prehled() {
+    var g = function (nazev, jazyky) { return '<div class="skup"><b>' + nazev + '</b>' + jazyky + '</div>'; };
+    app.innerHTML = zpet() + '<h1>Přehled</h1><p class="veta">Prezentace Český jazyk 3 v kostce. Tučné věci se nejčastěji ptají.</p>' +
+      '<ul class="obsah neprint"><li><a href="#p1">Jazyk</a></li><li><a href="#p2">Jazyky světa</a></li><li><a href="#p3">Indoevropské</a></li><li><a href="#p4">Slovanské</a></li><li><a href="#p5">Čeština</a></li><li><a href="#p6">Národní jazyk</a></li></ul>' +
+
+      '<h2 id="p1">1. Jazyk a jeho funkce</h2><div class="blok"><ul class="body">' +
+      '<li>Jazyk slouží k <b>dorozumívání</b> mezi lidmi. Je to <b>systém pravidel a znaků</b> vázaný na určité společenství.</li>' +
+      '<li><b>Funkce:</b> dorozumívací, myšlenková (pochopení skutečnosti), citová, výzvová (ovlivňovat), estetická, reprezentativní.</li>' +
+      '<li><b>Přirozený</b> jazyk vs. <b>umělý</b>: esperanto, ido, slovio, programovací jazyky.</li></ul></div>' +
+
+      '<h2 id="p2">2. Jazyky světa</h2><div class="blok"><ul class="body">' +
+      '<li>Na světě je <b>3 až 5 tisíc</b> jazyků. Přesně to nejde, protože někde nelze rozlišit jazyk a nářečí.</li>' +
+      '<li>Nejvíc mluvčích: <b>angličtina, francouzština, španělština, ruština, čínština</b>.</li>' +
+      '<li><b>Mrtvé</b> jazyky: latina, sumerština.</li>' +
+      '<li>Mnoho jazyků má společný původ (9. až 7. tis. př. n. l.), pak se dělily na menší rodiny.</li>' +
+      '<li>Sci-fi a fantasy jazyky: quenijština, sindarin, klingonština.</li>' +
+      '<li><b>Izolované</b> jazyky (bez příbuzných): asi 88, např. <b>baskičtina</b>, sumerština.</li></ul>' +
+      '<p class="pozn">Velké skupiny: indoevropské, uralské (vč. ugrofinských), altajské (japonština, korejština, mongolské), austrálské, černošské, severoafrické (semito-hamitské), indiánské, eskymácké, kavkazské, sinotibetské.</p></div>' +
+
+      '<h2 id="p3">3. Indoevropské jazyky</h2><div class="blok">' +
+      g("Indoíránské (přes 1 mld mluvčích)", "hindština, bengálština, sanskrt, romština, kurdština, perština, afghánština") +
+      g("Románské", "italština, rumunština, portugalština, španělština, francouzština, moldavština, rétorománština") +
+      g("Germánské", "němčina, angličtina, švédština, norština, islandština, vlámština, dánština") +
+      g("Keltské", "bretonština, irština, skotština, velština") +
+      g("Slovanské", "viz níže") +
+      g("Baltské (Slovanům nejbližší)", "lotyština, litevština") +
+      g("Samostatné větve", "arménština, albánština, řečtina") +
+      '<p class="pozn">Pozor: <b>maďarština, finština, estonština</b> jsou v Evropě, ale nejsou indoevropské. Jsou ugrofinské.</p></div>' +
+
+      '<h2 id="p4">4. Slovanské jazyky</h2><div class="blok"><p style="margin:0 0 8px"><b>300 milionů</b> mluvčích, původ v <b>praslovanštině</b>, 3 skupiny:</p>' +
+      g("Západoslovanské", "čeština, slovenština, polština, lužická srbština (horní a dolní), kašubština") +
+      g("Jihoslovanské", "srbština, chorvatština, slovinština, makedonština, bulharština") +
+      g("Východoslovanské", "ruština, ukrajinština, běloruština, rusínština") +
+      '<p class="pozn">Past: slove<b>n</b>ština je západní, slovi<b>n</b>ština jižní.</p></div>' +
+
+      '<h2 id="p5">5. Čeština: charakteristika</h2><div class="blok"><ul class="body">' +
+      '<li><b>Hláskosloví:</b> 25 souhlásek, 5 samohlásek (krátké i dlouhé), dvojhláska <b>ou</b>, rarita <b>ř</b>. Přízvuk na <b>první slabice</b>.</li>' +
+      '<li><b>Slovotvorba:</b> hlavně <b>odvozování</b> (předpony, přípony). Dál skládání, nastavování, zkracování, překrucování.</li>' +
+      '<li><b>Tvarosloví:</b> ohýbání, tedy skloňování a časování.</li>' +
+      '<li><b>Skladba:</b> pořádek slov je <b>volný, ale ne libovolný</b>.</li>' +
+      '<li><b>Písmo:</b> latinka, jedna hláska = jedno písmeno (zpravidla). Diakritika: čárka, kroužek, háček.</li></ul></div>' +
+
+      '<h2 id="p6">6. Čeština jako národní jazyk</h2><div class="blok">' +
+      '<p style="margin:0 0 10px">Národní jazyk je společný lidem se stejným původem a kulturou na společném území.</p>' +
+      g("1. Spisovná čeština", "a) knižní, b) hovorová. <b>Hovorový jazyk je spisovný!</b>") +
+      g("Jazykové prostředky", "knižní: hlavně psané projevy · neutrální: každý projev · hovorové: běžná komunikace") +
+      g("2. Nespisovné: nadnářečí (interdialekt)", "pro větší území. Největší je <b>obecná čeština</b> (Čechy). Dál obecná hanáčtina, laština, moravská slovenština.") +
+      g("2. Nespisovné: nářečí (dialekt)", "oblastní mluva. V Čechách málo zachovaná, upadají: domažlické (chodské), podkrkonošské, východočeské.") +
+      '</div>' +
+      '<a class="tl hlavni siroke neprint" href="#/kviz" style="margin-top:16px">Vyzkoušej se v kvízu</a>';
+  }
+
+  function karticky() {
+    var poradi = zamichat(KARTICKY), i = 0, neumim = [], otoceno = false;
+    function kresli() {
+      if (i >= poradi.length) {
+        if (neumim.length) { poradi = zamichat(neumim); neumim = []; i = 0; }
+        else { app.innerHTML = zpet() + '<h1>Hotovo</h1><p class="veta">Všechny kartičky umíš.</p><a class="tl hlavni siroke" href="#/kviz">Pokračuj kvízem</a>'; dole(""); return; }
+      }
+      var k = poradi[i];
+      app.innerHTML = zpet() + '<div class="radek mala" style="margin-top:6px">Kartička ' + (i + 1) + ' z ' + poradi.length + '</div>' +
+        '<div class="prubeh"><i style="width:' + (i / poradi.length * 100) + '%"></i></div>' +
+        '<div class="kartic" id="k" role="button" tabindex="0"><div class="predni">' + esc(k[0]) + '</div>' +
+        (otoceno ? '<div class="zadni">' + esc(k[1]) + '</div>' : '<div class="pokyn">Řekni si odpověď a klepni pro otočení</div>') + '</div>';
+      var el = document.getElementById("k");
+      el.onclick = function () { if (!otoceno) { otoceno = true; kresli(); } };
+      el.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.onclick(); } };
+      if (otoceno) {
+        dole('<div class="dvoj"><button class="tl" id="ne">Ještě ne</button><button class="tl hlavni" id="ano">Umím</button></div>');
+        document.getElementById("ne").onclick = function () { neumim.push(k); dalsi(); };
+        document.getElementById("ano").onclick = dalsi;
+      } else {
+        dole('<button class="tl hlavni" id="ot">Otočit</button>');
+        document.getElementById("ot").onclick = el.onclick;
+      }
+    }
+    function dalsi() { i++; otoceno = false; kresli(); }
+    kresli();
+  }
+
+  /* Kvíz: zpětná vazba hned. Test: zpětná vazba až na konci. */
+  function hra(nazev, sada, test, poHre) {
+    var i = 0, dobre = 0, spatne = [];
+    function kresli() {
+      if (i >= sada.length) return konec();
+      var o = sada[i], vybrano = null;
+      app.innerHTML = zpet() + '<div class="mala" style="margin-top:6px">' + nazev + ' · ' + (i + 1) + ' / ' + sada.length + '</div>' +
+        '<div class="prubeh"><i style="width:' + (i / sada.length * 100) + '%"></i></div>' +
+        '<p class="otazka">' + esc(o.q) + '</p>' + (o.velke ? '<div class="velke">' + esc(o.velke) + '</div>' : '') +
+        '<div class="moznosti' + (o.dve ? " dve" : "") + '">' + o.moznosti.map(function (m, n) { return '<button class="moznost" data-n="' + n + '">' + esc(m) + '</button>'; }).join("") + '</div>' +
+        '<div id="fb"></div>';
+      dole("");
+      var tlac = app.querySelectorAll(".moznost");
+      Array.prototype.forEach.call(tlac, function (b) {
+        b.onclick = function () {
+          var m = o.moznosti[+b.dataset.n], ok = m === o.spravne;
+          if (test) {
+            vybrano = { m: m, ok: ok };
+            Array.prototype.forEach.call(tlac, function (x) { x.classList.toggle("vybrano", x === b); });
+            dole('<button class="tl hlavni" id="dal">' + (i + 1 < sada.length ? "Další" : "Vyhodnotit") + '</button>');
+            document.getElementById("dal").onclick = function () { zapocti(o, vybrano); i++; kresli(); };
+            return;
+          }
+          Array.prototype.forEach.call(tlac, function (x) {
+            x.disabled = true;
+            var xm = o.moznosti[+x.dataset.n];
+            if (xm === o.spravne) x.classList.add("spravne"); else if (x === b) x.classList.add("spatne");
+          });
+          zapocti(o, { m: m, ok: ok });
+          document.getElementById("fb").innerHTML = '<div class="vysledek ' + (ok ? "ok" : "ne") + '"><strong>' + (ok ? "Správně" : "Správně je: " + esc(o.spravne)) + '</strong>' + esc(o.v) + '</div>';
+          dole('<button class="tl hlavni" id="dal">' + (i + 1 < sada.length ? "Další" : "Výsledek") + '</button>');
+          document.getElementById("dal").onclick = function () { i++; kresli(); };
+          document.getElementById("dal").focus({ preventScroll: true });
+        };
+      });
+    }
+    function zapocti(o, v) {
+      if (v.ok) { dobre++; if (poHre === "chyby" || !test) smazChybu(o); }
+      else { spatne.push({ o: o, m: v.m }); zapisChybu(o); }
+    }
+    function konec() {
+      var pr = Math.round(dobre / sada.length * 100);
+      if (test && (S.nejlepsi == null || pr > S.nejlepsi)) { S.nejlepsi = pr; uloz(); }
+      var znamka = pr >= 90 ? 1 : pr >= 75 ? 2 : pr >= 50 ? 3 : pr >= 30 ? 4 : 5;
+      app.innerHTML = zpet() + '<h1>' + nazev + ': výsledek</h1><div class="skore">' + dobre + ' / ' + sada.length + '</div>' +
+        '<p class="veta">' + pr + ' %' + (test ? ' · orientačně známka ' + znamka : '') + '</p>' +
+        (spatne.length ? '<h2>Co opravit</h2>' + spatne.map(function (s) {
+          return '<div class="chyba-polozka"><div><b>' + esc(s.o.q) + (s.o.velke ? ' ' + esc(s.o.velke) : '') + '</b></div>' +
+            '<div class="mala">Tvoje odpověď: ' + esc(s.m) + '</div><div class="spravna">' + esc(s.o.spravne) + '</div><div class="mala">' + esc(s.o.v) + '</div></div>';
+        }).join("") : '<p>Bez chyby.</p>');
+      dole('<a class="tl hlavni" href="#/">Zpět na začátek</a>');
+    }
+    kresli();
+  }
+
+  function dole(html) {
+    var d = document.getElementById("dole");
+    if (!html) { if (d) d.remove(); return; }
+    if (!d) { d = document.createElement("div"); d.id = "dole"; d.className = "dole"; document.body.appendChild(d); }
+    d.innerHTML = html;
+  }
+
+  function route() {
+    var h = location.hash.replace(/^#\/?/, "");
+    dole("");
+    if (h === "prehled") prehled();
+    else if (h === "karticky") karticky();
+    else if (h === "kviz") hra("Kvíz", sadaKviz(12), false);
+    else if (h === "skupiny") hra("Roztřiď jazyky", sadaSkupiny(12), false);
+    else if (h === "slovanske") hra("Slovanské jazyky", sadaSlovanske(), false);
+    else if (h === "test") hra("Test", sadaKviz(20), true);
+    else if (h === "chyby" && S.chyby.length) hra("Opakuj chyby", zamichat(S.chyby).map(function (c) { c.moznosti = zamichat(c.moznosti); return c; }), false, "chyby");
+    else start();
+    window.scrollTo(0, 0);
+    if (h) app.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", route);
+  window.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#p"]'); if (a) { e.preventDefault(); var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ behavior: "smooth" }); } });
+  route();
+})();
+</script>
+</body>
+</html>
