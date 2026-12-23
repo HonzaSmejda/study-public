@@ -239,7 +239,7 @@
           var ok = tip.join("|") === q.spravne.join("|");
           app.querySelectorAll("[data-serad]").forEach(function (b) {
             var j = +b.dataset.serad; b.disabled = true;
-            b.classList.remove("vybrano"); b.classList.add(q.spravne.indexOf(q.moznosti[j]) === k.poradi.indexOf(j) ? "spravne" : "spatne");
+            if (k.test) return; b.classList.remove("vybrano"); b.classList.add(q.spravne.indexOf(q.moznosti[j]) === k.poradi.indexOf(j) ? "spravne" : "spatne");
           });
           vyhodnot(ok, tip.join(" → "));
           return;
