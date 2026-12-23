@@ -290,6 +290,8 @@ var KARTICKY = [
   }
   function klic(o) { return (o.velke || "") + "|" + o.q + "|" + o.spravne; }
   function zapisChybu(o) { var k = klic(o); if (!S.chyby.some(function (c) { return klic(c) === k; })) S.chyby.push({ q: o.q, velke: o.velke, moznosti: o.moznosti, spravne: o.spravne, v: o.v, dve: o.dve }); uloz(); }
+  // body do třídy: počítá je js/ucet.js u přihlášených, jinak se nestane nic
+  function bod(otazka) { window.dispatchEvent(new CustomEvent("aprendo-bod", { detail: "jazyky|" + otazka })); }
   function smazChybu(o) { var k = klic(o); S.chyby = S.chyby.filter(function (c) { return klic(c) !== k; }); uloz(); }
 
   function sadaKviz(n) {
@@ -437,7 +439,7 @@ var KARTICKY = [
       });
     }
     function zapocti(o, v) {
-      if (v.ok) { dobre++; if (poHre === "chyby" || !test) smazChybu(o); }
+      if (v.ok) { dobre++; bod(klic(o)); if (poHre === "chyby" || !test) smazChybu(o); }
       else { spatne.push({ o: o, m: v.m }); zapisChybu(o); }
     }
     function konec() {

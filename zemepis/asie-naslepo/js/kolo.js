@@ -11,6 +11,12 @@
 //   kolo.odpoved(true|false, detail, body)
 //   kolo.skore, kolo.maxSkore, kolo.chyby, kolo.zbyva, kolo.hotovoPrvnich
 
+// Body do třídy: počítá je js/ucet.js u přihlášených, jinak se nestane nic.
+export function bod(p) {
+  const otazka = JSON.stringify([p.typ, p.o?.id, p.q?.q, p.vetrelec, p.clenove, p.ukol]);
+  window.dispatchEvent(new CustomEvent('aprendo-bod', { detail: `asie|${otazka}` }));
+}
+
 export class Kolo {
   constructor(polozky, { opakovatChyby = true } = {}) {
     this.polozky = polozky;
@@ -33,6 +39,7 @@ export class Kolo {
     const a = this.aktualni;
     if (!a) return;
     if (!this.prvni.has(a.i)) this.prvni.set(a.i, { polozka: a.p, spravne, detail, body: spravne ? body : 0 });
+    if (spravne) bod(a.p);
     if (!spravne && this.opakovatChyby) this.fronta.splice(Math.min(3, this.fronta.length), 0, a);
     this.aktualni = null;
   }
