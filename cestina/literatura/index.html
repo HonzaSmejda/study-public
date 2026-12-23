@@ -23,5 +23,6 @@
   <main id="app" tabindex="-1"></main>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../../sw.js").catch(function () { /* jen bez offline režimu */ });</script>
 </body>
 </html>
