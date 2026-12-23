@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Každý vidí a mění jen svůj vlastní postup. Všechno ostatní je zakázané.
+    match /postup/{uid} {
+      function jeMuj() { return request.auth != null && request.auth.uid == uid; }
+      function text(klic) {
+        return !(klic in request.resource.data.data)
+          || (request.resource.data.data[klic] is string && request.resource.data.data[klic].size() < 300000);
+      }
+      allow get, delete: if jeMuj();
+      allow create, update: if jeMuj()
+        && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is map
+        // nová aplikace s postupem = nový klíč tady i v js/ucet.js
+        && request.resource.data.data.keys().hasOnly(['aprendo-literatura-v1', 'aprendo-jazyky-sveta-v1', 'aventura2-v4'])
+        && text('aprendo-literatura-v1') && text('aprendo-jazyky-sveta-v1') && text('aventura2-v4');
+    }
+    // Postavička je zvlášť, aby se dala později ukázat ve třídě bez postupu. Zatím ji vidí jen majitel.
+    match /profily/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['postavicka'])
+        && request.resource.data.postavicka in ['kaktus', 'toust', 'duch', 'brambora', 'chobotnice', 'ponozka', 'avokado', 'tucnak'];
+    }
+  }
+}

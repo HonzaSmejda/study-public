@@ -1,0 +1,180 @@
+/* Účet, postavička a přenášení postupu mezi zařízeními.
+   Aplikace si dál ukládají postup do localStorage a o účtu nic nevědí. Tenhle skript jejich
+   klíče u přihlášeného člověka porovnává s kopií ve Firestore (postup/{uid}).
+   Kdo přihlášený není, tomu se z Firebase nic nestahuje. */
+import { CONFIG } from "./firebase-config.js";
+
+const KLIC_UCTU = "aprendo-ucet-v1";   // { uid, zaklad: { klíč: text při poslední synchronizaci }, postavicka, odhlasen }
+
+/* Nová postavička = obrázek v img/postavicky/, řádek tady a název ve firebase/firestore.rules. */
+export const POSTAVICKY = {
+  kaktus: "Kaktus", toust: "Toust", duch: "Duch", brambora: "Brambora",
+  chobotnice: "Chobotnice", ponozka: "Ponožka", avokado: "Avokádo", tucnak: "Tučňák"
+};
+
+/* Nová aplikace s postupem = nová položka tady a nový klíč ve firebase/firestore.rules.
+   Funkce spojí postup ze dvou zařízení, když se změnil na obou (m = tady, c = v cloudu). */
+const KLICE = {
+  "aprendo-literatura-v1": (m, c) => {
+    const a = { ...c.a };
+    for (const [id, st] of Object.entries(m.a || {})) {
+      const jiny = a[id];
+      if (!jiny) { a[id] = st; continue; }
+      const kroky = { ...jiny.kroky };
+      for (const [k, s] of Object.entries(st.kroky || {})) kroky[k] = kroky[k] == null ? s : Math.max(kroky[k], s);
+      a[id] = { ...jiny, ...st, kroky, umim: !!(st.umim || jiny.umim) };
+    }
+    return { ...c, ...m, a, chyby: spojChyby(m.chyby, c.chyby) };
+  },
+  "aprendo-jazyky-sveta-v1": (m, c) => {
+    const n = [m.nejlepsi, c.nejlepsi].filter(x => x != null);
+    return { ...c, ...m, chyby: spojChyby(m.chyby, c.chyby), nejlepsi: n.length ? Math.max(...n) : null };
+  },
+  "aventura2-v4": (m, c) => ({ ...c, ...m, views: { ...c.views, ...m.views } })
+};
+
+function spojChyby(m = [], c = []) {
+  const klic = o => [o.velke, o.q, [].concat(o.spravne).join(","), o.uryvek && o.uryvek.text].join("|");
+  const mame = new Set(m.map(klic));
+  return m.concat(c.filter(o => !mame.has(klic(o))));
+}
+
+function spoj(klic, mistni, cloud) {
+  try { return JSON.stringify(KLICE[klic](JSON.parse(mistni), JSON.parse(cloud))); }
+  catch (e) { return cloud; }
+}
+
+const cti = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const pis = (k, v) => localStorage.setItem(k, v);
+const smaz = k => { try { localStorage.removeItem(k); } catch (e) { /* nic */ } };
+function ctiUcet() { try { return JSON.parse(cti(KLIC_UCTU)); } catch (e) { return null; } }
+function upravUcet(zmena) { pis(KLIC_UCTU, JSON.stringify({ ...ctiUcet(), ...zmena })); }
+
+export const zapnuto = CONFIG !== null;
+export const prihlasen = () => { const u = ctiUcet(); return !!(u && !u.odhlasen); };
+export const postavicka = () => { const u = ctiUcet(); return u && POSTAVICKY[u.postavicka] ? u.postavicka : null; };
+
+/* ---------- Firebase (stahuje se, až když je potřeba) ---------- */
+let pripojeni = null;
+export function firebase(sOknem = false) {
+  return pripojeni || (pripojeni = (async () => {
+    const [A, U, F] = await Promise.all([
+      import("../lib/firebase/firebase-app.js"),
+      import("../lib/firebase/firebase-auth.js"),
+      import("../lib/firebase/firebase-firestore-lite.js")
+    ]);
+    const app = A.initializeApp(CONFIG);
+    const auth = U.initializeAuth(app, {
+      persistence: [U.indexedDBLocalPersistence, U.browserLocalPersistence],
+      ...(sOknem ? { popupRedirectResolver: U.browserPopupRedirectResolver } : {})
+    });
+    const db = F.getFirestore(app);
+    if (CONFIG.emulator) {   // jen pro testy na vlastním počítači
+      U.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+      F.connectFirestoreEmulator(db, "127.0.0.1", 8080);
+    }
+    auth.languageCode = "cs";
+    await auth.authStateReady();
+    return { U, F, auth, db };
+  })().catch(e => { pripojeni = null; throw e; }));
+}
+
+/* ---------- synchronizace ---------- */
+/* cela = true: při otevření stránky, smí přepsat i postup v prohlížeči. Vrací, jestli ho přepsala.
+   cela = false: během učení jen posílá nahoru. Co se mezitím změnilo jinde, nechá na příští otevření,
+   protože rozběhnutá aplikace má postup v paměti a stejně by ho přepsala zpátky. */
+let fronta = Promise.resolve();
+export function synchronizuj(cela) {
+  const dalsi = fronta.then(() => jednaSynchronizace(cela));
+  fronta = dalsi.catch(() => {});
+  return dalsi;
+}
+
+async function jednaSynchronizace(cela) {
+  const { F, auth, db } = await firebase();
+  const ucet = ctiUcet(), uzivatel = auth.currentUser;
+  if (!ucet) return false;
+  if (!uzivatel || uzivatel.uid !== ucet.uid) { upravUcet({ odhlasen: true }); return false; }
+  const odkaz = F.doc(db, "postup", uzivatel.uid);
+  const klice = Object.keys(KLICE), mistni = {};
+  for (const k of klice) mistni[k] = cti(k);
+
+  const zaklad = await F.runTransaction(db, async t => {
+    const snimek = await t.get(odkaz);
+    const cloud = snimek.exists() ? snimek.data().data : {};
+    const novy = { ...cloud }, z = { ...ucet.zaklad };
+    let zapsat = false;
+    for (const k of klice) {
+      const m = mistni[k], c = cloud[k] ?? null, b = ucet.zaklad[k] ?? null;
+      let v;
+      if (m === c || m === null || m === b) v = c;      // tady se nic nezměnilo
+      else if (c === null || c === b) v = m;            // změna jen tady
+      else if (cela) v = spoj(k, m, c);                 // změna na obou místech
+      else continue;
+      if (v !== m && !cela) continue;
+      if (v !== c) { novy[k] = v; zapsat = true; }
+      if (v !== null) z[k] = v;
+    }
+    if (zapsat) t.set(odkaz, { data: novy });
+    return z;
+  });
+
+  if (!ctiUcet()) return false;   // mezitím se odhlásil v jiném okně
+  let prepsano = false;
+  if (cela) for (const k of klice) {
+    if (zaklad[k] == null || zaklad[k] === mistni[k]) continue;
+    if (cti(k) === mistni[k]) { pis(k, zaklad[k]); prepsano = true; }
+    else zaklad[k] = ucet.zaklad[k];   // aplikace mezitím uložila něco nového, spojí se to příště
+  }
+  upravUcet({ zaklad, odhlasen: undefined });
+  return prepsano;
+}
+
+/* Po přihlášení: postup z tohohle prohlížeče se spojí s postupem v účtu.
+   Zbyl-li tu postup někoho jiného (vypršelo mu přihlášení), do cizího účtu nepatří. */
+export async function pripoj(uid) {
+  let ucet = ctiUcet();
+  if (ucet && ucet.uid !== uid) { Object.keys(KLICE).forEach(smaz); ucet = null; }
+  pis(KLIC_UCTU, JSON.stringify({ zaklad: {}, ...ucet, uid, odhlasen: undefined }));
+  const { F, db } = await firebase();
+  const profil = await F.getDoc(F.doc(db, "profily", uid));
+  if (profil.exists()) upravUcet({ postavicka: profil.data().postavicka });
+  await synchronizuj(true);
+}
+
+export async function vyberPostavicku(jmeno) {
+  const { F, auth, db } = await firebase();
+  await F.setDoc(F.doc(db, "profily", auth.currentUser.uid), { postavicka: jmeno });
+  upravUcet({ postavicka: jmeno });
+}
+
+/* Odhlášení uklidí postup z prohlížeče, aby ho na společném počítači nedostal někdo další. */
+export async function odhlas() {
+  const { U, auth } = await firebase();
+  smaz(KLIC_UCTU);
+  Object.keys(KLICE).forEach(smaz);
+  await U.signOut(auth);
+}
+
+export async function smazUcet() {
+  const { U, F, auth, db } = await firebase();
+  const uid = auth.currentUser.uid;
+  await F.deleteDoc(F.doc(db, "postup", uid));
+  await F.deleteDoc(F.doc(db, "profily", uid));
+  await U.deleteUser(auth.currentUser);
+  smaz(KLIC_UCTU);
+}
+
+/* ---------- v aplikacích: <script type="module" src="../../js/ucet.js" data-aplikace> ---------- */
+if (zapnuto && prihlasen() && document.querySelector("script[data-aplikace]")) {
+  const zmeneno = () => {
+    const u = ctiUcet();
+    return !!u && !u.odhlasen && Object.keys(KLICE).some(k => cti(k) !== (u.zaklad[k] ?? null));
+  };
+  const posli = () => { if (zmeneno()) synchronizuj(false).catch(() => {}); };
+  const spust = () => {
+    setInterval(posli, 10000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") posli(); });
+  };
+  synchronizuj(true).then(prepsano => { if (prepsano) location.reload(); else spust(); }, spust);   // bez internetu se učí dál a pošle se to později
+}

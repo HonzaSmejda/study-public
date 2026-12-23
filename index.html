@@ -15,6 +15,12 @@
        Nová aplikace = nová <li> (předmět je v <em>). Až bude aplikací hodně, dají se rozdělit do sekcí po předmětech. */
     main { max-width: 960px; margin: 0 auto; padding: 32px 16px 40px; }
     h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 0 0 8px; }
+    .hlava { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .ucet { flex: none; padding: 8px 12px; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid var(--okraj); border-radius: var(--radius); background: var(--plocha); }
+    .ucet img { width: 32px; height: 32px; }
+    .ucet:has(img) { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px; }
+    .ucet:hover { border-color: var(--akcent); }
+    .ucet[hidden] { display: none; }
     .veta { color: var(--text-2); margin: 0 0 28px; }
     .aplikace em { display: block; font-style: normal; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--akcent); padding: 0 4px 2px; }
     .aplikace { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -42,7 +48,10 @@
 </head>
 <body>
   <main>
-    <h1>Aprendo</h1>
+    <div class="hlava">
+      <h1>Aprendo</h1>
+      <a class="ucet" id="ucet" href="ucet/" hidden>Přihlásit se</a>
+    </div>
     <p class="veta">Aplikace na procvičování do školy.</p>
 
     <ul class="aplikace">
@@ -74,6 +83,24 @@
 
     <p class="vzkaz">Elen je frajerka</p>
   </main>
-  <footer>Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</footer>
+  <footer id="pata">Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</footer>
+  <script type="module">
+    import { zapnuto, prihlasen, postavicka } from "./js/ucet.js";
+    if (zapnuto) {
+      const odkaz = document.getElementById("ucet");
+      odkaz.hidden = false;
+      if (prihlasen()) {
+        odkaz.textContent = "Můj účet";
+        if (postavicka()) {
+          const obrazek = new Image(32, 32);
+          obrazek.src = "img/postavicky/" + postavicka() + ".svg"; obrazek.alt = "";
+          odkaz.prepend(obrazek);
+        }
+      }
+      document.getElementById("pata").textContent = prihlasen()
+        ? "Postup se ukládá do tvého účtu."
+        : "Učit se dá i bez přihlášení. Postup si pak pamatuje jen tvůj prohlížeč.";
+    }
+  </script>
 </body>
 </html>
