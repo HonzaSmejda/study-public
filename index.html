@@ -16,6 +16,7 @@
     main { max-width: 960px; margin: 0 auto; padding: 32px 16px 40px; }
     h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 0 0 8px; }
     .hlava h1 { margin-right: auto; }
+    @media (max-width: 480px) { .hlava:not(:has(.ucet[hidden])) { padding-bottom: 12px; } .hlava:not(:has(.ucet[hidden])) h1 { flex: 1 0 100%; } }
     .hlava { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
     .ucet { flex: none; padding: 8px 12px; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid var(--okraj); border-radius: var(--radius); background: var(--plocha); }
     .ucet img { width: 32px; height: 32px; }
