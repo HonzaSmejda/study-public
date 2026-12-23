@@ -32,7 +32,8 @@ const KLICE = {
   },
   "aventura2-v4": (m, c) => ({ ...c, ...m, views: { ...c.views, ...m.views } }),
   "aprendo-ivt-python-v1": spojUlohy,
-  "aprendo-fyzika-teplo-v1": spojUlohy
+  "aprendo-fyzika-teplo-v1": spojUlohy,
+  "aprendo-chemie-reakce-v1": spojUlohy
 };
 
 /* { umim: { id: 1 }, chyby: [id], nejlepsi } */

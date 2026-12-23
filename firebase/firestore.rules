@@ -23,8 +23,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['data'])
         && request.resource.data.data is map
         // nová aplikace s postupem = nový klíč tady i v js/ucet.js
-        && request.resource.data.data.keys().hasOnly(['aprendo-literatura-v1', 'aprendo-jazyky-sveta-v1', 'aventura2-v4', 'aprendo-ivt-python-v1', 'aprendo-fyzika-teplo-v1'])
-        && text('aprendo-literatura-v1') && text('aprendo-jazyky-sveta-v1') && text('aventura2-v4') && text('aprendo-ivt-python-v1') && text('aprendo-fyzika-teplo-v1');
+        && request.resource.data.data.keys().hasOnly(['aprendo-literatura-v1', 'aprendo-jazyky-sveta-v1', 'aventura2-v4', 'aprendo-ivt-python-v1', 'aprendo-fyzika-teplo-v1', 'aprendo-chemie-reakce-v1'])
+        && text('aprendo-literatura-v1') && text('aprendo-jazyky-sveta-v1') && text('aventura2-v4') && text('aprendo-ivt-python-v1') && text('aprendo-fyzika-teplo-v1') && text('aprendo-chemie-reakce-v1');
     }
 
     // ---------- profil: jen majitel, spolužáci mají přezdívku a postavičku ve třídě ----------
