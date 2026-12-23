@@ -31,12 +31,16 @@ const KLICE = {
     return { ...c, ...m, chyby: spojChyby(m.chyby, c.chyby), nejlepsi: n.length ? Math.max(...n) : null };
   },
   "aventura2-v4": (m, c) => ({ ...c, ...m, views: { ...c.views, ...m.views } }),
-  "aprendo-ivt-python-v1": (m, c) => {
-    const umim = { ...c.umim, ...m.umim }, n = [m.nejlepsi, c.nejlepsi].filter(x => x != null);
-    return { ...c, ...m, umim, nejlepsi: n.length ? Math.max(...n) : null,
-      chyby: [...new Set([...(m.chyby || []), ...(c.chyby || [])])].filter(id => !umim[id]) };
-  }
+  "aprendo-ivt-python-v1": spojUlohy,
+  "aprendo-fyzika-teplo-v1": spojUlohy
 };
+
+/* { umim: { id: 1 }, chyby: [id], nejlepsi } */
+function spojUlohy(m, c) {
+  const umim = { ...c.umim, ...m.umim }, n = [m.nejlepsi, c.nejlepsi].filter(x => x != null);
+  return { ...c, ...m, umim, nejlepsi: n.length ? Math.max(...n) : null,
+    chyby: [...new Set([...(m.chyby || []), ...(c.chyby || [])])].filter(id => !umim[id]) };
+}
 
 function spojChyby(m = [], c = []) {
   const klic = o => [o.velke, o.q, [].concat(o.spravne).join(","), o.uryvek && o.uryvek.text].join("|");
