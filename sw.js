@@ -2,7 +2,7 @@
    Se signálem se vždy bere čerstvá verze ze sítě, uložená kopie se použije jen offline nebo když síť do 3 s neodpoví.
    Nová aplikace nebo nový soubor: připiš ho do SOUBORY a zvyš VERZE. */
 "use strict";
-const VERZE = "aprendo-2";
+const VERZE = "aprendo-3";
 const PISMA = "aprendo-pisma";
 const SOUBORY = [
   "./",
@@ -13,6 +13,10 @@ const SOUBORY = [
   "cestina/literatura/js/data.js",
   "css/uvod.css",
   "css/zaklad.css",
+  "chemie/reakce-a-rovnovaha/css/styl.css",
+  "chemie/reakce-a-rovnovaha/",
+  "chemie/reakce-a-rovnovaha/js/app.js",
+  "chemie/reakce-a-rovnovaha/js/ulohy.js",
   "fyzika/teplo-a-plyny/css/styl.css",
   "fyzika/teplo-a-plyny/",
   "fyzika/teplo-a-plyny/js/app.js",
