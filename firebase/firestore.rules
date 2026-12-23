@@ -9,18 +9,24 @@ service cloud.firestore {
           || (request.resource.data.data[klic] is string && request.resource.data.data[klic].size() < 300000);
       }
       allow get, delete: if jeMuj();
+      // postup se ukládá až po dokončené registraci (přezdívka a potvrzený věk)
       allow create, update: if jeMuj()
+        && exists(/databases/$(database)/documents/profily/$(uid))
         && request.resource.data.keys().hasOnly(['data'])
         && request.resource.data.data is map
         // nová aplikace s postupem = nový klíč tady i v js/ucet.js
         && request.resource.data.data.keys().hasOnly(['aprendo-literatura-v1', 'aprendo-jazyky-sveta-v1', 'aventura2-v4'])
         && text('aprendo-literatura-v1') && text('aprendo-jazyky-sveta-v1') && text('aventura2-v4');
     }
-    // Postavička je zvlášť, aby se dala později ukázat ve třídě bez postupu. Zatím ji vidí jen majitel.
+    // Přezdívka a postavička jsou zvlášť, aby se daly později ukázat ve třídě bez postupu. Zatím je vidí jen majitel.
+    // vek: '15' = je mu aspoň 15, 'rodic' = je mladší a potvrdil souhlas rodiče.
     match /profily/{uid} {
       allow get, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['postavicka'])
+        && request.resource.data.keys().hasOnly(['prezdivka', 'postavicka', 'vek'])
+        && request.resource.data.prezdivka is string
+        && request.resource.data.prezdivka.size() >= 2 && request.resource.data.prezdivka.size() <= 20
+        && request.resource.data.vek in ['15', 'rodic']
         && request.resource.data.postavicka in ['kaktus', 'toust', 'duch', 'brambora', 'chobotnice', 'ponozka', 'avokado', 'tucnak'];
     }
   }

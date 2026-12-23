@@ -83,12 +83,13 @@
 
     <p class="vzkaz">Elen je frajerka</p>
   </main>
-  <footer id="pata">Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</footer>
+  <footer><span id="pata">Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</span> <a id="zasady" href="zasady/" hidden>Ochrana údajů</a></footer>
   <script type="module">
     import { zapnuto, prihlasen, postavicka } from "./js/ucet.js";
     if (zapnuto) {
       const odkaz = document.getElementById("ucet");
       odkaz.hidden = false;
+      document.getElementById("zasady").hidden = false;
       if (prihlasen()) {
         odkaz.textContent = "Můj účet";
         if (postavicka()) {

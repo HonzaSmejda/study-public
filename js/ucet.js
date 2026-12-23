@@ -1,4 +1,4 @@
-/* Účet, postavička a přenášení postupu mezi zařízeními.
+/* Účet, profil a přenášení postupu mezi zařízeními.
    Aplikace si dál ukládají postup do localStorage a o účtu nic nevědí. Tenhle skript jejich
    klíče u přihlášeného člověka porovnává s kopií ve Firestore (postup/{uid}).
    Kdo přihlášený není, tomu se z Firebase nic nestahuje. */
@@ -130,22 +130,26 @@ async function jednaSynchronizace(cela) {
   return prepsano;
 }
 
-/* Po přihlášení: postup z tohohle prohlížeče se spojí s postupem v účtu.
-   Zbyl-li tu postup někoho jiného (vypršelo mu přihlášení), do cizího účtu nepatří. */
-export async function pripoj(uid) {
-  let ucet = ctiUcet();
-  if (ucet && ucet.uid !== uid) { Object.keys(KLICE).forEach(smaz); ucet = null; }
-  pis(KLIC_UCTU, JSON.stringify({ zaklad: {}, ...ucet, uid, odhlasen: undefined }));
-  const { F, db } = await firebase();
-  const profil = await F.getDoc(F.doc(db, "profily", uid));
-  if (profil.exists()) upravUcet({ postavicka: profil.data().postavicka });
-  await synchronizuj(true);
+/* Profil { prezdivka, postavicka, vek }. Kdo ho nemá, nedokončil registraci a nic se mu neukládá. */
+export async function nactiProfil() {
+  const { F, auth, db } = await firebase();
+  const profil = await F.getDoc(F.doc(db, "profily", auth.currentUser.uid));
+  return profil.exists() ? profil.data() : null;
 }
 
-export async function vyberPostavicku(jmeno) {
+export async function ulozProfil(profil) {
   const { F, auth, db } = await firebase();
-  await F.setDoc(F.doc(db, "profily", auth.currentUser.uid), { postavicka: jmeno });
-  upravUcet({ postavicka: jmeno });
+  await F.setDoc(F.doc(db, "profily", auth.currentUser.uid), profil);
+  if (ctiUcet()) upravUcet({ postavicka: profil.postavicka });
+}
+
+/* Po přihlášení: postup z tohohle prohlížeče se spojí s postupem v účtu.
+   Zbyl-li tu postup někoho jiného (vypršelo mu přihlášení), do cizího účtu nepatří. */
+export async function pripoj(uid, profil) {
+  let ucet = ctiUcet();
+  if (ucet && ucet.uid !== uid) { Object.keys(KLICE).forEach(smaz); ucet = null; }
+  pis(KLIC_UCTU, JSON.stringify({ zaklad: {}, ...ucet, uid, postavicka: profil.postavicka, odhlasen: undefined }));
+  await synchronizuj(true);
 }
 
 /* Odhlášení uklidí postup z prohlížeče, aby ho na společném počítači nedostal někdo další. */
