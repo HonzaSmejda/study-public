@@ -737,6 +737,31 @@ const norm = s => s.toLowerCase()
   .replace(/^(el|la|los|las|un|una)\s+/,"")
   .replace(/\s+/g," ").trim();
 
+/* Všechny uznávané zápisy jednoho významu nebo slovíčka:
+   „tichý, -á; mlčenlivý, -á“ → tichý, tichá, mlčenlivý, mlčenlivá. Závorka je nepovinná, „bien/mal“ jsou dvě možnosti. */
+function forms(text){
+  const out = new Set();
+  const plain = text.replace(/~/g," ");
+  [plain.replace(/\([^)]*\)/g," "), plain.replace(/[()]/g," ")].forEach(variant => {
+    let last = "";
+    variant.split(/[,;]/).map(x => x.trim()).filter(Boolean).forEach(part => {
+      if(/^-\S/.test(part)){
+        const end = part.slice(1).split(/\s/)[0];
+        if(last) out.add(norm(end.length === 1 ? last.slice(0,-1)+end : last+end));
+        return;
+      }
+      last = part;
+      const words = part.split(/\s+/), i = words.findIndex(x => x.includes("/"));
+      if(i < 0) out.add(norm(part));
+      else words[i].split("/").forEach(x => out.add(norm([...words.slice(0,i), x, ...words.slice(i+1)].join(" "))));
+    });
+  });
+  out.delete("");
+  return [...out];
+}
+/* Mají dvě slovíčka společný význam (amar × querer = milovat)? Pak nesmí být spolu v jedné otázce kvízu. */
+const sameMeaning = (a,b) => { const m = forms(a.cz); return forms(b.cz).some(x => m.includes(x)); };
+
 const shuffle = a => { const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]];} return x; };
 
 function activeKeys(){
@@ -949,7 +974,7 @@ function renderCard(){
 
 function renderQuiz(){
   const w = state.queue[state.pos];
-  const others = shuffle(pool().filter(x => x !== w && answer_(x) !== answer_(w)));
+  const others = shuffle(pool().filter(x => x !== w && !sameMeaning(x, w)));
   const sameTheme = others.filter(x => x.l === w.l && x.t === w.t);
   const picks = (sameTheme.length >= 3 ? sameTheme : others).slice(0,3);
   const opts = shuffle([w, ...picks]);
@@ -973,8 +998,11 @@ function renderQuiz(){
       if(opts[j] === w) b.classList.add("correct");
       else if(j === i) b.classList.add("wrong");
     });
-    const view = state.view;
-    setTimeout(() => { state.locked = false; if(state.view === view) next(); }, ok ? 650 : 1500);
+    const queue = state.queue, pos = state.pos;
+    setTimeout(() => {
+      if(state.queue !== queue || state.pos !== pos) return; /* mezitím začalo jiné kolo */
+      state.locked = false; next();
+    }, ok ? 650 : 1500);
   }
 }
 
@@ -1011,9 +1039,9 @@ function renderWrite(){
     const given = norm(input.value);
     if(!given) return;
     const accepted = [answer_(w), ...(state.dir==="cz-es" ? (w.alt||[]) : [])]
-      .flatMap(a => a.split(/[,/]/).map(x => norm(x)))
-      .filter(Boolean);
-    const ok = accepted.some(a => a === given || (a.length>4 && given.length>4 && a.includes(given)));
+      .flatMap(forms);
+    /* Stačí i část víceslovné odpovědi, ale jen celá slova: „trpělivý“ není „netrpělivý“. */
+    const ok = accepted.some(a => a === given || (given.length>4 && (" "+a+" ").includes(" "+given+" ")));
     state.answered++;
     if(ok){ state.right++; bod(w); }
     else { state.misses.push(w); state.queue.splice(Math.min(state.pos+4, state.queue.length), 0, w); }
