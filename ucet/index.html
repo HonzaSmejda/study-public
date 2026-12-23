@@ -9,41 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="../css/zaklad.css">
-  <style>
-    main { max-width: 400px; margin: 0 auto; padding: 20px 16px 48px; }
-    .zpet { display: inline-block; padding: 8px 0; margin-bottom: 20px; font-weight: 600; text-decoration: none; }
-    h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 8px; }
-    h2 { font-size: 1rem; margin: 0 0 6px; }
-    p { margin: 0 0 16px; }
-    .tise { color: var(--text-2); font-size: 0.9rem; }
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 14px; }
-    input { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 10px 12px; font: inherit; color: var(--text);
-      background: var(--plocha); border: 1px solid var(--okraj); border-radius: var(--radius); }
-    input:focus-visible, button:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
-    button { font: inherit; font-weight: 600; cursor: pointer; }
-    button:disabled { opacity: 0.6; cursor: default; }
-    .tl { display: block; width: 100%; min-height: 48px; padding: 10px 16px; border-radius: var(--radius);
-      border: 1px solid var(--okraj); background: var(--plocha); color: var(--text); margin-bottom: 12px; }
-    .tl.hlavni { background: var(--akcent); border-color: var(--akcent); color: var(--akcent-text); }
-    .odkaz { background: none; border: 0; padding: 10px 0; color: var(--akcent); text-decoration: underline; }
-    .radek { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
-    .nebo { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-size: 0.9rem; margin: 8px 0 16px; }
-    .nebo::before, .nebo::after { content: ""; flex: 1; border-top: 1px solid var(--okraj); }
-    #zprava { font-weight: 600; margin: 0 0 16px; }
-    #zprava:empty { display: none; }
-    #zprava.chyba { color: #b91c1c; }
-    @media (prefers-color-scheme: dark) { #zprava.chyba { color: #fca5a5; } }
-    .udaje { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--okraj); }
-    .volba { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 500; font-size: 1rem; }
-    .volba input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: var(--akcent); }
-    fieldset { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
-    legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
-    .postavicky { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .postavicky button { padding: 6px 2px; background: var(--plocha); color: var(--text); border: 2px solid var(--okraj); border-radius: var(--radius); font-size: 0.72rem; }
-    .postavicky button[aria-pressed="true"] { border-color: var(--akcent); }
-    .postavicky img { width: 100%; max-width: 64px; margin: 0 auto 2px; }
-    [hidden] { display: none !important; }
-  </style>
+  <link rel="stylesheet" href="../css/ucet.css">
 </head>
 <body>
   <main>
@@ -103,12 +69,13 @@
         <legend>Vyber si postavičku</legend>
         <div class="postavicky" id="postavicky"></div>
       </fieldset>
-      <a class="tl hlavni" href="../" style="text-align:center;text-decoration:none">Jít se učit</a>
+      <a class="tl hlavni" id="dal" href="../">Jít se učit</a>
+      <a class="tl" href="../tridy/">Moje třídy</a>
       <button class="tl" id="odhlasit" type="button">Odhlásit se</button>
       <p class="tise">Odhlášení uklidí postup z tohohle zařízení. V účtu zůstane.</p>
       <button class="odkaz" id="smazat" type="button">Smazat účet</button>
       <form id="potvrzeni" hidden>
-        <p>Účet i postup v něm se smažou napořád. V tomhle prohlížeči postup zůstane.</p>
+        <p>Účet i postup v něm se smažou napořád a zmizíš ze všech tříd. Třídu, kterou spravuješ, dostane na starost nejstarší člen. V tomhle prohlížeči postup zůstane.</p>
         <label id="poleOvereni">Pro potvrzení napiš heslo <input type="password" id="overeni" autocomplete="current-password"></label>
         <button class="tl" type="submit">Opravdu smazat účet</button>
         <button class="odkaz" id="nesmazat" type="button">Nechat účet být</button>
@@ -117,13 +84,14 @@
 
     <section class="udaje tise" id="udaje" hidden>
       <h2>Co se o tobě ukládá</h2>
-      <p>E-mail, přezdívka, postavička, potvrzení věku a postup v aplikacích, u přihlášení přes Google i jméno a adresa profilové fotky z Googlu. Ostatní uživatelé nic z toho nevidí. Účet si můžeš kdykoli smazat.</p>
+      <p>E-mail, přezdívka, postavička, potvrzení věku a postup v aplikacích, u přihlášení přes Google i jméno a adresa profilové fotky z Googlu. Přezdívku, postavičku a týdenní body uvidí jen lidé ve třídách, do kterých vstoupíš. Účet si můžeš kdykoli smazat.</p>
       <p><a href="../zasady/">Celé zásady ochrany údajů</a></p>
     </section>
   </main>
 
   <script type="module">
     import { zapnuto, firebase, synchronizuj, pripoj, odhlas, smazUcet, nactiProfil, ulozProfil, POSTAVICKY } from "../js/ucet.js";
+    import { prejmenujVeTridach } from "../js/tridy.js";
     const $ = id => document.getElementById(id);
     const CHYBY = {
       "auth/invalid-credential": "E-mail nebo heslo nesedí. Pokud máš účet přes Google, použij tlačítko nahoře.",
@@ -163,6 +131,7 @@
       }
       $("nadpis").textContent = "Ahoj, " + profil.prezdivka;
       $("prezdivka").value = profil.prezdivka;
+      if (sessionStorage.getItem("aprendo-pozvanka")) { $("dal").textContent = "Pokračovat do třídy"; $("dal").href = "../tridy/"; }
       $("kdo").textContent = uzivatel.email;
       $("poleOvereni").hidden = !maHeslo(uzivatel);
       $("overeni").required = maHeslo(uzivatel);
@@ -177,7 +146,7 @@
         return b;
       }));
     }
-    async function zmenProfil(zmena) { const novy = { ...profil, ...zmena }; await ulozProfil(novy); profil = novy; }
+    async function zmenProfil(zmena) { const novy = { ...profil, ...zmena }; await ulozProfil(novy); profil = novy; await prejmenujVeTridach(novy); }
 
     /* věk: vrátí "15", "rodic", nebo null, když ještě není všechno vyplněné */
     function vek(kde) {

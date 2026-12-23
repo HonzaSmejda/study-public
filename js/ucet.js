@@ -30,7 +30,12 @@ const KLICE = {
     const n = [m.nejlepsi, c.nejlepsi].filter(x => x != null);
     return { ...c, ...m, chyby: spojChyby(m.chyby, c.chyby), nejlepsi: n.length ? Math.max(...n) : null };
   },
-  "aventura2-v4": (m, c) => ({ ...c, ...m, views: { ...c.views, ...m.views } })
+  "aventura2-v4": (m, c) => ({ ...c, ...m, views: { ...c.views, ...m.views } }),
+  "aprendo-ivt-python-v1": (m, c) => {
+    const umim = { ...c.umim, ...m.umim }, n = [m.nejlepsi, c.nejlepsi].filter(x => x != null);
+    return { ...c, ...m, umim, nejlepsi: n.length ? Math.max(...n) : null,
+      chyby: [...new Set([...(m.chyby || []), ...(c.chyby || [])])].filter(id => !umim[id]) };
+  }
 };
 
 function spojChyby(m = [], c = []) {
@@ -47,6 +52,46 @@ function spoj(klic, mistni, cloud) {
 const cti = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const pis = (k, v) => localStorage.setItem(k, v);
 const smaz = k => { try { localStorage.removeItem(k); } catch (e) { /* nic */ } };
+
+/* ---------- týden a body do třídy ---------- */
+/* Týden se jmenuje podle svého pondělí, např. "2026-12-21". */
+const datum = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, "0")).join("-");
+function pondeli(posun) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7 + posun); return datum(d); }
+export const tyden = () => pondeli(0);
+export const minulyTyden = () => pondeli(-7);
+
+const KLIC_BODU = "aprendo-body-v1";   // { den, tyden, hotove: [otisk otázky], cekaji: počet neodeslaných bodů }
+function ctiBody() {
+  let b = null;
+  try { b = JSON.parse(cti(KLIC_BODU)); } catch (e) { /* nic */ }
+  const den = datum(new Date()), t = tyden();
+  if (!b || b.den !== den) b = { den, tyden: t, hotove: [], cekaji: b && b.tyden === t ? b.cekaji : 0 };
+  return b;
+}
+function otisk(text) { let h = 5381; for (let i = 0; i < text.length; i++) h = (h * 33 ^ text.charCodeAt(i)) >>> 0; return h.toString(36); }
+/* Bod za správnou odpověď, za stejnou otázku jen jednou denně. */
+function zapisBod(otazka) {
+  const b = ctiBody(), o = otisk(otazka);
+  if (b.hotove.includes(o)) return;
+  b.hotove.push(o); b.cekaji++;
+  try { pis(KLIC_BODU, JSON.stringify(b)); } catch (e) { /* plné úložiště */ }
+}
+async function odesliBody() {
+  const n = ctiBody().cekaji;
+  if (!n) return;
+  const { auth } = await firebase(), u = ctiUcet();
+  if (!u || !auth.currentUser || auth.currentUser.uid !== u.uid) return;
+  await (await import("./tridy.js")).prictiBody(n);
+  const b = ctiBody();
+  b.cekaji = Math.max(0, b.cekaji - n);
+  pis(KLIC_BODU, JSON.stringify(b));
+}
+/* dvě otevřená okna nesmí poslat stejné body dvakrát */
+export function posliBody() {
+  const prace = () => (fronta = fronta.then(odesliBody, odesliBody));
+  return navigator.locks ? navigator.locks.request("aprendo-body", prace) : prace();
+}
+
 function ctiUcet() { try { return JSON.parse(cti(KLIC_UCTU)); } catch (e) { return null; } }
 function upravUcet(zmena) { pis(KLIC_UCTU, JSON.stringify({ ...ctiUcet(), ...zmena })); }
 
@@ -147,26 +192,30 @@ export async function ulozProfil(profil) {
    Zbyl-li tu postup někoho jiného (vypršelo mu přihlášení), do cizího účtu nepatří. */
 export async function pripoj(uid, profil) {
   let ucet = ctiUcet();
-  if (ucet && ucet.uid !== uid) { Object.keys(KLICE).forEach(smaz); ucet = null; }
+  if (ucet && ucet.uid !== uid) { uklidPostup(); ucet = null; }
   pis(KLIC_UCTU, JSON.stringify({ zaklad: {}, ...ucet, uid, postavicka: profil.postavicka, odhlasen: undefined }));
   await synchronizuj(true);
 }
+
+function uklidPostup() { [...Object.keys(KLICE), KLIC_BODU].forEach(smaz); }
 
 /* Odhlášení uklidí postup z prohlížeče, aby ho na společném počítači nedostal někdo další. */
 export async function odhlas() {
   const { U, auth } = await firebase();
   smaz(KLIC_UCTU);
-  Object.keys(KLICE).forEach(smaz);
+  uklidPostup();
   await U.signOut(auth);
 }
 
 export async function smazUcet() {
   const { U, F, auth, db } = await firebase();
   const uid = auth.currentUser.uid;
+  await (await import("./tridy.js")).opustVsechny();
   await F.deleteDoc(F.doc(db, "postup", uid));
   await F.deleteDoc(F.doc(db, "profily", uid));
   await U.deleteUser(auth.currentUser);
   smaz(KLIC_UCTU);
+  smaz(KLIC_BODU);
 }
 
 /* ---------- v aplikacích: <script type="module" src="../../js/ucet.js" data-aplikace> ---------- */
@@ -175,7 +224,12 @@ if (zapnuto && prihlasen() && document.querySelector("script[data-aplikace]")) {
     const u = ctiUcet();
     return !!u && !u.odhlasen && Object.keys(KLICE).some(k => cti(k) !== (u.zaklad[k] ?? null));
   };
-  const posli = () => { if (zmeneno()) synchronizuj(false).catch(() => {}); };
+  window.addEventListener("aprendo-bod", e => { if (prihlasen()) zapisBod(e.detail); });
+  const posli = () => {
+    if (!prihlasen()) return;
+    if (zmeneno()) synchronizuj(false).catch(() => {});
+    if (ctiBody().cekaji) posliBody().catch(() => {});
+  };
   const spust = () => {
     setInterval(posli, 10000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") posli(); });
