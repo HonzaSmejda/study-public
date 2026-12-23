@@ -23,7 +23,7 @@
     });
     D.autori = autori;
     var temata = {};
-    Object.keys(D.temata).forEach(function (t) { var o = D.obdobi.filter(function (x) { return x.id === D.temata[t].obdobi; })[0]; if (o && !o.jenAutori) temata[t] = D.temata[t]; });
+    Object.keys(D.temata).forEach(function (t) { var o = D.obdobi.filter(function (x) { return x.id === D.temata[t].obdobi; })[0]; if (o && (!o.jenAutori || Object.keys(autori).some(function (id) { return autori[id].tema === t; }))) temata[t] = D.temata[t]; });
     D.temata = temata;
     var cviceni = {};
     Object.keys(D.cviceni).forEach(function (id) { if (autori[id]) cviceni[id] = D.cviceni[id]; });
@@ -356,7 +356,7 @@
     });
     h += jinyNazev ? ha + hk : hk + ha;
     Object.keys(D.temata).forEach(function (tid) {
-      var t = D.temata[tid]; if (t.obdobi !== oid) return;
+      var t = D.temata[tid]; if (t.obdobi !== oid || obdobi(oid).jenAutori) return;
       h += "<h3>" + esc(t.nazev) + '</h3><div class="blok"><ul class="body">' + t.body.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div>";
     });
     app.innerHTML = h;
