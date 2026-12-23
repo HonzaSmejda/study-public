@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Návrh 2: Okna v paneláku – Aprendo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a1024">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@700&family=Tilt+Neon&family=Tilt+Warp&family=Reddit+Sans:wght@500;700;800&display=swap">
+  <style>
+    /* Koncept: Aprendo je jako panelák pozdě večer. Každá aplikace je okno, kde se ještě svítí a někdo se tam učí.
+       Vybereš předmět a v ostatních bytech se zhasne. */
+    :root { --nebe: #1a1024; --panel: #3b3345; --panel-2: #332b3d; --spara: #241d2d; --text: #fff8ee; --text-2: #d5cad9; --neon: #ff5d8f; --barva: #ffcf70; color-scheme: dark; }
+    [data-p="zemepis"] { --barva: #ff9a62; } [data-p="spanelstina"] { --barva: #b48cff; } [data-p="cestina"] { --barva: #ffd84a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); font: 500 1rem/1.4 "Reddit Sans", system-ui, sans-serif; background: var(--nebe); }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .nebe { background: radial-gradient(60% 90% at 50% 110%, #5b2f5e, transparent), linear-gradient(#150d1e, #2d1839); padding: 26px 18px 0; text-align: center; position: relative; overflow: hidden; }
+    .nebe i { position: absolute; width: 58px; height: 58px; right: 9%; top: 22px; border-radius: 50%; box-shadow: inset -15px 6px 0 #ffeecb; transform: rotate(18deg); }
+    h1 { position: relative; display: inline-block; margin: 26px 0 0; font: 400 clamp(4rem, 21vw, 8rem)/.9 "Tilt Neon", sans-serif; color: #ffe3ec; text-shadow: 0 0 6px var(--neon), 0 0 22px var(--neon), 0 0 60px rgb(255 60 120 / .7); }
+    .kostra { height: 34px; margin: 2px auto 0; width: min(76vw, 520px); border-top: 3px solid #6b5a75; background: repeating-linear-gradient(90deg, #6b5a75 0 3px, transparent 3px 48px), repeating-linear-gradient(55deg, transparent 0 22px, #57485f 22px 24px); opacity: .8; }
+    .dum { background: repeating-linear-gradient(90deg, transparent 0 calc(50% - 1px), var(--spara) calc(50% - 1px) 50%), linear-gradient(100deg, var(--panel), var(--panel-2)); border-top: 10px solid #51465c; padding: 18px 18px 130px; }
+    .obsah { max-width: 1040px; margin: 0 auto; }
+    .sklo { background: linear-gradient(155deg, rgb(255 255 255 / .28), rgb(255 255 255 / .09) 45%, rgb(255 255 255 / .05)); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(255 255 255 / .17), 0 8px 24px rgb(0 0 0 / .3); }
+    .rada { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tl { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 18px; border-radius: 12px; color: inherit; text-decoration: none; font-weight: 700; }
+    .tl:first-child { flex: 1; } .tl img { width: 34px; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+    li a { display: block; color: inherit; text-decoration: none; }
+    .okno { position: relative; display: block; aspect-ratio: 1 / 1.02; overflow: hidden; border: 7px solid #efe6da; border-radius: 4px; background: radial-gradient(75% 60% at 50% 4%, #fff6d8, transparent 70%), linear-gradient(var(--barva), color-mix(in srgb, var(--barva) 55%, #47203c)); box-shadow: 0 0 44px color-mix(in srgb, var(--barva) 55%, transparent), 0 7px 0 #8d8093; transition: filter .5s, box-shadow .5s; }
+    .okno svg { position: absolute; left: 9%; top: 9%; width: 46%; height: 46%; color: #3a1b38; }
+    .okno img { position: absolute; right: 2%; bottom: -5%; width: 60%; }
+    .okno::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 13%; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 5px, rgb(255 255 255 / .3) 5px 10px); box-shadow: 0 0 10px rgb(0 0 0 / .2); }
+    .okno::after { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / .3) 32% 41%, transparent 41% 46%, rgb(255 255 255 / .2) 46% 49%, transparent 49%); }
+    .cedule { position: relative; z-index: 2; display: block; margin: -26px 8px 0; padding: 10px 12px 11px; border-radius: 12px; background-color: rgb(40 26 48 / .45); }
+    strong { display: block; font: 400 1.12rem/1.15 "Tilt Warp", sans-serif; } em { font-style: normal; font-weight: 700; font-size: .9rem; color: var(--barva); }
+    .cedule span { display: block; font-size: .87rem; line-height: 1.25; color: var(--text-2); }
+    li.tma .okno { filter: brightness(.2) saturate(.5); box-shadow: 0 7px 0 #5d5264; } li.tma { opacity: .75; }
+    .prosteradlo { width: min(330px, 92%); margin: 44px auto 0; padding: 26px 16px 30px; text-align: center; color: #c5265d; background: linear-gradient(90deg, #e9e2ea, #fff 20%, #e4dbe6 45%, #fff 70%, #e0d6e3); font: 700 1.75rem/1.1 "Playpen Sans", cursive; transform: rotate(-1.4deg); clip-path: polygon(0 0, 50% 5%, 100% 0, 98% 95%, 74% 100%, 48% 94%, 24% 100%, 2% 95%); }
+    footer { margin: 26px 0 0; font-size: .92rem; color: var(--text-2); text-align: center; }
+    nav { position: fixed; z-index: 4; left: 14px; right: 14px; bottom: 16px; max-width: 540px; margin: auto; display: flex; gap: 6px; padding: 7px; border-radius: 18px; overflow-x: auto; }
+    nav button { flex: 1 0 auto; min-height: 48px; padding: 6px 10px; border: 0; border-radius: 12px; background: transparent; color: #fff; font: 700 .92rem "Reddit Sans", sans-serif; cursor: pointer; }
+    nav button[aria-pressed="true"] { background: var(--barva); color: #2a1530; box-shadow: 0 0 22px var(--barva); }
+    @media (min-width: 720px) { .dum { background: repeating-linear-gradient(90deg, transparent 0 258px, var(--spara) 258px 260px), linear-gradient(100deg, var(--panel), var(--panel-2)); padding-top: 26px; } ul { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 34px 30px; } .tl:first-child { flex: none; } .rada { justify-content: space-between; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="nebe"><i aria-hidden="true"></i><h1>Aprendo</h1><div class="kostra" aria-hidden="true"></div></header>
+  <main class="dum"><div class="obsah">
+    <div class="rada"><a class="tl sklo" href="../cestina/literatura/">Pokračovat: Literatura</a><a class="tl sklo" href="#"><img src="noc/duch.svg" alt="">Účet</a></div>
+    <ul>
+      <li data-p="zemepis"><a href="../zemepis/asie-naslepo/"><span class="okno"><svg aria-hidden="true"><use href="noc/ikony.svg#asie"/></svg><img src="noc/tucnak.svg" alt=""></span><span class="cedule sklo"><strong>Asie naslepo</strong><em>Zeměpis</em><span>Slepá mapa, kvíz, test</span></span></a></li>
+      <li data-p="spanelstina"><a href="../spanelstina/slovicka/"><span class="okno"><svg aria-hidden="true"><use href="noc/ikony.svg#slovicka"/></svg><img src="noc/kaktus.svg" alt=""></span><span class="cedule sklo"><strong>Slovíčka</strong><em>Španělština</em><span>Aventura nueva 2</span></span></a></li>
+      <li data-p="cestina"><a href="../cestina/literatura/"><span class="okno"><svg aria-hidden="true"><use href="noc/ikony.svg#literatura"/></svg><img src="noc/brambora.svg" alt=""></span><span class="cedule sklo"><strong>Literatura</strong><em>Čeština</em><span>Od Komenského po osvícenství</span></span></a></li>
+      <li data-p="cestina"><a href="../cestina/jazyky-sveta/"><span class="okno"><svg aria-hidden="true"><use href="noc/ikony.svg#jazyky"/></svg><img src="noc/chobotnice.svg" alt=""></span><span class="cedule sklo"><strong>Jazyky světa</strong><em>Čeština</em><span>Jazykové skupiny, útvary češtiny</span></span></a></li>
+    </ul>
+    <p class="prosteradlo">Elen je frajerka</p>
+    <footer>Učit se dá i bez přihlášení. Postup si pak pamatuje jen tvůj prohlížeč.</footer>
+  </div></main>
+  <nav class="sklo" aria-label="Předměty"><button data-f="" aria-pressed="true">Vše</button><button data-f="zemepis" data-p="zemepis" aria-pressed="false">Zeměpis</button><button data-f="spanelstina" data-p="spanelstina" aria-pressed="false">Španělština</button><button data-f="cestina" data-p="cestina" aria-pressed="false">Čeština</button></nav>
+  <script>
+    document.querySelector("nav").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      document.querySelectorAll("li").forEach(l => l.classList.toggle("tma", !!b.dataset.f && l.dataset.p !== b.dataset.f));
+    });
+  </script>
+</body>
+</html>

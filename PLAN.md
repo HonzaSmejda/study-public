@@ -83,3 +83,12 @@ Rozhodnutí podle vzorníku ze studia (a proč):
 - Malé karty, mobile first: na mobilu 2 vedle sebe, na větší obrazovce kolik se vejde (min. 200 px). Všechny aplikace jsou v jedné mřížce a předmět je napsaný nad názvem karty. Až bude aplikací hodně, dají se rozdělit do sekcí po předmětech.
 - Španělština je hotová (PR #1), karta vede na slovíčka.
 - Název: **Aprendo** (španělsky „učím se“), vybral Honza 21. 11.
+
+## Nový vzhled úvodní stránky (noc 22.–23. 12. 2026)
+- Zadání: vlastní vizuál místo vzhledu Asie naslepo, spíš tmavé, skleněná tlačítka a nabídky. Aplikace předmětů zůstávají, jak jsou.
+- Tři návrhy podle postupu ze studia (nejdřív myšlenka): noční autobus, okna v paneláku (`navrhy/noc-panelak.html`), tabule po vyučování (`navrhy/noc-tabule.html`). Přehled je na `navrhy/`.
+- **Vybraný je noční autobus.** Sklo v něm má důvod (okno, za kterým projíždí město), předměty jsou zastávky jedné linky a Honza se v autobuse opravdu učí.
+- Vzhled je v `css/uvod.css`, chování v `js/uvod.js`, kresby v `img/predmety.svg`. `css/zaklad.css` používají další stránky, úvod už ne.
+- Nová aplikace = nové `<li>` v `index.html` (`data-p` = předmět). Zastávka v dolní nabídce se přidá sama, barvu předmětu nastavuje `[data-p]` v `css/uvod.css`.
+- Autobus jede jen po načtení a při přejezdu na jinou zastávku, pak se nic nepřekresluje. Při omezeném pohybu v systému nejede vůbec.
+- Po změně stylu nebo skriptu zvyš `?v=` v `index.html`.
