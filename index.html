@@ -15,7 +15,8 @@
        Nová aplikace = nová <li> (předmět je v <em>). Až bude aplikací hodně, dají se rozdělit do sekcí po předmětech. */
     main { max-width: 960px; margin: 0 auto; padding: 32px 16px 40px; }
     h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 0 0 8px; }
-    .hlava { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .hlava h1 { margin-right: auto; }
+    .hlava { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
     .ucet { flex: none; padding: 8px 12px; font-size: 0.9rem; font-weight: 600; text-decoration: none; border: 1px solid var(--okraj); border-radius: var(--radius); background: var(--plocha); }
     .ucet img { width: 32px; height: 32px; }
     .ucet:has(img) { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px; }
@@ -50,6 +51,7 @@
   <main>
     <div class="hlava">
       <h1>Aprendo</h1>
+      <a class="ucet" id="tridy" href="tridy/" hidden>Třídy</a>
       <a class="ucet" id="ucet" href="ucet/" hidden>Přihlásit se</a>
     </div>
     <p class="veta">Aplikace na procvičování do školy.</p>
@@ -89,6 +91,7 @@
     if (zapnuto) {
       const odkaz = document.getElementById("ucet");
       odkaz.hidden = false;
+      document.getElementById("tridy").hidden = false;
       document.getElementById("zasady").hidden = false;
       if (prihlasen()) {
         odkaz.textContent = "Můj účet";
