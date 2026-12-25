@@ -5,7 +5,7 @@ const zdroj = readFileSync(new URL("../../js/dotaznik-otazky.js", import.meta.ur
 const { OTAZKY, TEZSI, ZAVER, vsechny } = await import("data:text/javascript;charset=utf-8," + encodeURIComponent(zdroj));
 const kod = { id: "kod", text: "Kód (spojuje oba formuláře)", typ: "kratke" };
 const klikaci = [kod, ...OTAZKY.map(o => ({ id: o.id, text: o.text, typ: o.vic ? "vic" : "jedna", jine: !!o.jine, moznosti: vsechny(o) }))];
-const tezsi = [kod, ...[...TEZSI, ...ZAVER].map(o => ({ id: o.id, text: o.text, typ: o.kratke ? "kratke" : "dlouhe" }))];
+const tezsi = [kod, ...[...TEZSI, ...ZAVER].map(o => ({ id: o.id, text: o.text, typ: "dlouhe" }))];
 
 writeFileSync(new URL("formulare.gs", import.meta.url), `/* Vyrobeno programem vyrob-skript.mjs, ručně neupravovat. Návod: dotaznik/NAVOD.md */
 var KLIKACI = ${JSON.stringify(klikaci, null, 1)};

@@ -49,7 +49,6 @@ h1:focus { outline: none; }
 .pole { display: block; margin: 18px 0; font-weight: 700; font-size: 1.05rem; }
 .pole textarea, .pole input { display: block; width: 100%; margin-top: 8px; padding: 14px 16px; border: 0; border-radius: 16px; background: #0b1215; color: var(--text); font: 500 1.1rem/1.45 "Sofia Sans", system-ui, sans-serif; box-shadow: inset 0 0 0 2px #7f8f96; }
 .pole textarea { min-height: 150px; resize: vertical; }
-.pole.male textarea { min-height: 96px; }
 .jine { margin: 0 0 20px; }
 .ovladani { display: flex; gap: 10px; margin-top: 4px; }
 .ovladani .tl { min-height: 56px; }

@@ -23,8 +23,7 @@ export const FORMULARE = {
       "zmena": "entry.1638647489",
       "zmizi": "entry.1436276014",
       "chybelo": "entry.547862007",
-      "dodat": "entry.328012211",
-      "instagram": "entry.2042162146"
+      "dodat": "entry.328012211"
     }
   }
 };

@@ -143,11 +143,6 @@ var TEZSI = [
   "id": "dodat",
   "text": "Chceš něco dodat?",
   "typ": "dlouhe"
- },
- {
-  "id": "instagram",
-  "text": "Můžu se ti ozvat? Nech mi Instagram.",
-  "typ": "kratke"
  }
 ];
 

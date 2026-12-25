@@ -30,8 +30,7 @@ export const TEZSI = [
 ];
 /* Poslední obrazovka Levelu 2 */
 export const ZAVER = [
-  { id: "dodat", text: "Chceš něco dodat?" },
-  { id: "instagram", text: "Můžu se ti ozvat? Nech mi Instagram.", kratke: true }
+  { id: "dodat", text: "Chceš něco dodat?" }
 ];
 
 /* Všechny možnosti otázky v základním pořadí (bez „Jiné“) */

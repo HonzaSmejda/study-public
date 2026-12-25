@@ -3,7 +3,7 @@
 import { OTAZKY, TEZSI, ZAVER } from "./dotaznik-otazky.js";
 import { FORMULARE } from "./dotaznik-config.js";
 
-const N = OTAZKY.length, DIKY = N + 1, L2 = DIKY + 1, KONTAKT = L2 + TEZSI.length, KONEC = KONTAKT + 1;
+const N = OTAZKY.length, DIKY = N + 1, L2 = DIKY + 1, DODATEK = L2 + TEZSI.length, KONEC = DODATEK + 1;
 const obsah = document.getElementById("obsah"), trasa = document.getElementById("trasa");
 const KLIC = "aprendo-dotaznik", ROZDELANO = "aprendo-dotaznik-rozdelano";
 const OSTRY = FORMULARE !== null;
@@ -59,7 +59,7 @@ async function odesli(tlacitko, ktery) {
 /* Každá obrazovka je krok v historii, takže funguje i tlačítko Zpět v telefonu. */
 function povoleny(krok) {
   if (stav.poslano2) return KONEC;
-  if (stav.poslano1) return krok < DIKY ? DIKY : Math.min(krok, KONTAKT);
+  if (stav.poslano1) return krok < DIKY ? DIKY : Math.min(krok, DODATEK);
   krok = Math.min(krok, N);
   const chybi = OTAZKY.findIndex(o => !stav.odpovedi[o.id]?.length);     // dopředu jen přes zodpovězené
   return chybi < 0 ? krok : Math.min(krok, chybi + 1);
@@ -76,13 +76,13 @@ function kresli() {
   const druha = k >= L2 && k < KONEC, celkem = druha ? TEZSI.length + 1 : N, ted = druha ? k - L2 : k - 1;
   trasa.hidden = !(druha || (k >= 1 && k <= N));
   if (!trasa.hidden) {
-    document.getElementById("kde").textContent = druha ? (k === KONTAKT ? "Level 2, konečná" : `Level 2, otázka ${ted + 1} z ${TEZSI.length}`) : `Otázka ${ted + 1} z ${N}`;
+    document.getElementById("kde").textContent = druha ? (k === DODATEK ? "Level 2, konečná" : `Level 2, otázka ${ted + 1} z ${TEZSI.length}`) : `Otázka ${ted + 1} z ${N}`;
     const ol = trasa.querySelector("ol");
     if (ol.children.length !== celkem) ol.replaceChildren(...Array.from({ length: celkem }, () => document.createElement("li")));
     [...ol.children].forEach((li, i) => { li.className = i < ted ? "byl" : i === ted ? "tady" : ""; });
     ol.style.setProperty("--ujeto", ted / (celkem - 1));
   }
-  const obrazovka = k === 0 ? uvod() : k <= N ? otazka(OTAZKY[k - 1]) : k === DIKY ? diky() : k < KONTAKT ? psana(TEZSI[k - L2]) : k === KONTAKT ? kontakt() : konec();
+  const obrazovka = k === 0 ? uvod() : k <= N ? otazka(OTAZKY[k - 1]) : k === DIKY ? diky() : k < DODATEK ? psana(TEZSI[k - L2]) : k === DODATEK ? psana(ZAVER[0], true) : konec();
   obsah.replaceChildren(obrazovka);
   scrollTo(0, 0);
   if (!prvni) { const h = obrazovka.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -158,39 +158,18 @@ function diky() {
   return s;
 }
 
-function textove(o, trida = "") {
-  const l = el(`<label class="pole ${trida}"><span></span>${o.kratke ? '<input type="text" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false">' : '<textarea maxlength="1500"></textarea>'}</label>`);
-  const p = l.querySelector("input, textarea");
-  p.value = stav.texty[o.id] || "";
-  p.addEventListener("input", () => { stav.texty[o.id] = p.value; uloz(); });
-  return l;
-}
-function psana(o) {
-  const s = el(`<section class="otazka"><h1></h1><div class="ovladani"><button class="tl sklo" type="button">Zpět</button><button class="tl svetlo dal" type="button"></button></div></section>`);
-  s.querySelector("h1").textContent = o.text;
-  const l = textove(o), p = l.querySelector("textarea"), dal = s.querySelector(".dal");
-  l.querySelector("span").textContent = "Tvoje odpověď";
-  const popis = () => { dal.textContent = p.value.trim() ? "Další" : "Přeskočit"; };
-  p.addEventListener("input", popis); popis();
-  s.querySelector("h1").after(l);
-  s.querySelector(".ovladani .tl").addEventListener("click", () => jdi(stav.krok - 1));
-  dal.addEventListener("click", () => jdi(stav.krok + 1));
-  return s;
-}
-function kontakt() {
-  const s = el(`<section class="otazka"><h1>Poslední dvě věci</h1><p class="rada">Obě můžeš nechat prázdné.</p>
-    <p class="rada" id="pozor">Když vyplníš Instagram, tvoje odpovědi už nebudou anonymní.</p>
+/* Jedna psaná otázka. Poslední („Chceš něco dodat?“) odesílá. */
+function psana(o, posledni = false) {
+  const s = el(`<section class="otazka"><h1></h1>
+    <label class="pole"><span>${posledni ? "Můžeš to nechat prázdné." : "Tvoje odpověď"}</span><textarea maxlength="1500"></textarea></label>
     <div class="ovladani"><button class="tl sklo" type="button">Zpět</button><button class="tl svetlo dal" type="button">Odeslat</button></div></section>`);
-  const pozor = s.querySelector("#pozor");
-  for (const o of ZAVER) {
-    const l = textove(o, "male"); l.querySelector("span").textContent = o.text;
-    if (o.kratke) l.querySelector("input").setAttribute("aria-describedby", "pozor");
-    pozor.before(l);
-  }
-  pozor.style.margin = "-6px 0 20px";
+  s.querySelector("h1").textContent = o.text;
+  const p = s.querySelector("textarea"), dal = s.querySelector(".dal");
+  const popis = () => { if (!posledni) dal.textContent = p.value.trim() ? "Další" : "Přeskočit"; };
+  p.value = stav.texty[o.id] || ""; popis();
+  p.addEventListener("input", () => { stav.texty[o.id] = p.value; uloz(); popis(); });
   s.querySelector(".ovladani .tl").addEventListener("click", () => jdi(stav.krok - 1));
-  const dal = s.querySelector(".dal");
-  dal.addEventListener("click", () => odesli(dal, 2));
+  dal.addEventListener("click", () => { if (posledni) odesli(dal, 2); else jdi(stav.krok + 1); });
   return s;
 }
 function konec() {
