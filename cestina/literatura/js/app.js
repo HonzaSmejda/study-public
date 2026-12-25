@@ -70,6 +70,8 @@
   }
   function klicOtazky(o) { return o.q + "|" + [].concat(o.spravne).join(",") + "|" + (o.uryvek ? o.uryvek.text.slice(0, 40) : ""); }
   function zapisChybu(o) { var k = klicOtazky(o); if (!S.chyby.some(function (c) { return klicOtazky(c) === k; })) S.chyby.push(o); uloz(); }
+  // body do třídy: počítá je js/ucet.js u přihlášených, jinak se nestane nic
+  function bod(otazka) { window.dispatchEvent(new CustomEvent("aprendo-bod", { detail: "literatura|" + otazka })); }
   function smazChybu(o) { var k = klicOtazky(o); S.chyby = S.chyby.filter(function (c) { return klicOtazky(c) !== k; }); uloz(); }
 
   /* ---------- otázky ---------- */
@@ -209,7 +211,7 @@
   function vyhodnot(spravne, vybrany) {
     var k = kviz, q = k.otazky[k.i];
     k.odpovezeno = true;
-    if (spravne) k.body++;
+    if (spravne) { k.body++; bod(klicOtazky(q)); }
     k.odpovedi.push({ q: q, ok: spravne, vybrano: vybrany });
     var puvodni = k.otazky[k.i];
     if (!spravne && k.rezim !== "chyby") zapisChybu(puvodni);

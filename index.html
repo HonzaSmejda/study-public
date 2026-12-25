@@ -74,9 +74,14 @@
   <script src="js/uvod.js?v=2"></script>
   <script type="module">
     import { zapnuto, prihlasen, postavicka } from "./js/ucet.js";
-    if (zapnuto) {
-      const odkaz = document.getElementById("ucet");
-      for (const id of ["ucet", "tridy", "zasady"]) document.getElementById(id).hidden = false;
+    const odkaz = document.getElementById("ucet"), tridy = document.getElementById("tridy");
+    odkaz.hidden = tridy.hidden = false;
+    if (!zapnuto) {
+      odkaz.textContent = "Účet (brzy)";
+      tridy.textContent = "Třídy (brzy)";
+      document.getElementById("pata").textContent = "Učit se dá bez přihlášení. Účty a třídy se připravují.";
+    } else {
+      document.getElementById("zasady").hidden = false;
       if (prihlasen()) {
         odkaz.textContent = "Můj účet";
         if (postavicka()) {

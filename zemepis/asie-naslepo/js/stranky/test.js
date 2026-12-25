@@ -4,6 +4,7 @@ import { uklid, esc, prvek, opakuj, zastav, polozkaSpravne, vyhodnotNapsane, tex
 import { zamichej, porovnejText, tvaryObjektu, ikona } from '../util.js';
 import { moznostiABCD, zkontrolujNapsane, pravdaNepravda } from '../otazky.js';
 import { bodStitku } from '../zasah.js';
+import { bod } from '../kolo.js';
 
 const CAS = 25 * 60;
 const MAX = 51;
@@ -225,7 +226,7 @@ export function vykresli(el, ctx) {
         const napsano = hodnotaPole(`input[data-cast="${cast}"][data-i="${i}"]`);
         const s = porovnejText(napsano, tvaryObjektu(o));
         const ok = polozkaSpravne(s, ctx);
-        if (ok) body += zaBod; else { zopakovat.push(o); chybyObjekty.push(o.id); }
+        if (ok) { body += zaBod; bod({ typ: 'test', o }); } else { zopakovat.push(o); chybyObjekty.push(o.id); }
         piny[cast][i].setAttribute('class', `pin ${ok ? 'spravne' : 'spatne'}`);
         const r = el.querySelector(`.radek-popis[data-cast="${cast}"][data-i="${i}"]`);
         r.classList.add(ok ? 'spravne' : 'spatne');
@@ -246,7 +247,7 @@ export function vykresli(el, ctx) {
         const spravnych = v.polozky.filter((p) => polozkaSpravne(p.stav, ctx)).length;
         body += q.a.length === 1 ? spravnych * 2 : spravnych;
         const h = vyhodnotNapsane(v, ctx);
-        if (!h.spravne) pridejChybuOtazky(q);
+        if (h.spravne) bod({ typ: 'test', q }); else pridejChybuOtazky(q);
         const misto = el.querySelector(`.uloha[data-cast="B"][data-i="${i}"] .vazba-ulohy`);
         misto.innerHTML = h.html;
         misto.lastElementChild.insertAdjacentHTML('beforeend', ` <span class="maly">(${q.a.length === 1 ? spravnych * 2 : spravnych} / 2 b)</span>${proc(q)}`);
@@ -256,7 +257,7 @@ export function vykresli(el, ctx) {
       t.C.forEach(({ q, moznosti }, i) => {
         const z = zvoleno(`c${i}`);
         const ok = z !== null && moznosti[Number(z)].spravne;
-        if (ok) body += 1; else pridejChybuOtazky(q);
+        if (ok) { body += 1; bod({ typ: 'test', q }); } else pridejChybuOtazky(q);
         const uloha = el.querySelector(`.uloha[data-cast="C"][data-i="${i}"]`);
         uloha.querySelectorAll('.moznost').forEach((l, j) => {
           if (moznosti[j].spravne) l.classList.add('spravne');
@@ -269,7 +270,7 @@ export function vykresli(el, ctx) {
       t.D.forEach((pn, i) => {
         const z = zvoleno(`d${i}`);
         const ok = z !== null && (z === '1') === pn.pravda;
-        if (ok) body += 1; else pridejChybuOtazky(pn.otazka);
+        if (ok) { body += 1; bod({ typ: 'test', q: pn.otazka }); } else pridejChybuOtazky(pn.otazka);
         const uloha = el.querySelector(`.uloha[data-cast="D"][data-i="${i}"]`);
         uloha.querySelectorAll('.moznost').forEach((l) => {
           const v = l.querySelector('input').value === '1';

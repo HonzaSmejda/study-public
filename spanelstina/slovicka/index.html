@@ -992,7 +992,7 @@ function renderQuiz(){
     state.locked = true;
     state.answered++;
     const ok = opts[i] === w;
-    if(ok) state.right++; else { state.misses.push(w); state.queue.splice(Math.min(state.pos+4, state.queue.length), 0, w); }
+    if(ok){ state.right++; bod(w); } else { state.misses.push(w); state.queue.splice(Math.min(state.pos+4, state.queue.length), 0, w); }
     btns.forEach((b,j) => {
       b.disabled = true;
       if(opts[j] === w) b.classList.add("correct");
@@ -1005,6 +1005,9 @@ function renderQuiz(){
     }, ok ? 650 : 1500);
   }
 }
+
+// body do třídy: počítá je js/ucet.js u přihlášených, jinak se nestane nic
+function bod(w){ window.dispatchEvent(new CustomEvent("aprendo-bod", {detail: "slovicka|"+state.dir+"|"+w.es})); }
 
 function renderWrite(){
   const w = state.queue[state.pos];
@@ -1040,7 +1043,7 @@ function renderWrite(){
     /* Stačí i část víceslovné odpovědi, ale jen celá slova: „trpělivý“ není „netrpělivý“. */
     const ok = accepted.some(a => a === given || (given.length>4 && (" "+a+" ").includes(" "+given+" ")));
     state.answered++;
-    if(ok) state.right++;
+    if(ok){ state.right++; bod(w); }
     else { state.misses.push(w); state.queue.splice(Math.min(state.pos+4, state.queue.length), 0, w); }
     $("verdict").innerHTML =
       '<div class="verdict '+(ok?"ok":"no")+'">'+(ok?"✓ Správně —":"✗ Správně je")+' <b>'+answer_(w)+'</b></div>';
@@ -1119,6 +1122,7 @@ loadStore();
   setView(first);
 })();
 </script>
+  <script type="module" src="../../js/ucet.js" data-aplikace></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../../sw.js").catch(function () { /* jen bez offline režimu */ });</script>
 </body>
 </html>

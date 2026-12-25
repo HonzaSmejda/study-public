@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Co tu není výslovně povolené, je zakázané.
+    function ja() { return request.auth.uid; }
+    function prihlasen() { return request.auth != null; }
+    // Do tříd smí jen ten, kdo dokončil registraci (přezdívka a potvrzený věk).
+    function mamProfil() { return prihlasen() && exists(/databases/$(database)/documents/profily/$(ja())); }
+    function prezdivka(d) {
+      return d.prezdivka is string && d.prezdivka.size() >= 2 && d.prezdivka.size() <= 20
+        && d.postavicka in ['kaktus', 'toust', 'duch', 'brambora', 'chobotnice', 'ponozka', 'avokado', 'tucnak'];
+    }
+
+    // ---------- postup: vidí a mění ho jen majitel ----------
+    match /postup/{uid} {
+      function jeMuj() { return prihlasen() && ja() == uid; }
+      function text(klic) {
+        return !(klic in request.resource.data.data)
+          || (request.resource.data.data[klic] is string && request.resource.data.data[klic].size() < 300000);
+      }
+      allow get, delete: if jeMuj();
+      allow create, update: if jeMuj() && mamProfil()
+        && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is map
+        // nová aplikace s postupem = nový klíč tady i v js/ucet.js
+        && request.resource.data.data.keys().hasOnly(['aprendo-literatura-v1', 'aprendo-jazyky-sveta-v1', 'aventura2-v4', 'aprendo-ivt-python-v1', 'aprendo-fyzika-teplo-v1', 'aprendo-chemie-reakce-v1'])
+        && text('aprendo-literatura-v1') && text('aprendo-jazyky-sveta-v1') && text('aventura2-v4') && text('aprendo-ivt-python-v1') && text('aprendo-fyzika-teplo-v1') && text('aprendo-chemie-reakce-v1');
+    }
+
+    // ---------- profil: jen majitel, spolužáci mají přezdívku a postavičku ve třídě ----------
+    // vek: '15' = je mu aspoň 15, 'rodic' = je mladší a potvrdil souhlas rodiče.
+    // zadosti: třídy, kde čeká na přijetí.
+    match /profily/{uid} {
+      allow get, delete: if prihlasen() && ja() == uid;
+      allow create, update: if prihlasen() && ja() == uid
+        && request.resource.data.keys().hasOnly(['prezdivka', 'postavicka', 'vek', 'zadosti'])
+        && prezdivka(request.resource.data)
+        && request.resource.data.vek in ['15', 'rodic']
+        && (!('zadosti' in request.resource.data)
+          || (request.resource.data.zadosti is list && request.resource.data.zadosti.size() <= 10));
+    }
+
+    // ---------- třídy ----------
+    function cesta(tid) { return /databases/$(database)/documents/tridy/$(tid); }
+    function trida(tid) { return get(cesta(tid)).data; }
+    function tridaPo(tid) { return getAfter(cesta(tid)).data; }
+
+    match /tridy/{tid} {
+      function clen(kdo) { return /databases/$(database)/documents/tridy/$(tid)/clenove/$(kdo); }
+      function zadost(kdo) { return /databases/$(database)/documents/tridy/$(tid)/zadosti/$(kdo); }
+      function stara() { return resource.data; }
+      function nova() { return request.resource.data; }
+      function meni(klice) { return nova().diff(stara()).affectedKeys().hasOnly(klice); }
+      function spravuji() { return stara().spravce == ja(); }
+      function kodJeMuj() { return getAfter(/databases/$(database)/documents/kody/$(nova().kod)).data.trida == tid; }
+      function tvar() {
+        return nova().keys().hasOnly(['nazev', 'znak', 'spravce', 'clenove', 'kod', 'cil', 'hledani'])
+          && nova().nazev is string && nova().nazev.size() >= 2 && nova().nazev.size() <= 30
+          && nova().znak in ['raketa', 'blesk', 'koruna', 'hora', 'kniha', 'planeta', 'ohen', 'diamant']
+          && nova().clenove is list && nova().clenove.size() >= 1 && nova().clenove.size() <= 60
+          && nova().spravce in nova().clenove
+          && nova().cil is int && nova().cil >= 10 && nova().cil <= 20000
+          && nova().hledani is bool
+          && nova().kod is string && nova().kod.matches('^[A-HJ-NP-Z2-9]{6}$');
+      }
+      function pridan(kdo) { return !(kdo in stara().clenove) && nova().clenove == stara().clenove.concat([kdo]); }
+      function novyClen() { return nova().clenove[nova().clenove.size() - 1]; }
+      function jenUbyl() {
+        return stara().clenove.hasAll(nova().clenove) && nova().clenove.size() == stara().clenove.size() - 1;
+      }
+
+      // Kód a seznam členů je uvnitř, proto třídu čtou jen členové. Ostatní mají katalog.
+      allow get, list: if prihlasen() && ja() in resource.data.clenove;
+      allow create: if mamProfil() && tvar() && nova().spravce == ja() && nova().clenove == [ja()] && kodJeMuj();
+      allow delete: if prihlasen() && spravuji();
+      allow update: if prihlasen() && tvar() && (
+        // správce mění nastavení, kód nebo předává správu
+        (spravuji() && meni(['nazev', 'znak', 'cil', 'hledani', 'kod', 'spravce']) && kodJeMuj())
+        // správce přijme toho, kdo o to sám požádal
+        || (spravuji() && meni(['clenove']) && pridan(novyClen()) && exists(zadost(novyClen())))
+        // správce někoho odebere (a zároveň smí vyměnit kód, aby se nevrátil)
+        || (spravuji() && meni(['clenove', 'kod']) && jenUbyl() && kodJeMuj())
+        // připojím se sám, když znám kód
+        || (mamProfil() && meni(['clenove']) && pridan(ja()) && getAfter(clen(ja())).data.kod == stara().kod)
+        // odejdu sám
+        || (meni(['clenove']) && jenUbyl() && ja() in stara().clenove && !(ja() in nova().clenove) && !existsAfter(clen(ja())))
+      );
+
+      // přezdívka, postavička a týdenní body; vidí je jen členové třídy
+      match /clenove/{uid} {
+        function cisla(d) {
+          return d.keys().hasOnly(['prezdivka', 'postavicka', 'kod', 'tyden', 'body', 'minulyTyden', 'minule'])
+            && prezdivka(d)
+            && d.tyden is string && d.tyden.size() <= 10 && d.minulyTyden is string && d.minulyTyden.size() <= 10
+            && d.body is int && d.body >= 0 && d.body <= 20000
+            && d.minule is int && d.minule >= 0 && d.minule <= 20000;
+        }
+        allow get, list: if prihlasen() && ja() in trida(tid).clenove;
+        allow create: if prihlasen() && cisla(request.resource.data) && request.resource.data.body == 0
+          && uid in tridaPo(tid).clenove
+          && (uid == ja() || (tridaPo(tid).spravce == ja() && exists(zadost(uid))));
+        allow update: if prihlasen() && uid == ja() && ja() in trida(tid).clenove && cisla(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['prezdivka', 'postavicka', 'tyden', 'body', 'minulyTyden', 'minule']);
+        allow delete: if prihlasen() && (uid == ja() || trida(tid).spravce == ja());
+      }
+
+      // žádost o přijetí, když má třída zapnuté hledání
+      match /zadosti/{uid} {
+        allow get: if prihlasen() && (uid == ja() || trida(tid).spravce == ja());
+        allow list: if prihlasen() && trida(tid).spravce == ja();
+        allow create, update: if mamProfil() && uid == ja()
+          && request.resource.data.keys().hasOnly(['prezdivka', 'postavicka']) && prezdivka(request.resource.data)
+          && trida(tid).hledani == true && !(ja() in trida(tid).clenove);
+        allow delete: if prihlasen() && (uid == ja() || trida(tid).spravce == ja());
+      }
+    }
+
+    // ---------- kód třídy: kdo ho zná, uvidí název a může se připojit. Vypsat všechny kódy nejde. ----------
+    match /kody/{kod} {
+      allow get: if mamProfil();
+      allow create, update: if prihlasen()
+        && request.resource.data.keys().hasOnly(['trida', 'nazev', 'znak'])
+        && (resource == null || resource.data.trida == request.resource.data.trida)
+        && tridaPo(request.resource.data.trida).spravce == ja()
+        && tridaPo(request.resource.data.trida).kod == kod
+        && tridaPo(request.resource.data.trida).nazev == request.resource.data.nazev
+        && tridaPo(request.resource.data.trida).znak == request.resource.data.znak;
+      allow delete: if prihlasen() && trida(resource.data.trida).spravce == ja();
+    }
+
+    // ---------- katalog pro hledání: jen název, znak a počet lidí, žádní členové ----------
+    match /katalog/{tid} {
+      function nova() { return request.resource.data; }
+      allow get: if mamProfil();
+      allow list: if mamProfil() && request.query.limit <= 20;
+      allow create, update: if prihlasen()
+        && nova().keys().hasOnly(['nazev', 'znak', 'pocet', 'hledej'])
+        && nova().hledej is list && nova().hledej.size() <= 100
+        && tridaPo(tid).spravce == ja() && tridaPo(tid).hledani == true
+        && nova().nazev == tridaPo(tid).nazev && nova().znak == tridaPo(tid).znak
+        && nova().pocet == tridaPo(tid).clenove.size();
+      // kdo přišel nebo odešel, opraví jen počet
+      allow update: if prihlasen() && nova().diff(resource.data).affectedKeys().hasOnly(['pocet'])
+        && nova().pocet == tridaPo(tid).clenove.size()
+        && (ja() in tridaPo(tid).clenove || ja() in trida(tid).clenove);
+      allow delete: if prihlasen() && trida(tid).spravce == ja();
+    }
+  }
+}

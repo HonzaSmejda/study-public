@@ -1,8 +1,9 @@
 /* Aprendo bez signálu.
    Se signálem se vždy bere čerstvá verze ze sítě, uložená kopie se použije jen offline nebo když síť do 3 s neodpoví.
+   Firebase (lib/firebase/) a postavičky tu schválně nejsou, uloží se samy při první návštěvě přihlášeného.
    Nová aplikace nebo nový soubor: připiš ho do SOUBORY a zvyš VERZE. */
 "use strict";
-const VERZE = "aprendo-4";
+const VERZE = "aprendo-5";
 const PISMA = "aprendo-pisma";
 const SOUBORY = [
   "./",
@@ -13,6 +14,14 @@ const SOUBORY = [
   "cestina/literatura/js/data.js",
   "css/uvod.css",
   "css/zaklad.css",
+  "css/ucet.css",
+  "js/ucet.js",
+  "js/firebase-config.js",
+  "js/tridy.js",
+  "js/tridy-stranka.js",
+  "ucet/",
+  "tridy/",
+  "zasady/",
   "chemie/reakce-a-rovnovaha/css/styl.css",
   "chemie/reakce-a-rovnovaha/",
   "chemie/reakce-a-rovnovaha/js/app.js",

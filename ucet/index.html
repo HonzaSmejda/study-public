@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1013">
+  <title>Účet – Aprendo</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/zaklad.css">
+  <link rel="stylesheet" href="../css/ucet.css">
+</head>
+<body>
+  <main>
+    <a class="zpet" href="../">Zpět na Aprendo</a>
+    <h1 id="nadpis">Účet</h1>
+    <p id="zprava" role="status"></p>
+
+    <section id="priprava" hidden>
+      <p>Přihlášení ještě nefunguje, právě ho připravujeme. Učit se dá i bez něj a postup si zatím pamatuje tvůj prohlížeč.</p>
+      <h2 class="nadpis">Co účet přinese</h2>
+      <p>Stejný postup na mobilu i na počítači, <a href="../tridy/">třídy</a> se spolužáky a vlastní postavičku:</p>
+      <div class="postavicky ukazka" id="ukazka"></div>
+      <a class="tl hlavni" href="../">Jít se učit</a>
+    </section>
+
+    <section id="prihlaseni" hidden>
+      <p class="tise">S účtem máš stejný postup na mobilu i na počítači. Učit se dá i bez něj.</p>
+      <form id="vekRegistrace" hidden>
+        <fieldset class="vek">
+          <legend>Kolik ti je?</legend>
+          <label class="volba"><input type="radio" name="vek1" value="15"> 15 nebo víc</label>
+          <label class="volba"><input type="radio" name="vek1" value="rodic"> Méně než 15</label>
+          <label class="volba souhlas" hidden><input type="checkbox"> Rodič o účtu ví, přečetl si zásady a souhlasí</label>
+        </fieldset>
+        <p class="tise">Vytvořením účtu souhlasíš se <a href="../zasady/">zásadami ochrany údajů</a>.</p>
+      </form>
+      <button class="tl" id="google" type="button">Pokračovat přes Google</button>
+      <div class="nebo">nebo e-mailem</div>
+      <form id="formular">
+        <label>E-mail <input type="email" id="email" autocomplete="email" required></label>
+        <label id="poleHeslo">Heslo <input type="password" id="heslo" minlength="8" required></label>
+        <button class="tl hlavni" id="odeslat" type="submit"></button>
+      </form>
+      <div class="radek">
+        <button class="odkaz" id="prepnout" type="button"></button>
+        <button class="odkaz" id="zapomenute" type="button">Zapomenuté heslo</button>
+      </div>
+    </section>
+
+    <section id="dokonceni" hidden>
+      <form id="dokoncit">
+        <label>Přezdívka <input type="text" id="novaPrezdivka" minlength="2" maxlength="20" autocomplete="off" required></label>
+        <p class="tise">Nedávej sem celé jméno.</p>
+        <div id="vekDokonceni">
+        <fieldset class="vek">
+          <legend>Kolik ti je?</legend>
+          <label class="volba"><input type="radio" name="vek2" value="15"> 15 nebo víc</label>
+          <label class="volba"><input type="radio" name="vek2" value="rodic"> Méně než 15</label>
+          <label class="volba souhlas" hidden><input type="checkbox"> Rodič o účtu ví, přečetl si zásady a souhlasí</label>
+        </fieldset>
+        <p class="tise">Dokončením souhlasíš se <a href="../zasady/">zásadami ochrany údajů</a>.</p>
+        </div>
+        <button class="tl hlavni" type="submit">Dokončit</button>
+      </form>
+      <button class="odkaz" id="nechci" type="button">Účet nechci, smazat</button>
+    </section>
+
+    <section id="muj" hidden>
+      <p>Přihlášený účet: <strong id="kdo"></strong></p>
+      <form id="zmenaPrezdivky">
+        <label>Přezdívka <input type="text" id="prezdivka" minlength="2" maxlength="20" autocomplete="off" required></label>
+        <button class="tl" type="submit">Uložit přezdívku</button>
+      </form>
+      <fieldset>
+        <legend>Vyber si postavičku</legend>
+        <div class="postavicky" id="postavicky"></div>
+      </fieldset>
+      <a class="tl hlavni" id="dal" href="../">Jít se učit</a>
+      <a class="tl" href="../tridy/">Moje třídy</a>
+      <button class="tl" id="odhlasit" type="button">Odhlásit se</button>
+      <p class="tise">Odhlášení uklidí postup z tohohle zařízení. V účtu zůstane.</p>
+      <button class="odkaz" id="smazat" type="button">Smazat účet</button>
+      <form id="potvrzeni" hidden>
+        <p>Účet i postup v něm se smažou napořád a zmizíš ze všech tříd. Třídu, kterou spravuješ, dostane na starost ten, kdo je v ní nejdéle. V tomhle prohlížeči postup zůstane.</p>
+        <label id="poleOvereni">Pro potvrzení napiš heslo <input type="password" id="overeni" autocomplete="current-password"></label>
+        <button class="tl" type="submit">Opravdu smazat účet</button>
+        <button class="odkaz" id="nesmazat" type="button">Nechat účet být</button>
+      </form>
+    </section>
+
+    <section class="udaje tise" id="udaje" hidden>
+      <h2>Co se o tobě ukládá</h2>
+      <p>E-mail, přezdívka, postavička, potvrzení věku a postup v aplikacích, u přihlášení přes Google i jméno a adresa profilové fotky z Googlu. Přezdívku, postavičku a týdenní body uvidí jen lidé ve třídách, do kterých vstoupíš. Účet si můžeš kdykoli smazat.</p>
+      <p><a href="../zasady/">Celé zásady ochrany údajů</a></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { zapnuto, firebase, synchronizuj, pripoj, odhlas, smazUcet, nactiProfil, ulozProfil, POSTAVICKY } from "../js/ucet.js";
+    import { prejmenujVeTridach } from "../js/tridy.js";
+    const $ = id => document.getElementById(id);
+    const CHYBY = {
+      "auth/invalid-credential": "E-mail nebo heslo nesedí. Pokud máš účet přes Google, použij tlačítko nahoře.",
+      "auth/email-already-in-use": "Tenhle e-mail už účet má. Přihlas se, případně přes Google.",
+      "auth/invalid-email": "Tohle nevypadá jako e-mail.",
+      "auth/weak-password": "Heslo je moc slabé, zkus delší.",
+      "auth/password-does-not-meet-requirements": "Heslo je moc slabé, zkus delší.",
+      "auth/too-many-requests": "Moc pokusů po sobě. Zkus to za chvíli.",
+      "auth/network-request-failed": "Nejde se připojit. Zkontroluj internet a zkus to znovu.",
+      "auth/popup-blocked": "Prohlížeč zablokoval okno Googlu. Povol ho, nebo stránku otevři v Safari nebo v Chromu.",
+      "auth/requires-recent-login": "Přihlášení už je starší. Odhlas se, znovu se přihlas a zkus to ještě jednou.",
+      "auth/user-mismatch": "To je jiný účet, než který chceš smazat."
+    };
+    CHYBY["auth/wrong-password"] = CHYBY["auth/user-not-found"] = CHYBY["auth/invalid-credential"];   // starší kódy téhož
+    const NIC = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
+    let profil = null, registrace = false, pracuje = false, odhlasitBezUlozeni = false;
+
+    function rekni(text, chyba) { $("zprava").textContent = text || ""; $("zprava").className = chyba ? "chyba" : ""; }
+    function rezim(r) {
+      registrace = r;
+      $("nadpis").textContent = r ? "Vytvořit účet" : "Přihlásit se";
+      $("odeslat").textContent = r ? "Vytvořit účet" : "Přihlásit se";
+      $("prepnout").textContent = r ? "Už mám účet" : "Vytvořit účet";
+      $("zapomenute").hidden = r;
+      $("vekRegistrace").hidden = !r;
+      $("heslo").autocomplete = r ? "new-password" : "current-password";
+      $("heslo").placeholder = r ? "aspoň 8 znaků" : "";
+    }
+    function ukaz(uzivatel) {
+      $("prihlaseni").hidden = !!uzivatel; $("muj").hidden = !uzivatel || !profil; $("dokonceni").hidden = !uzivatel || !!profil; $("udaje").hidden = false;
+      $("potvrzeni").hidden = true;
+      if (!uzivatel) { rezim(registrace); return; }
+      if (!profil) {
+        $("nadpis").textContent = "Ještě přezdívka";
+        $("vekDokonceni").hidden = !!vek("vekRegistrace");
+        return;
+      }
+      $("nadpis").textContent = "Ahoj, " + profil.prezdivka;
+      $("prezdivka").value = profil.prezdivka;
+      if (sessionStorage.getItem("aprendo-pozvanka")) { $("dal").textContent = "Pokračovat do třídy"; $("dal").href = "../tridy/"; }
+      $("kdo").textContent = uzivatel.email;
+      $("poleOvereni").hidden = !maHeslo(uzivatel);
+      $("overeni").required = maHeslo(uzivatel);
+    }
+    function ukazPostavicky() {
+      $("postavicky").replaceChildren(...Object.entries(POSTAVICKY).map(([id, nazev]) => {
+        const b = document.createElement("button"), i = new Image(64, 64);
+        i.src = "../img/postavicky/" + id + ".svg"; i.alt = "";
+        b.type = "button"; b.append(i, nazev);
+        b.setAttribute("aria-pressed", String(profil.postavicka === id));
+        b.onclick = () => delej(async () => { await zmenProfil({ postavicka: id }); ukazPostavicky(); rekni(nazev + " je tvoje postavička."); });
+        return b;
+      }));
+    }
+    async function zmenProfil(zmena) { const novy = { ...profil, ...zmena }; await ulozProfil(novy); profil = novy; await prejmenujVeTridach(novy); }
+
+    /* věk: vrátí "15", "rodic", nebo null, když ještě není všechno vyplněné */
+    function vek(kde) {
+      const v = $(kde).querySelector("input[type=radio]:checked");
+      return v && (v.value === "15" || $(kde).querySelector("input[type=checkbox]").checked) ? v.value : null;
+    }
+    for (const kde of ["vekRegistrace", "vekDokonceni"]) $(kde).addEventListener("change", () => {
+      const v = $(kde).querySelector("input[type=radio]:checked");
+      $(kde).querySelector(".souhlas").hidden = !v || v.value !== "rodic";
+    });
+    function chceVek(kde) {
+      if (vek(kde)) return false;
+      rekni($(kde).querySelector("input[type=radio]:checked") ? "Bez souhlasu rodiče účet založit nejde. Učit se ale můžeš i bez něj." : "Vyber ještě, kolik ti je.", true);
+      $("zprava").scrollIntoView({ block: "center" });
+      return true;
+    }
+    const maHeslo = u => u.providerData.some(p => p.providerId === "password");
+
+    async function delej(prace) {
+      if (pracuje) return;
+      pracuje = true; rekni("");
+      document.querySelectorAll("button").forEach(b => b.disabled = true);
+      try { await prace(); }
+      catch (e) { if (!NIC.includes(e.code)) { console.error(e); rekni(CHYBY[e.code] || "Něco se nepovedlo. Zkus to prosím znovu.", true); } }
+      document.querySelectorAll("button").forEach(b => b.disabled = false);
+      pracuje = false;
+    }
+    /* na společném počítači nesmí nic vyplněného zbýt dalšímu člověku */
+    function vycisti() {
+      profil = null; registrace = false;
+      document.querySelectorAll("form").forEach(f => f.reset());
+      document.querySelectorAll(".souhlas").forEach(s => s.hidden = true);
+    }
+    async function poPrihlaseni(uzivatel) {
+      profil = await nactiProfil();
+      ukaz(uzivatel);
+      if (!profil) { rekni(""); return; }
+      ukazPostavicky(); rekni("Přenáším postup…");
+      try { await pripoj(uzivatel.uid, profil); rekni("Postup je uložený v účtu."); }
+      catch (e) { console.error(e); rekni("Přihlášení prošlo, ale postup se nepodařilo přenést. Zkusí se to znovu, až otevřeš aplikaci.", true); }
+    }
+
+    if (!zapnuto) {
+      $("nadpis").textContent = "Účty budou brzy";
+      $("ukazka").append(...Object.entries(POSTAVICKY).map(([id, nazev]) => {
+        const d = document.createElement("div"), i = new Image(64, 64);
+        i.src = "../img/postavicky/" + id + ".svg"; i.alt = "";
+        d.append(i, nazev);
+        return d;
+      }));
+      $("priprava").hidden = false;
+    } else {
+      rekni("Načítám…");
+      firebase(true).then(({ U, auth }) => {
+        rekni("");
+        if (auth.currentUser) delej(() => poPrihlaseni(auth.currentUser)); else ukaz(null);
+
+        $("vekRegistrace").onsubmit = ev => ev.preventDefault();
+        $("google").onclick = () => registrace && chceVek("vekRegistrace") || delej(async () => {
+          const p = new U.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+          await poPrihlaseni((await U.signInWithPopup(auth, p)).user);
+        });
+        $("formular").onsubmit = ev => { ev.preventDefault(); if (registrace && chceVek("vekRegistrace")) return; delej(async () => {
+          const jak = registrace ? U.createUserWithEmailAndPassword : U.signInWithEmailAndPassword;
+          const v = await jak(auth, $("email").value.trim(), $("heslo").value);
+          $("heslo").value = "";
+          await poPrihlaseni(v.user);
+        }); };
+        $("dokoncit").onsubmit = ev => {
+          ev.preventDefault();
+          const v = vek("vekRegistrace") || vek("vekDokonceni"), prezdivka = $("novaPrezdivka").value.trim();
+          if (!v) { chceVek("vekDokonceni"); return; }
+          if (prezdivka.length < 2) { rekni("Přezdívka musí mít aspoň 2 znaky.", true); return; }
+          const jmena = Object.keys(POSTAVICKY);
+          delej(async () => {
+            await ulozProfil({ prezdivka, vek: v, postavicka: jmena[Math.floor(Math.random() * jmena.length)] });
+            await poPrihlaseni(auth.currentUser);
+          });
+        };
+        $("nechci").onclick = () => delej(async () => { await smazUcet(); vycisti(); ukaz(null); rekni("Účet je smazaný."); });
+        $("zmenaPrezdivky").onsubmit = ev => {
+          ev.preventDefault();
+          const prezdivka = $("prezdivka").value.trim();
+          if (prezdivka.length < 2) { rekni("Přezdívka musí mít aspoň 2 znaky.", true); return; }
+          delej(async () => { await zmenProfil({ prezdivka }); ukaz(auth.currentUser); rekni("Přezdívka je uložená."); });
+        };
+        $("prepnout").onclick = () => { rekni(""); rezim(!registrace); };
+        $("zapomenute").onclick = () => {
+          if (!$("email").reportValidity()) return;
+          delej(async () => {
+            await U.sendPasswordResetEmail(auth, $("email").value.trim());
+            rekni("Jestli k tomuhle e-mailu účet s heslem existuje, přijde na něj odkaz na nové heslo. Koukni i do spamu.");
+          });
+        };
+        $("odhlasit").onclick = () => delej(async () => {
+          if (!odhlasitBezUlozeni) {
+            try { await synchronizuj(true); }
+            catch (e) {
+              odhlasitBezUlozeni = true;
+              rekni("Poslední postup se nepodařilo uložit do účtu. Když se odhlásíš teď, přijdeš o něj. Dalším klepnutím se odhlásíš i tak.", true);
+              return;
+            }
+          }
+          await odhlas(); vycisti(); odhlasitBezUlozeni = false;
+          ukaz(null); rekni("Hotovo, jsi mimo účet.");
+        });
+        $("smazat").onclick = () => { $("potvrzeni").hidden = false; $("potvrzeni").scrollIntoView({ block: "nearest" }); };
+        $("nesmazat").onclick = () => { $("potvrzeni").hidden = true; };
+        $("potvrzeni").onsubmit = ev => { ev.preventDefault(); delej(async () => {
+          const u = auth.currentUser;   // smazání chce čerstvé přihlášení
+          if (maHeslo(u)) await U.reauthenticateWithCredential(u, U.EmailAuthProvider.credential(u.email, $("overeni").value));
+          else await U.reauthenticateWithPopup(u, new U.GoogleAuthProvider());
+          await smazUcet(); vycisti();
+          ukaz(null); rekni("Účet je smazaný.");
+        }); };
+      }).catch(e => { console.error(e); rekni("Přihlášení se nenačetlo. Zkontroluj internet a načti stránku znovu.", true); });
+    }
+  </script>
+</body>
+</html>
