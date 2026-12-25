@@ -2,7 +2,7 @@
    Se signálem se vždy bere čerstvá verze ze sítě, uložená kopie se použije jen offline nebo když síť do 3 s neodpoví.
    Nová aplikace nebo nový soubor: připiš ho do SOUBORY a zvyš VERZE. */
 "use strict";
-const VERZE = "aprendo-3";
+const VERZE = "aprendo-4";
 const PISMA = "aprendo-pisma";
 const SOUBORY = [
   "./",
