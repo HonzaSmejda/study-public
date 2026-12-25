@@ -18,6 +18,14 @@
     <h1 id="nadpis">Účet</h1>
     <p id="zprava" role="status"></p>
 
+    <section id="priprava" hidden>
+      <p>Přihlášení ještě nefunguje, právě ho připravujeme. Učit se dá i bez něj a postup si zatím pamatuje tvůj prohlížeč.</p>
+      <h2 class="nadpis">Co účet přinese</h2>
+      <p>Stejný postup na mobilu i na počítači, <a href="../tridy/">třídy</a> se spolužáky a vlastní postavičku:</p>
+      <div class="postavicky ukazka" id="ukazka"></div>
+      <a class="tl hlavni" href="../">Jít se učit</a>
+    </section>
+
     <section id="prihlaseni" hidden>
       <p class="tise">S účtem máš stejný postup na mobilu i na počítači. Učit se dá i bez něj.</p>
       <form id="vekRegistrace" hidden>
@@ -190,8 +198,16 @@
       catch (e) { console.error(e); rekni("Přihlášení prošlo, ale postup se nepodařilo přenést. Zkusí se to znovu, až otevřeš aplikaci.", true); }
     }
 
-    if (!zapnuto) rekni("Účty se teprve připravují.");
-    else {
+    if (!zapnuto) {
+      $("nadpis").textContent = "Účty budou brzy";
+      $("ukazka").append(...Object.entries(POSTAVICKY).map(([id, nazev]) => {
+        const d = document.createElement("div"), i = new Image(64, 64);
+        i.src = "../img/postavicky/" + id + ".svg"; i.alt = "";
+        d.append(i, nazev);
+        return d;
+      }));
+      $("priprava").hidden = false;
+    } else {
       rekni("Načítám…");
       firebase(true).then(({ U, auth }) => {
         rekni("");

@@ -68,6 +68,9 @@ function nazevZ(pole) {
 }
 const jdi = kam => { if (location.hash === kam) ukaz(); else location.hash = kam; };
 
+/* Po odchodu ze třídy: beze stopy v historii a až po vykreslení, ať se dá ukázat potvrzení. */
+async function naSeznam() { history.replaceState(null, "", "#/"); await ukaz(); }
+
 /* ---------- seznam ---------- */
 async function seznam() {
   const [tridy, zadosti] = await Promise.all([T.mojeTridy(), T.mojeZadosti()]);
@@ -196,10 +199,10 @@ async function trida(id) {
             tlJisteni("Odebrat", "Opravdu odebrat?", async () => { await T.odeber(t, c.uid); await znovu(c.prezdivka + " už ve třídě není. Kód je nový."); })))))] : null,
       p("h2", { className: "nadpis" }, "Konec třídy"),
       ostatni.length ? p("p", { className: "tise" }, "Chceš odejít a třídu nechat? Nejdřív předej správu.") : null,
-      tlJisteni("Smazat třídu", "Opravdu smazat všem?", async () => { await T.smazTridu(id); jdi("#/"); await cekej; rekni("Třída je smazaná."); }));
+      tlJisteni("Smazat třídu", "Opravdu smazat všem?", async () => { await T.smazTridu(id); await naSeznam(); rekni("Třída je smazaná."); }));
   } else {
     sprava = p("div", { style: "margin-top:32px" },
-      tlJisteni("Odejít ze třídy", "Opravdu odejít? Body tu zmizí", async () => { await T.opust(id); jdi("#/"); await cekej; rekni("Už ve třídě nejsi."); }));
+      tlJisteni("Odejít ze třídy", "Opravdu odejít? Body tu zmizí", async () => { await T.opust(id); await naSeznam(); rekni("Už ve třídě nejsi."); }));
   }
 
   return [
@@ -209,9 +212,8 @@ async function trida(id) {
 }
 
 /* ---------- směrování ---------- */
-let cekej = Promise.resolve(), poradove = 0;
-function ukaz() { return cekej = vykresli(); }
-async function vykresli() {
+let poradove = 0;
+async function ukaz() {
   const moje = ++poradove, [kam, co] = location.hash.replace(/^#\/?/, "").split("/");
   const sprava = document.getElementById("sprava"), otevrena = sprava && sprava.open && location.hash === obsah.dataset.kde;
   zpet.href = kam ? "#/" : "../"; zpet.textContent = kam ? "Moje třídy" : "Zpět na Aprendo";
@@ -235,7 +237,17 @@ async function vykresli() {
 }
 
 async function start() {
-  if (!zapnuto) { rekni("Třídy se teprve připravují."); return; }
+  if (!zapnuto) {
+    obsah.replaceChildren(p("h1", null, "Třídy budou brzy"),
+      p("p", null, "Ještě nefungují, čekají na přihlašování. Takhle to bude:"),
+      p("ul", null,
+        p("li", null, "Třídu založí kdokoli a ostatní pozve kódem nebo odkazem."),
+        p("li", null, "Za správnou odpověď je bod, za stejnou otázku jen jednou denně."),
+        p("li", null, "Body se sčítají do společného cíle, na začátek " + bodu(T.VYCHOZI_CIL) + " za týden."),
+        p("li", null, "Žebříček začíná každé pondělí znovu od nuly.")),
+      p("a", { className: "tl hlavni", href: "../" }, "Jít se učit"));
+    return;
+  }
   rekni("Načítám…");
   const { auth } = await firebase();
   const kod = location.hash.match(/^#\/kod\/([^/]+)/);

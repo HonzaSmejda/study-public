@@ -79,6 +79,11 @@ details { margin-top: 32px; border-top: 1px solid var(--okraj); }
 summary { padding: 16px 0; font-weight: 700; font-size: 1.15rem; cursor: pointer; }
 .tl.pozor { color: var(--chyba); }
 
+.ukazka { margin-bottom: 24px; }
+.ukazka div { text-align: center; font-size: 0.8rem; font-weight: 600; }
+#obsah ul:not(.zebricek) { margin: 0 0 24px; padding-left: 20px; }
+#obsah ul:not(.zebricek) li { margin-bottom: 8px; }
+
 /* ---------- zásady ---------- */
 .clanek { max-width: 640px; }
 .clanek h2 { font-size: 1.2rem; margin: 28px 0 6px; }

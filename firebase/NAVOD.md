@@ -27,7 +27,7 @@ Zabere to asi 20 minut. Firebase konzole je anglicky a názvy tlačítek se obč
 2. Zkopíruj blok `firebaseConfig` a pošli ho Claudovi. Tyhle údaje nejsou tajné, data chrání pravidla z kroku 3.
 
 ## 5. Zbývá před spuštěním
-- [ ] V `zasady/index.html` doplnit všechna místa **[DOPLNIT]**: jméno správce, kontaktní e-mail a datum.
+- [ ] V `zasady/index.html` doplnit datum spuštění, jméno správce a kontaktní e-mail (první odstavec a část „Kdo za údaje odpovídá“).
 - [ ] Nastavení z kroku 4 dát do `js/firebase-config.js` místo `null`. Tím se účty zapnou.
 - [ ] Vyzkoušet na iPhonu, Androidu i počítači: registraci přes Google, registraci e-mailem, zapomenuté heslo, založení třídy, připojení druhého člověka odkazem a smazání účtu.
 - [ ] Rodiče vědí o tom, že si účet můžou založit i mladší 15 let, a souhlas rodiče se jen zaškrtává.
