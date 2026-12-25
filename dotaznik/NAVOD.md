@@ -14,7 +14,7 @@ Otázky jsou v `js/dotaznik-otazky.js`, stránka je `dotaznik/`. Odpovědi padaj
 - [ ] Vyplnit dotazník z telefonu otevřený z Instagramu, i s „Jiné“ a Levelem 2.
 - [ ] Zkontrolovat, že v obou formulářích přibyla odpověď. Web to sám nepozná, Google mu výsledek nevrací.
 - [ ] Zkušební odpovědi smazat.
-- [ ] Změřit, jak dlouho to trvá, a když to není minuta a půl, opravit text (`js/dotaznik.js`, `index.html`, `dotaznik/index.html`).
+- [x] Čas změřil Honza 26. 12.: 1 minuta 18 sekund. Když se otázky změní, změřit znovu a opravit text (`js/dotaznik.js`, `index.html`, `dotaznik/index.html`).
 
 ## Změna otázek
 Po úpravě `js/dotaznik-otazky.js` spusť `node dotaznik/nastroje/vyrob-skript.mjs` a založ formuláře znovu. Možnost, kterou formulář nezná, Google odmítne.
