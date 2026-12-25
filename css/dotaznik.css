@@ -6,6 +6,7 @@ main { max-width: 640px; min-height: 100svh; display: flex; flex-direction: colu
 #obsah > * { width: 100%; }
 h1:focus { outline: none; }
 .zkusebni { margin: 0 0 14px; padding: 10px 14px; border-radius: 13px; background: #3a2a08; color: #ffdc9a; font-weight: 700; }
+.zkusebni button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--led); font: inherit; text-decoration: underline; cursor: pointer; }
 
 /* úvod a poděkování */
 .uvodni { margin: auto 0; padding: 30px 22px 22px; background: #070706; border-radius: 24px; box-shadow: inset 0 0 0 1px rgb(255 181 46 / .4), 0 14px 30px rgb(0 0 0 / .4); }

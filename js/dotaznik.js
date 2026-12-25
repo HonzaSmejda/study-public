@@ -200,8 +200,9 @@ function konec() {
 
 /* ---------- start ---------- */
 document.getElementById("zkusebni").hidden = OSTRY;
+document.getElementById("znovu").addEventListener("click", () => { stav = novy(); jdi(0); });   // jen ve zkušební verzi
 const rozdelano = cti(sessionStorage, ROZDELANO), hotovo = OSTRY && cti(localStorage, KLIC);
-if (rozdelano?.kod && rozdelano.ostry === OSTRY) stav = { ...stav, ...rozdelano };
+if (rozdelano?.kod && rozdelano.ostry === OSTRY && (OSTRY || !rozdelano.poslano1)) stav = { ...stav, ...rozdelano };
 else if (hotovo) stav = { ...stav, kod: hotovo.kod, poslano1: true, poslano2: !!hotovo.level2 };
 stav.krok = povoleny(stav.krok);
 history.replaceState({ krok: stav.krok }, "");
