@@ -90,5 +90,5 @@ Rozhodnutí podle vzorníku ze studia (a proč):
 - **Vybraný je noční autobus.** Sklo v něm má důvod (okno, za kterým projíždí město), předměty jsou zastávky jedné linky a Honza se v autobuse opravdu učí.
 - Vzhled je v `css/uvod.css`, chování v `js/uvod.js`, kresby v `img/predmety.svg`. `css/zaklad.css` používají další stránky, úvod už ne.
 - Nová aplikace = nové `<li>` v `index.html` (`data-p` = předmět). Zastávka v dolní nabídce se přidá sama, barvu předmětu nastavuje `[data-p]` v `css/uvod.css`.
-- Autobus jede jen po načtení a při přejezdu na jinou zastávku, pak se nic nepřekresluje. Při omezeném pohybu v systému nejede vůbec.
+- Autobus jede pomalu pořád a při přejezdu na jinou zastávku na chvíli zrychlí (Honza 25. 12.: jemný pohyb celou dobu, bez velkého příjezdu, okno až do okrajů bez rámečku). Ulice se nakreslí jednou a jen se posouvá mimo hlavní vlákno, takže stránku nebrzdí. Při omezeném pohybu v systému stojí.
 - Po změně stylu nebo skriptu zvyš `?v=` v `index.html`.

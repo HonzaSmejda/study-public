@@ -2,10 +2,10 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aprendo</title>
   <meta name="description" content="Aplikace na procvičování do školy, rozdělené podle předmětů.">
-  <meta name="theme-color" content="#050708">
+  <meta name="theme-color" content="#142228">
   <meta property="og:title" content="Aprendo">
   <meta property="og:description" content="Aplikace na procvičování do školy.">
   <meta property="og:type" content="website">
@@ -17,12 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Kalam:wght@700&family=Sofia+Sans:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/uvod.css?v=1">
+  <link rel="stylesheet" href="css/uvod.css?v=2">
 </head>
 <body>
-  <canvas class="ulice" aria-hidden="true"></canvas>
+  <div class="ulice" aria-hidden="true"></div>
   <canvas class="kapky" aria-hidden="true"></canvas>
-  <div class="ram" aria-hidden="true"></div>
 
   <main>
     <header class="tabule">
@@ -72,7 +71,7 @@
 
   <nav class="linka sklo" aria-label="Předměty" hidden><div></div></nav>
 
-  <script src="js/uvod.js?v=1"></script>
+  <script src="js/uvod.js?v=2"></script>
   <script type="module">
     import { zapnuto, prihlasen, postavicka } from "./js/ucet.js";
     if (zapnuto) {
