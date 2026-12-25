@@ -16,28 +16,44 @@
   <link rel="apple-touch-icon" href="img/ikona-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Kalam:wght@700&family=Sofia+Sans:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/uvod.css?v=2">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/uvod.css?v=3">
 </head>
 <body>
   <div class="ulice" aria-hidden="true"></div>
   <canvas class="kapky" aria-hidden="true"></canvas>
 
   <main>
-    <header class="tabule">
-      <h1><svg viewBox="0 0 40 9" role="img" aria-label="Aprendo"><path class="zhasle" d="M0.5 0.5h0M4.5 0.5h0M5.5 0.5h0M6.5 0.5h0M7.5 0.5h0M8.5 0.5h0M9.5 0.5h0M10.5 0.5h0M11.5 0.5h0M12.5 0.5h0M13.5 0.5h0M14.5 0.5h0M15.5 0.5h0M16.5 0.5h0M17.5 0.5h0M18.5 0.5h0M19.5 0.5h0M20.5 0.5h0M21.5 0.5h0M22.5 0.5h0M23.5 0.5h0M24.5 0.5h0M25.5 0.5h0M26.5 0.5h0M27.5 0.5h0M28.5 0.5h0M29.5 0.5h0M30.5 0.5h0M31.5 0.5h0M32.5 0.5h0M34.5 0.5h0M35.5 0.5h0M36.5 0.5h0M37.5 0.5h0M38.5 0.5h0M39.5 0.5h0M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M32.5 1.5h0M34.5 1.5h0M35.5 1.5h0M36.5 1.5h0M37.5 1.5h0M38.5 1.5h0M39.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M5.5 2.5h0M10.5 2.5h0M11.5 2.5h0M13.5 2.5h0M16.5 2.5h0M17.5 2.5h0M21.5 2.5h0M22.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M34.5 2.5h0M35.5 2.5h0M39.5 2.5h0M5.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M11.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M22.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M28.5 3.5h0M30.5 3.5h0M31.5 3.5h0M32.5 3.5h0M34.5 3.5h0M36.5 3.5h0M37.5 3.5h0M38.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M5.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M11.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M22.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M28.5 4.5h0M30.5 4.5h0M31.5 4.5h0M32.5 4.5h0M34.5 4.5h0M36.5 4.5h0M37.5 4.5h0M38.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M5.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M11.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M28.5 5.5h0M30.5 5.5h0M31.5 5.5h0M32.5 5.5h0M34.5 5.5h0M36.5 5.5h0M37.5 5.5h0M38.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M5.5 6.5h0M10.5 6.5h0M11.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M21.5 6.5h0M22.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M28.5 6.5h0M29.5 6.5h0M34.5 6.5h0M35.5 6.5h0M39.5 6.5h0M0.5 7.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M32.5 7.5h0M33.5 7.5h0M34.5 7.5h0M35.5 7.5h0M36.5 7.5h0M37.5 7.5h0M38.5 7.5h0M39.5 7.5h0M0.5 8.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M32.5 8.5h0M33.5 8.5h0M34.5 8.5h0M35.5 8.5h0M36.5 8.5h0M37.5 8.5h0M38.5 8.5h0M39.5 8.5h0"/><path class="sviti" d="M1.5 0.5h0M2.5 0.5h0M3.5 0.5h0M33.5 0.5h0M0.5 1.5h0M4.5 1.5h0M33.5 1.5h0M0.5 2.5h0M4.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M12.5 2.5h0M14.5 2.5h0M15.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M30.5 2.5h0M31.5 2.5h0M32.5 2.5h0M33.5 2.5h0M36.5 2.5h0M37.5 2.5h0M38.5 2.5h0M0.5 3.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M6.5 3.5h0M10.5 3.5h0M12.5 3.5h0M13.5 3.5h0M17.5 3.5h0M21.5 3.5h0M23.5 3.5h0M27.5 3.5h0M29.5 3.5h0M33.5 3.5h0M35.5 3.5h0M39.5 3.5h0M0.5 4.5h0M4.5 4.5h0M6.5 4.5h0M10.5 4.5h0M12.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M23.5 4.5h0M27.5 4.5h0M29.5 4.5h0M33.5 4.5h0M35.5 4.5h0M39.5 4.5h0M0.5 5.5h0M4.5 5.5h0M6.5 5.5h0M10.5 5.5h0M12.5 5.5h0M17.5 5.5h0M23.5 5.5h0M27.5 5.5h0M29.5 5.5h0M33.5 5.5h0M35.5 5.5h0M39.5 5.5h0M0.5 6.5h0M4.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M12.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M23.5 6.5h0M27.5 6.5h0M30.5 6.5h0M31.5 6.5h0M32.5 6.5h0M33.5 6.5h0M36.5 6.5h0M37.5 6.5h0M38.5 6.5h0M6.5 7.5h0M6.5 8.5h0"/></svg></h1>
-      <p class="smer" id="smer" aria-live="polite">Kam to dneska bude?</p>
+    <header class="lista sklo">
+      <a class="logo" href="./" aria-label="Aprendo, úvodní stránka"><img src="img/logo.svg" alt="" width="400" height="90"></a>
+      <button class="tl nabidka" id="nabidka" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Hlavní nabídka">
+        <a href="#predmety">Předměty</a>
+        <a id="tridy" href="tridy/" hidden>Třídy</a>
+        <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
+      </nav>
+      <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
+      <a class="tl svetlo" href="dotaznik/">Dotazník</a>
     </header>
 
-    <div class="rada">
-      <a class="tl hlavni sklo" id="pokracovat" href="#" hidden><span>Pokračovat: <b></b></span>
+    <section class="vyzva" id="vyzva" aria-labelledby="vyzva-nadpis">
+      <div>
+        <h2 id="vyzva-nadpis">Pomoz vylepšit Aprendo</h2>
+        <p>8 otázek na klikání. Zabere to asi minutu a půl a je to anonymní.</p>
+      </div>
+      <a class="tl svetlo velke" href="dotaznik/">Vyplnit dotazník</a>
+    </section>
+
+    <div class="uvitani" id="predmety">
+      <h1 id="smer" aria-live="polite">Kam to dneska bude?</h1>
+      <a class="tl sklo" id="pokracovat" href="#" hidden><span>Pokračovat: <b></b></span>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-      <a class="tl sklo" id="tridy" href="tridy/" hidden>Třídy</a>
-      <a class="tl sklo" id="ucet" href="ucet/" hidden>Přihlásit se</a>
     </div>
 
+    <nav class="linka sklo" aria-label="Předměty" hidden><div></div></nav>
+
     <!-- Nová aplikace = nové <li>: data-p je předmět (barva v css/uvod.css), kresba je <symbol> v img/predmety.svg.
-         Zastávka nového předmětu se do spodní nabídky přidá sama. -->
+         Zastávka nového předmětu se do linky nad kartami přidá sama. -->
     <ul class="zastavky">
       <li data-p="zemepis"><a class="karta sklo" href="zemepis/asie-naslepo/">
         <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#asie"/></svg></div>
@@ -62,32 +78,26 @@
         <strong>Reakce a rovnováha</strong><em>Chemie</em><span>Rychlost, Le Chatelier, rovnice</span></a></li>
     </ul>
 
-    <div class="para">
-      <canvas id="para" role="img" aria-label="Na zamlženém skle je prstem napsáno: Elen je frajerka"></canvas>
-      <button class="tl sklo" id="zamlzit" type="button">Zamlžit</button>
-    </div>
-    <footer class="sklo"><span id="pata">Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</span> <a id="zasady" href="zasady/" hidden>Ochrana údajů</a></footer>
+    <footer class="sklo"><span id="pata">Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</span> <a href="zasady/">Ochrana údajů</a></footer>
   </main>
 
-  <nav class="linka sklo" aria-label="Předměty" hidden><div></div></nav>
-
-  <script src="js/uvod.js?v=2"></script>
+  <script src="js/ulice.js"></script>
+  <script src="js/uvod.js?v=3"></script>
   <script type="module">
     import { zapnuto, prihlasen, postavicka } from "./js/ucet.js";
-    const odkaz = document.getElementById("ucet"), tridy = document.getElementById("tridy");
-    odkaz.hidden = tridy.hidden = false;
+    const ucty = document.querySelectorAll(".ucet"), tridy = document.getElementById("tridy");   // účet je v liště i v menu na mobilu
+    for (const x of [...ucty, tridy]) x.hidden = false;
     if (!zapnuto) {
-      odkaz.textContent = "Účet (brzy)";
+      for (const x of ucty) x.textContent = "Účet (brzy)";
       tridy.textContent = "Třídy (brzy)";
       document.getElementById("pata").textContent = "Učit se dá bez přihlášení. Účty a třídy se připravují.";
     } else {
-      document.getElementById("zasady").hidden = false;
-      if (prihlasen()) {
-        odkaz.textContent = "Můj účet";
+      if (prihlasen()) for (const x of ucty) {
+        x.textContent = "Můj účet";
         if (postavicka()) {
-          const obrazek = new Image(34, 34);
+          const obrazek = new Image(30, 30);
           obrazek.src = "img/postavicky/" + postavicka() + ".svg"; obrazek.alt = "";
-          odkaz.prepend(obrazek);
+          x.prepend(obrazek);
         }
       }
       document.getElementById("pata").textContent = prihlasen()

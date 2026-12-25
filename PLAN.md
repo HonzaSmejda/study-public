@@ -92,3 +92,9 @@ Rozhodnutí podle vzorníku ze studia (a proč):
 - Nová aplikace = nové `<li>` v `index.html` (`data-p` = předmět). Zastávka v dolní nabídce se přidá sama, barvu předmětu nastavuje `[data-p]` v `css/uvod.css`.
 - Autobus jede pomalu pořád a při přejezdu na jinou zastávku na chvíli zrychlí (Honza 25. 12.: jemný pohyb celou dobu, bez velkého příjezdu, okno až do okrajů bez rámečku). Ulice se nakreslí jednou a jen se posouvá mimo hlavní vlákno, takže stránku nebrzdí. Při omezeném pohybu v systému stojí.
 - Po změně stylu nebo skriptu zvyš `?v=` v `index.html`.
+
+## Dotazník a nová úvodní stránka (noc 25.–26. 12. 2026)
+- Zadání: lišta jako na Foundable (logo vlevo, nabídka uprostřed, účet a dotazník vpravo), široký rámeček s dotazníkem nad kartami, pryč zamlžené sklo s nápisem. Dotazník jen pro lidi, kteří Aprendo znají, na klikání, s nepovinným Levelem 2.
+- Linka předmětů se přestěhovala ze spodku obrazovky nad karty, protože je překrývala. Ulice za oknem je teď v `js/ulice.js`, používá ji úvod i dotazník.
+- Osm odpovědí se odešle hned po osmé otázce, Level 2 zvlášť. Pořadí možností se u otázek na názor míchá, aby první možnost neměla výhodu.
+- Sběr odpovědí: `dotaznik/NAVOD.md`. Dokud nejsou založené formuláře, web nic neposílá.
