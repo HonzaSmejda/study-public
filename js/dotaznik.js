@@ -95,7 +95,7 @@ function uvod() {
   const s = el(`<section class="uvodni"><h1>Pomoz vylepšit Aprendo</h1>
     <ul class="body">
       <li>${ikona('<path d="M9 11V5.5a1.8 1.8 0 0 1 3.6 0V11l4.7 1a2.4 2.4 0 0 1 1.9 2.7L18.5 19a3 3 0 0 1-3 2.5h-3.2a4 4 0 0 1-3.2-1.6L5.5 15.5a1.7 1.7 0 0 1 2.6-2.1L9 14.300z"/>')}8 otázek, jen klikáš</li>
-      <li>${ikona('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>')}Změřeno: 1 minuta 18 sekund</li>
+      <li>${ikona('<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>')}Zabere to 1 minutu 18 sekund</li>
       <li>${ikona('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>')}Anonymní</li>
     </ul>
     <button class="tl svetlo velke siroke" type="button">Spustit dotazník</button>
