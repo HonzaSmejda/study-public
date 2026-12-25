@@ -1,7 +1,7 @@
 /* Koncept: Aprendo je jako okno nočního autobusu. Ven koukáš přes sklo, karty a tlačítka jsou zamlžené sklo,
    předměty jsou zastávky jedné linky a název svítí na směrové tabuli. */
 :root {
-  --asfalt: #0c1013; --guma: #050708;
+  --nebe: #142228;
   --text: #f3f7f8; --text-2: #c3ced3; --led: #ffb52e; --barva: #ffb52e; --r: 22px;
   color-scheme: dark;
 }
@@ -9,21 +9,21 @@
 [data-p="cestina"] { --barva: #ffd23d; } [data-p="ivt"] { --barva: #4fc3d4; }
 [data-p="anglictina"] { --barva: #ff9bbd; } [data-p="chemie"] { --barva: #7be0a0; } [data-p="fyzika"] { --barva: #9dbbff; } [data-p="dejepis"] { --barva: #e0b487; }
 * { box-sizing: border-box; }
-html { background: var(--asfalt); }
+html { background: var(--nebe); }
 body { margin: 0; min-height: 100vh; color: var(--text); font: 500 1rem/1.45 "Sofia Sans", system-ui, sans-serif; }
 :focus-visible { outline: 3px solid var(--led); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
 /* ven z okna */
 .ulice, .kapky { position: fixed; inset: 0; width: 100%; height: 100lvh; }
-.ulice { filter: blur(3.5px) saturate(1.1); transform: scale(1.04); }
-.ram { position: fixed; inset: 0; pointer-events: none; z-index: 3; border: 6px solid var(--guma); border-radius: 30px; box-shadow: 0 0 0 40px var(--guma), inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 0 40px rgb(0 0 0 / .55); }
+.ulice { overflow: hidden; background: linear-gradient(var(--nebe), #2c4248 50%, #141c1e 56%, #0a0d0f); }
+.ulice canvas { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
 
 /* sklo: jeden materiál pro všechno, na co se dá sáhnout */
 .sklo { position: relative; background: linear-gradient(160deg, rgb(255 255 255 / .17), rgb(214 232 240 / .06) 34%, rgb(214 232 240 / .03)), rgb(10 18 22 / .62); -webkit-backdrop-filter: blur(16px) saturate(1.5) brightness(.42); backdrop-filter: blur(16px) saturate(1.5) brightness(.42);
   border-radius: var(--r); box-shadow: inset 0 1px 0 rgb(255 255 255 / .42), inset 0 0 0 1px rgb(255 255 255 / .14), inset 0 -14px 24px -18px rgb(255 255 255 / .35), 0 10px 30px rgb(0 0 0 / .28); }
 
-main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 18px 18px 120px; }
+main { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); }
 
 .tabule { position: relative; background: #070706; border-radius: 14px; padding: 14px 16px 12px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 14px 30px rgb(0 0 0 / .45); overflow: hidden; }
 .tabule::after { content: ""; position: absolute; inset: 0; background: linear-gradient(170deg, rgb(255 255 255 / .11), transparent 42%); pointer-events: none; }
@@ -74,8 +74,7 @@ footer { margin: 14px 0 0; padding: 12px 16px; color: var(--text-2); font-size: 
 footer a { color: inherit; }
 
 @media (min-width: 720px) {
-  main { padding: 34px 34px 130px; }
-  .ram { border-width: 12px; border-radius: 44px; }
+  main { padding: 34px max(34px, env(safe-area-inset-right)) 130px max(34px, env(safe-area-inset-left)); }
   .tabule { padding: 20px 26px 16px; display: flex; align-items: end; justify-content: space-between; gap: 30px; }
   h1 { flex: 0 1 590px; }
   .smer { font-size: 1.7rem; margin-bottom: 8px; }
