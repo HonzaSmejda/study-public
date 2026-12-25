@@ -96,5 +96,5 @@ Rozhodnutí podle vzorníku ze studia (a proč):
 ## Dotazník a nová úvodní stránka (noc 25.–26. 12. 2026)
 - Zadání: lišta jako na Foundable (logo vlevo, nabídka uprostřed, účet a dotazník vpravo), široký rámeček s dotazníkem nad kartami, pryč zamlžené sklo s nápisem. Dotazník jen pro lidi, kteří Aprendo znají, na klikání, s nepovinným Levelem 2.
 - Linka předmětů se přestěhovala ze spodku obrazovky nad karty, protože je překrývala. Ulice za oknem je teď v `js/ulice.js`, používá ji úvod i dotazník.
-- Osm odpovědí se odešle hned po osmé otázce, Level 2 zvlášť. Pořadí možností se u otázek na názor míchá, aby první možnost neměla výhodu.
+- Osm odpovědí se odešle hned po osmé otázce, Level 2 zvlášť. Dál se jde vždycky tlačítkem (samo přeskakování bylo moc rychlé) a pozadí v dotazníku stojí, pohyb rušil. Pořadí možností se u otázek na názor míchá, aby první možnost neměla výhodu.
 - Sběr odpovědí: `dotaznik/NAVOD.md`. Dokud nejsou založené formuláře, web nic neposílá.

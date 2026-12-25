@@ -39,6 +39,7 @@ h1:focus { outline: none; }
 .moznosti { display: grid; gap: 10px; margin: 20px 0; }
 .moznost { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 10px 16px; border: 0; border-radius: 16px; color: var(--text); font: 700 1.12rem/1.2 "Sofia Sans", system-ui, sans-serif; text-align: left; cursor: pointer; }
 .moznost::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px #b9c6cc; }
+.moznost.sama { margin-top: 14px; }
 .vic .moznost::before { border-radius: 7px; }
 .moznost:active { transform: scale(.985); }
 .moznost[aria-pressed="true"] { background: var(--led); color: #17120a; -webkit-backdrop-filter: none; backdrop-filter: none; }

@@ -3,7 +3,7 @@
    Firebase (lib/firebase/) a postavičky tu schválně nejsou, uloží se samy při první návštěvě přihlášeného.
    Nová aplikace nebo nový soubor: připiš ho do SOUBORY a zvyš VERZE. */
 "use strict";
-const VERZE = "aprendo-6";
+const VERZE = "aprendo-7";
 const PISMA = "aprendo-pisma";
 const SOUBORY = [
   "./",

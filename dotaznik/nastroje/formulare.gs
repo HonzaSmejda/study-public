@@ -33,8 +33,8 @@ var KLIKACI = [
  },
  {
   "id": "kdy",
-  "text": "Kdy většinou?",
-  "typ": "jedna",
+  "text": "Kdy ses z něj učil/a?",
+  "typ": "vic",
   "jine": false,
   "moznosti": [
    "Pár dní před písemkou",
@@ -45,8 +45,8 @@ var KLIKACI = [
  },
  {
   "id": "co",
-  "text": "Co jsi tam dělal/a nejvíc?",
-  "typ": "jedna",
+  "text": "Co jsi tam dělal/a?",
+  "typ": "vic",
   "jine": true,
   "moznosti": [
    "Kvíz",

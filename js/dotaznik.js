@@ -1,6 +1,6 @@
 /* Dotazník. Obrazovky: 0 úvod, 1–8 otázky, 9 poděkování, 10–13 těžší otázky, 14 závěr, 15 konec.
    Osm odpovědí se odešle hned po osmé otázce, takže nezáleží na tom, jestli někdo dodělá i Level 2. */
-import { OTAZKY, TEZSI, ZAVER, vsechny } from "./dotaznik-otazky.js";
+import { OTAZKY, TEZSI, ZAVER } from "./dotaznik-otazky.js";
 import { FORMULARE } from "./dotaznik-config.js";
 
 const N = OTAZKY.length, DIKY = N + 1, L2 = DIKY + 1, KONTAKT = L2 + TEZSI.length, KONEC = KONTAKT + 1;
@@ -67,7 +67,7 @@ function povoleny(krok) {
 function jdi(krok) {
   stav.krok = povoleny(krok); uloz();
   history.pushState({ krok: stav.krok }, "");
-  Ulice.jed(); kresli();
+  kresli();
 }
 addEventListener("popstate", e => { stav.krok = povoleny(e.state?.krok ?? 0); uloz(); kresli(); });
 
@@ -109,21 +109,21 @@ function serazene(o) {
   if (!poradi[o.id]) {
     const m = [...o.moznosti];
     if (o.michat) for (let i = m.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [m[i], m[j]] = [m[j], m[i]]; }
-    poradi[o.id] = [...m, ...vsechny(o).filter(x => !m.includes(x)), ...(o.jine ? ["Jiné"] : [])];
+    poradi[o.id] = [...m, ...(o.naKonec || []), ...(o.jine ? ["Jiné"] : []), ...(o.sama ? [o.sama] : [])];
   }
   return poradi[o.id];
 }
 
 function otazka(o) {
   const posledni = o === OTAZKY[N - 1];
-  const s = el(`<section class="otazka ${o.vic ? "vic" : ""}"><h1></h1>${o.vic ? '<p class="rada">Můžeš vybrat víc možností.</p>' : ""}
+  const s = el(`<section class="otazka ${o.vic ? "vic" : ""}"><h1></h1><p class="rada">${o.vic ? "Vyber všechno, co sedí." : "Vyber jednu možnost."}</p>
     <div class="moznosti" role="group"></div>
     <label class="pole jine" hidden>Co to bylo? Psát nemusíš.<input type="text" maxlength="200" autocomplete="off"></label>
     <div class="ovladani"><button class="tl sklo" type="button">Zpět</button><button class="tl svetlo dal" type="button">${posledni ? "Odeslat" : "Další"}</button></div></section>`);
   s.querySelector("h1").textContent = o.text;
   const skupina = s.querySelector(".moznosti"), jine = s.querySelector(".jine"), pole = jine.querySelector("input"), dal = s.querySelector(".dal");
   skupina.setAttribute("aria-label", o.text);
-  let vybrano = new Set(stav.odpovedi[o.id] || []), casovac = 0;
+  let vybrano = new Set(stav.odpovedi[o.id] || []);
   const obnov = () => {
     for (const b of skupina.children) b.setAttribute("aria-pressed", vybrano.has(b.textContent));
     jine.hidden = !vybrano.has("Jiné"); dal.disabled = !vybrano.size;
@@ -131,21 +131,20 @@ function otazka(o) {
   };
   for (const m of serazene(o)) {
     const b = el(`<button class="moznost sklo" type="button"></button>`); b.textContent = m;
+    if (m === o.sama) b.classList.add("sama");   // „Nic“ stojí stranou, protože ruší ostatní
     b.addEventListener("click", () => {
-      clearTimeout(casovac);
       if (!o.vic) vybrano = new Set([m]);
       else if (vybrano.has(m)) vybrano.delete(m);
       else if (m === o.sama) vybrano = new Set([m]);
       else { vybrano.delete(o.sama); vybrano.add(m); }
       obnov();
-      if (!o.vic && m !== "Jiné") casovac = setTimeout(() => { if (s.isConnected) jdi(stav.krok + 1); }, 260);   // chvilka, ať je vidět, co jsem vybral
     });
     skupina.append(b);
   }
   pole.value = stav.jine[o.id] || "";
   pole.addEventListener("input", () => { stav.jine[o.id] = pole.value; uloz(); });
-  dal.addEventListener("click", () => { clearTimeout(casovac); if (posledni) odesli(dal, 1); else jdi(stav.krok + 1); });
-  s.querySelector(".ovladani .tl").addEventListener("click", () => { clearTimeout(casovac); jdi(stav.krok - 1); });
+  dal.addEventListener("click", () => { if (posledni) odesli(dal, 1); else jdi(stav.krok + 1); });
+  s.querySelector(".ovladani .tl").addEventListener("click", () => jdi(stav.krok - 1));
   obnov();
   return s;
 }

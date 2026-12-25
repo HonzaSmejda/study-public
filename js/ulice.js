@@ -1,6 +1,6 @@
 /* Ulice za oknem a kapky na skle. Používá úvod i dotazník. Venku je jen Ulice.jed(): autobus na chvíli zrychlí. */
 const Ulice = (() => {
-  const klid = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const klid = matchMedia("(prefers-reduced-motion: reduce)").matches || "stoji" in document.querySelector(".ulice").dataset;   // data-stoji: autobus stojí (dotazník)
   const nahoda = (a, b) => a + Math.random() * (b - a);
 
   /* Ulice: čtyři pruhy v různé vzdálenosti (domy a tři vrstvy světel). Každý se nakreslí jen jednou, ve čtvrtinovém
