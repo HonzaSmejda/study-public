@@ -1,0 +1,6 @@
+/* Tři návrhy obrázku k odkazu na dotazník, 1200 x 630. Snímek se dělá prohlížečem v téhle velikosti. */
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #142228; color: #f3f7f8; font: 800 40px/1.1 "Sofia Sans", sans-serif; }
+.ulice, .kapky { position: absolute; inset: 0; width: 1200px; height: 630px; overflow: hidden; }
+.ulice { background: linear-gradient(#142228, #2c4248 50%, #141c1e 56%, #0a0d0f); }
+.ulice canvas { position: absolute; top: 0; left: 0; height: 100%; }

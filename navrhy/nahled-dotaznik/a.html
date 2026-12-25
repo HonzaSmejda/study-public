@@ -1,0 +1,18 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Kalam:wght@700&family=Sofia+Sans:wght@500;700;800&display=swap"><link rel="stylesheet" href="spolecne.css"><title>A: tabule</title><style>
+.deska { position: absolute; inset: 62px 60px 150px; background: #070706; border-radius: 34px; box-shadow: inset 0 0 0 3px rgb(255 255 255 / .16), 0 30px 60px rgb(0 0 0 / .6); display: grid; place-content: center; overflow: hidden; }
+.deska canvas { display: block; }
+p { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; font-size: 50px; text-shadow: 0 2px 16px #000; }
+</style></head><body><div class="ulice" data-stoji></div><canvas class="kapky"></canvas><div class="deska"><canvas id="led" width="1030" height="380"></canvas></div><p>Pomoz vylepšit Aprendo, jen klikáš</p>
+<script src="../../js/ulice.js"></script><script>
+/* Text se nakreslí malý a každý bod písma se rozsvítí jako dioda */
+document.fonts.load('800 20px "Sofia Sans"').then(() => {
+  const S = 103, V = 38, B = 10, m = new OffscreenCanvas(S, V), k = m.getContext("2d"), c = document.getElementById("led").getContext("2d");
+  k.fillStyle = "#fff"; k.textAlign = "center"; k.textBaseline = "alphabetic"; k.font = '800 19px "Sofia Sans"';
+  k.fillText("Máš", S / 2, 16); k.fillText("78 sekund?", S / 2, 35);
+  const d = k.getImageData(0, 0, S, V).data;
+  for (let y = 0; y < V; y++) for (let x = 0; x < S; x++) {
+    const on = d[(y * S + x) * 4 + 3] > 115; c.fillStyle = on ? "#ffb52e" : "rgb(255 181 46 / .09)"; c.shadowColor = "#ff9614"; c.shadowBlur = on ? 9 : 0;
+    c.beginPath(); c.arc(x * B + B / 2, y * B + B / 2, 4.2, 0, 7); c.fill();
+  }
+});
+</script></body></html>
