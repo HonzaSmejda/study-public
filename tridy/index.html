@@ -19,6 +19,9 @@
     <p id="zprava" role="status"></p>
     <div id="obsah"></div>
   </main>
-  <script type="module" src="../js/tridy-stranka.js"></script>
+  <script type="module">
+    import { TRIDY } from "../js/ucet.js";
+    if (TRIDY) import("../js/tridy-stranka.js"); else document.getElementById("zprava").textContent = "Třídy zatím nejsou. Zatím se dá učit sám a postup se ukládá do účtu.";
+  </script>
 </body>
 </html>

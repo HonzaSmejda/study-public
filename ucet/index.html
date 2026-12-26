@@ -22,7 +22,7 @@
     <section id="priprava" hidden>
       <p>Přihlášení ještě nefunguje, právě ho připravujeme. Učit se dá i bez něj a postup si zatím pamatuje tvůj prohlížeč.</p>
       <h2 class="nadpis">Co účet přinese</h2>
-      <p>Stejný postup na mobilu i na počítači, <a href="../tridy/">třídy</a> se spolužáky a vlastní postavičku:</p>
+      <p>Stejný postup na mobilu i na počítači a vlastní postavičku:</p>
       <div class="postavicky ukazka" id="ukazka"></div>
       <a class="tl hlavni" href="../">Jít se učit</a>
     </section>
@@ -80,12 +80,12 @@
         <div class="postavicky" id="postavicky"></div>
       </fieldset>
       <a class="tl hlavni" id="dal" href="../">Jít se učit</a>
-      <a class="tl" href="../tridy/">Moje třídy</a>
+      <a class="tl" id="mojeTridy" href="../tridy/" hidden>Moje třídy</a>
       <button class="tl" id="odhlasit" type="button">Odhlásit se</button>
       <p class="tise">Odhlášení uklidí postup z tohohle zařízení. V účtu zůstane.</p>
       <button class="odkaz" id="smazat" type="button">Smazat účet</button>
       <form id="potvrzeni" hidden>
-        <p>Účet i postup v něm se smažou napořád a zmizíš ze všech tříd. Třídu, kterou spravuješ, dostane na starost ten, kdo je v ní nejdéle. V tomhle prohlížeči postup zůstane.</p>
+        <p>Účet i postup v něm se smažou napořád. V tomhle prohlížeči postup zůstane.</p>
         <label id="poleOvereni">Pro potvrzení napiš heslo <input type="password" id="overeni" autocomplete="current-password"></label>
         <button class="tl" type="submit">Opravdu smazat účet</button>
         <button class="odkaz" id="nesmazat" type="button">Nechat účet být</button>
@@ -94,14 +94,13 @@
 
     <section class="udaje tise" id="udaje" hidden>
       <h2>Co se o tobě ukládá</h2>
-      <p>E-mail, přezdívka, postavička, potvrzení věku a postup v aplikacích, u přihlášení přes Google i jméno a adresa profilové fotky z Googlu. Přezdívku, postavičku a týdenní body uvidí jen lidé ve třídách, do kterých vstoupíš. Účet si můžeš kdykoli smazat.</p>
+      <p>E-mail, přezdívka, postavička, potvrzení věku a postup v aplikacích, u přihlášení přes Google i jméno a adresa profilové fotky z Googlu. Přezdívku a postavičku vidíš jen ty. Účet si můžeš kdykoli smazat.</p>
       <p><a href="../zasady/">Celé zásady ochrany údajů</a></p>
     </section>
   </main>
 
   <script type="module">
-    import { zapnuto, firebase, synchronizuj, pripoj, odhlas, smazUcet, nactiProfil, ulozProfil, POSTAVICKY } from "../js/ucet.js";
-    import { prejmenujVeTridach } from "../js/tridy.js";
+    import { zapnuto, TRIDY, firebase, synchronizuj, pripoj, odhlas, smazUcet, nactiProfil, ulozProfil, POSTAVICKY } from "../js/ucet.js";
     const $ = id => document.getElementById(id);
     const CHYBY = {
       "auth/invalid-credential": "E-mail nebo heslo nesedí. Pokud máš účet přes Google, použij tlačítko nahoře.",
@@ -141,8 +140,9 @@
       }
       $("nadpis").textContent = "Ahoj, " + profil.prezdivka;
       $("prezdivka").value = profil.prezdivka;
-      if (sessionStorage.getItem("aprendo-pozvanka")) { $("dal").textContent = "Pokračovat do třídy"; $("dal").href = "../tridy/"; }
+      if (TRIDY && sessionStorage.getItem("aprendo-pozvanka")) { $("dal").textContent = "Pokračovat do třídy"; $("dal").href = "../tridy/"; }
       $("kdo").textContent = uzivatel.email;
+      $("mojeTridy").hidden = !TRIDY;
       $("poleOvereni").hidden = !maHeslo(uzivatel);
       $("overeni").required = maHeslo(uzivatel);
     }
@@ -156,7 +156,7 @@
         return b;
       }));
     }
-    async function zmenProfil(zmena) { const novy = { ...profil, ...zmena }; await ulozProfil(novy); profil = novy; await prejmenujVeTridach(novy); }
+    async function zmenProfil(zmena) { const novy = { ...profil, ...zmena }; await ulozProfil(novy); profil = novy; if (TRIDY) await (await import("../js/tridy.js")).prejmenujVeTridach(novy); }
 
     /* věk: vrátí "15", "rodic", nebo null, když ještě není všechno vyplněné */
     function vek(kde) {
