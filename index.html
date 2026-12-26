@@ -85,13 +85,13 @@
   <script src="js/ulice.js"></script>
   <script src="js/uvod.js?v=3"></script>
   <script type="module">
-    import { zapnuto, prihlasen, postavicka } from "./js/ucet.js";
+    import { zapnuto, TRIDY, prihlasen, postavicka } from "./js/ucet.js";
     const ucty = document.querySelectorAll(".ucet"), tridy = document.getElementById("tridy");   // účet je v liště i v menu na mobilu
-    for (const x of [...ucty, tridy]) x.hidden = false;
+    for (const x of ucty) x.hidden = false;
+    tridy.hidden = !TRIDY;
     if (!zapnuto) {
       for (const x of ucty) x.textContent = "Účet (brzy)";
-      tridy.textContent = "Třídy (brzy)";
-      document.getElementById("pata").textContent = "Učit se dá bez přihlášení. Účty a třídy se připravují.";
+      document.getElementById("pata").textContent = "Učit se dá bez přihlášení. Účty se připravují.";
     } else {
       if (prihlasen()) for (const x of ucty) {
         x.textContent = "Můj účet";

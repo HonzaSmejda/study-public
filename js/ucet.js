@@ -76,12 +76,14 @@ function ctiBody() {
 function otisk(text) { let h = 5381; for (let i = 0; i < text.length; i++) h = (h * 33 ^ text.charCodeAt(i)) >>> 0; return h.toString(36); }
 /* Bod za správnou odpověď, za stejnou otázku jen jednou denně. */
 function zapisBod(otazka) {
+  if (!TRIDY) return;
   const b = ctiBody(), o = otisk(otazka);
   if (b.hotove.includes(o)) return;
   b.hotove.push(o); b.cekaji++;
   try { pis(KLIC_BODU, JSON.stringify(b)); } catch (e) { /* plné úložiště */ }
 }
 async function odesliBody() {
+  if (!TRIDY) return;
   const n = ctiBody().cekaji;
   if (!n) return;
   const { auth } = await firebase(), u = ctiUcet();
@@ -101,6 +103,8 @@ function ctiUcet() { try { return JSON.parse(cti(KLIC_UCTU)); } catch (e) { retu
 function upravUcet(zmena) { pis(KLIC_UCTU, JSON.stringify({ ...ctiUcet(), ...zmena })); }
 
 export const zapnuto = CONFIG !== null;
+/* Třídy jsou zatím vypnuté: účet je jen kvůli postupu na víc zařízeních. Kód tříd (js/tridy.js) zůstává. */
+export const TRIDY = false;
 export const prihlasen = () => { const u = ctiUcet(); return !!(u && !u.odhlasen); };
 export const postavicka = () => { const u = ctiUcet(); return u && POSTAVICKY[u.postavicka] ? u.postavicka : null; };
 
@@ -215,7 +219,7 @@ export async function odhlas() {
 export async function smazUcet() {
   const { U, F, auth, db } = await firebase();
   const uid = auth.currentUser.uid;
-  await (await import("./tridy.js")).opustVsechny();
+  if (TRIDY) await (await import("./tridy.js")).opustVsechny();
   await F.deleteDoc(F.doc(db, "postup", uid));
   await F.deleteDoc(F.doc(db, "profily", uid));
   await U.deleteUser(auth.currentUser);
@@ -233,7 +237,7 @@ if (zapnuto && prihlasen() && document.querySelector("script[data-aplikace]")) {
   const posli = () => {
     if (!prihlasen()) return;
     if (zmeneno()) synchronizuj(false).catch(() => {});
-    if (ctiBody().cekaji) posliBody().catch(() => {});
+    if (TRIDY && ctiBody().cekaji) posliBody().catch(() => {});
   };
   const spust = () => {
     setInterval(posli, 10000);
