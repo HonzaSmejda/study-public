@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/uvod.css?v=3">
+  <link rel="stylesheet" href="css/uvod.css?v=4">
   <script defer src="js/mereni.js"></script>
 </head>
 <body>
@@ -27,15 +27,35 @@
   <main>
     <header class="lista sklo">
       <a class="logo" href="./" aria-label="Aprendo, úvodní stránka"><img src="img/logo.svg" alt="" width="400" height="90"></a>
-      <button class="tl nabidka" id="nabidka" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <nav class="menu" id="menu" aria-label="Hlavní nabídka">
+      <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
+      <button class="tl menu-ikona sklo" id="menu-otevri" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2" fill="#ffb52e"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg>
+      </button>
+    </header>
+
+    <div class="clona" id="clona" hidden></div>
+    <aside class="zasuvka" id="menu" aria-label="Menu" aria-hidden="true" inert>
+      <div class="zasuvka-hlava">
+        <strong>Menu</strong>
+        <button class="tl zavri" id="menu-zavri" type="button" aria-label="Zavřít menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <nav class="zasuvka-odkazy" aria-label="Hlavní nabídka">
         <a href="#predmety">Předměty</a>
         <a id="tridy" href="tridy/" hidden>Třídy</a>
         <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
+        <a href="dotaznik/">Dotazník <small>8 klikacích otázek</small></a>
       </nav>
-      <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
-      <a class="tl svetlo" href="dotaznik/">Dotazník</a>
-    </header>
+      <details class="navod" id="navod">
+        <summary>Přidat Aprendo na plochu</summary>
+        <p>Aprendo pak otevřeš jedním klepnutím jako aplikaci. Na iPhonu v Safari:</p>
+        <ol>
+          <li><img src="img/navod/plocha-1.jpg" width="720" height="217" loading="lazy" alt="Dole v Safari je podsvícené tlačítko Sdílet, čtverec se šipkou nahoru"><span>Klepni dole na <b>Sdílet</b>, čtverec se šipkou nahoru.</span></li>
+          <li><img src="img/navod/plocha-2.jpg" width="720" height="201" loading="lazy" alt="V nabídce je podsvícený řádek Přidat na plochu"><span>V nabídce sjeď níž a vyber <b>Přidat na plochu</b>.</span></li>
+          <li><img src="img/navod/plocha-3.jpg" width="720" height="320" loading="lazy" alt="Vpravo nahoře je podsvícené modré tlačítko Přidat"><span>Vpravo nahoře klepni na <b>Přidat</b>. Hotovo, ikona je na ploše.</span></li>
+        </ol>
+        <p class="tise">Na Androidu v Chromu klepni na tři tečky vpravo nahoře a vyber <b>Přidat na plochu</b> nebo <b>Nainstalovat aplikaci</b>.</p>
+      </details>
+    </aside>
 
     <section class="vyzva" id="vyzva" aria-labelledby="vyzva-nadpis">
       <div>
@@ -83,7 +103,7 @@
   </main>
 
   <script src="js/ulice.js"></script>
-  <script src="js/uvod.js?v=3"></script>
+  <script src="js/uvod.js?v=4"></script>
   <script type="module">
     import { zapnuto, TRIDY, prihlasen, postavicka } from "./js/ucet.js";
     const ucty = document.querySelectorAll(".ucet"), tridy = document.getElementById("tridy");   // účet je v liště i v menu na mobilu
