@@ -7,8 +7,8 @@ p { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; fon
 /* Text se nakreslí malý a každý bod písma se rozsvítí jako dioda */
 document.fonts.load('800 20px "Sofia Sans"').then(() => {
   const S = 103, V = 38, B = 10, m = new OffscreenCanvas(S, V), k = m.getContext("2d"), c = document.getElementById("led").getContext("2d");
-  k.fillStyle = "#fff"; k.textAlign = "center"; k.textBaseline = "alphabetic"; k.font = '800 19px "Sofia Sans"';
-  k.fillText("Máš", S / 2, 16); k.fillText("78 sekund?", S / 2, 35);
+  k.fillStyle = "#fff"; k.textAlign = "center"; k.textBaseline = "alphabetic"; k.font = '800 21px "Sofia Sans"';
+  k.fillText("Máš", S / 2, 17); k.fillText("chvilku?", S / 2, 36);
   const d = k.getImageData(0, 0, S, V).data;
   for (let y = 0; y < V; y++) for (let x = 0; x < S; x++) {
     const on = d[(y * S + x) * 4 + 3] > 115; c.fillStyle = on ? "#ffb52e" : "rgb(255 181 46 / .09)"; c.shadowColor = "#ff9614"; c.shadowBlur = on ? 9 : 0;
