@@ -102,7 +102,18 @@ export function posliBody() {
 function ctiUcet() { try { return JSON.parse(cti(KLIC_UCTU)); } catch (e) { return null; } }
 function upravUcet(zmena) { pis(KLIC_UCTU, JSON.stringify({ ...ctiUcet(), ...zmena })); }
 
-export const zapnuto = CONFIG !== null;
+/* Účty se spolužákům otevřou přepsáním OTEVRENO na true. Do té doby je zapne jen ten, kdo otevře
+   libovolnou stránku s ?ucty=ano (zapamatuje se v prohlížeči), vypne ?ucty=ne. Slouží k zkoušení na ostrém webu. */
+const OTEVRENO = false;
+const ZKOUSKA = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get("ucty");
+    if (q === "ano") localStorage.setItem("aprendo-ucty-zkouska", "1");
+    if (q === "ne") localStorage.removeItem("aprendo-ucty-zkouska");
+    return localStorage.getItem("aprendo-ucty-zkouska") === "1";
+  } catch (e) { return false; }
+})();
+export const zapnuto = CONFIG !== null && (OTEVRENO || ZKOUSKA);
 /* Třídy jsou zatím vypnuté: účet je jen kvůli postupu na víc zařízeních. Kód tříd (js/tridy.js) zůstává. */
 export const TRIDY = false;
 export const prihlasen = () => { const u = ctiUcet(); return !!(u && !u.odhlasen); };
