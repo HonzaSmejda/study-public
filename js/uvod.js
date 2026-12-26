@@ -47,14 +47,22 @@
   ukazPosledni();
   addEventListener("pageshow", ukazPosledni);   // návrat tlačítkem Zpět
 
-  /* menu na mobilu */
-  const nabidka = document.getElementById("nabidka"), menu = document.getElementById("menu");
-  const prepni = ano => { nabidka.setAttribute("aria-expanded", ano); menu.classList.toggle("otevrene", ano); };
-  nabidka.addEventListener("click", () => prepni(nabidka.getAttribute("aria-expanded") !== "true"));
-  menu.addEventListener("click", () => prepni(false));
-  addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("otevrene")) { prepni(false); nabidka.focus(); } });
-  document.addEventListener("click", e => { if (!e.target.closest(".lista")) prepni(false); });
+  /* menu: panel zprava, ikona v liště */
+  const tlacitko = document.getElementById("menu-otevri"), menu = document.getElementById("menu"), clona = document.getElementById("clona"), zavri = document.getElementById("menu-zavri");
+  const prepni = ano => {
+    tlacitko.setAttribute("aria-expanded", ano);
+    menu.setAttribute("aria-hidden", !ano); menu.inert = !ano;
+    menu.classList.toggle("otevrene", ano);
+    document.documentElement.style.overflow = ano ? "hidden" : "";
+    if (ano) { clona.hidden = false; requestAnimationFrame(() => clona.classList.add("otevrene")); zavri.focus(); }
+    else { clona.classList.remove("otevrene"); setTimeout(() => { if (!menu.classList.contains("otevrene")) clona.hidden = true; }, 260); }
+  };
+  tlacitko.addEventListener("click", () => prepni(true));
+  zavri.addEventListener("click", () => { prepni(false); tlacitko.focus(); });
+  clona.addEventListener("click", () => prepni(false));
+  menu.querySelector(".zasuvka-odkazy").addEventListener("click", e => { if (e.target.closest("a")) prepni(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("otevrene")) { prepni(false); tlacitko.focus(); } });
 
-  /* kdo dotazník vyplnil, tomu se výzva už neukazuje (odkaz v liště zůstává) */
+  /* kdo dotazník vyplnil, tomu se výzva už neukazuje (odkaz v menu zůstává) */
   try { if (localStorage.getItem("aprendo-dotaznik")) document.getElementById("vyzva").hidden = true; } catch (e) { /* nic */ }
 }
