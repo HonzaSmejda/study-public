@@ -4,7 +4,7 @@
    Dokud je KOD prázdný, nic se nenačítá. Nastavení: firebase/MERENI.md.
    Nevolá se z localhostu a z prohlížečů s nastaveným „Do Not Track“. */
 (function () {
-  var KOD = ""; // sem název z https://NAZEV.goatcounter.com
+  var KOD = "aprendo"; // sem název z https://NAZEV.goatcounter.com
   if (!KOD) return;
   var h = location.hostname;
   if (h === "localhost" || h === "127.0.0.1" || h === "") return;
