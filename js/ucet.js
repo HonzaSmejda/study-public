@@ -104,7 +104,7 @@ function upravUcet(zmena) { pis(KLIC_UCTU, JSON.stringify({ ...ctiUcet(), ...zme
 
 /* Účty se spolužákům otevřou přepsáním OTEVRENO na true. Do té doby je zapne jen ten, kdo otevře
    libovolnou stránku s ?ucty=ano (zapamatuje se v prohlížeči), vypne ?ucty=ne. Slouží k zkoušení na ostrém webu. */
-const OTEVRENO = false;
+const OTEVRENO = true;
 const ZKOUSKA = (() => {
   try {
     const q = new URLSearchParams(location.search).get("ucty");
