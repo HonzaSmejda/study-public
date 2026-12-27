@@ -57,6 +57,14 @@
       </details>
     </aside>
 
+    <section class="vyzva stehovani" id="stehovani" hidden>
+      <div>
+        <h2>Aprendo se stěhuje na aprenduj.cz</h2>
+        <p>Postup bez účtu zůstává jen v tomhle prohlížeči a na novou adresu se nepřenese. Přihlas se, ať ti zůstane. Ikonu na ploše pak smaž a přidej znovu.</p>
+      </div>
+      <a class="tl svetlo velke" href="ucet/">Přihlásit se</a>
+    </section>
+
     <section class="vyzva" id="vyzva" aria-labelledby="vyzva-nadpis">
       <div>
         <h2 id="vyzva-nadpis">Pomoz vylepšit Aprendo</h2>
@@ -103,6 +111,7 @@
   </main>
 
   <script src="js/ulice.js"></script>
+  <script>if (location.hostname === "honzasmejda.github.io") document.getElementById("stehovani").hidden = false;</script>
   <script src="js/uvod.js?v=4"></script>
   <script type="module">
     import { zapnuto, TRIDY, prihlasen, postavicka } from "./js/ucet.js";
