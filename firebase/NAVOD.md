@@ -45,3 +45,6 @@ Body počítá prohlížeč, takže kdo umí programovat, může si je připsat.
 
 ## Správa webu
 Nevhodnou třídu smažeš ve Firestore: dokument v `katalog` (zmizí z hledání), v `kody` (nejde se připojit) a v `tridy`. Účet zablokuješ v Authentication přes **Disable account**.
+
+## Stav
+Projekt `aprendo-b5872` je v `js/firebase-config.js`. Účty se otevřely pro všechny 27. 12. 2026 (`OTEVRENO = true` v `js/ucet.js`). Dřív šly zapnout jen přes `?ucty=ano`. Když se firestore.rules změní, musí se znovu publikovat ve Firebase konzoli.
