@@ -2,103 +2,124 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1013">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142228">
   <title>Účet – Aprendo</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="../css/zaklad.css">
-  <link rel="stylesheet" href="../css/ucet.css">
+  <link rel="stylesheet" href="../css/uvod.css?v=5">
+  <link rel="stylesheet" href="../css/appka.css?v=1">
   <script defer src="../js/mereni.js"></script>
 </head>
 <body>
+  <div class="ulice" aria-hidden="true"></div>
+  <canvas class="kapky" aria-hidden="true"></canvas>
+
   <main>
-    <a class="zpet" href="../">Zpět na Aprendo</a>
-    <h1 id="nadpis">Účet</h1>
-    <p id="zprava" role="status"></p>
+    <p id="zprava" class="zprava-mimo" role="status"></p>
 
-    <section id="priprava" hidden>
-      <p>Přihlášení ještě nefunguje, právě ho připravujeme. Učit se dá i bez něj a postup si zatím pamatuje tvůj prohlížeč.</p>
-      <h2 class="nadpis">Co účet přinese</h2>
-      <p>Stejný postup na mobilu i na počítači a vlastní postavičku:</p>
-      <div class="postavicky ukazka" id="ukazka"></div>
-      <a class="tl hlavni" href="../">Jít se učit</a>
-    </section>
-
-    <section id="prihlaseni" hidden>
-      <p class="tise">S účtem máš stejný postup na mobilu i na počítači. Učit se dá i bez něj.</p>
-      <form id="vekRegistrace" hidden>
-        <fieldset class="vek">
-          <legend>Kolik ti je?</legend>
-          <label class="volba"><input type="radio" name="vek1" value="15"> 15 nebo víc</label>
-          <label class="volba"><input type="radio" name="vek1" value="rodic"> Méně než 15</label>
-          <label class="volba souhlas" hidden><input type="checkbox"> Rodič o účtu ví, přečetl si zásady a souhlasí</label>
-        </fieldset>
-        <p class="tise">Vytvořením účtu souhlasíš se <a href="../zasady/">zásadami ochrany údajů</a>.</p>
-      </form>
-      <button class="tl" id="google" type="button">Pokračovat přes Google</button>
-      <div class="nebo">nebo e-mailem</div>
-      <form id="formular">
-        <label>E-mail <input type="email" id="email" autocomplete="email" required></label>
-        <label id="poleHeslo">Heslo <input type="password" id="heslo" minlength="8" required></label>
-        <button class="tl hlavni" id="odeslat" type="submit"></button>
-      </form>
-      <div class="radek">
-        <button class="odkaz" id="prepnout" type="button"></button>
-        <button class="odkaz" id="zapomenute" type="button">Zapomenuté heslo</button>
+    <section id="priprava" class="jizdenka kup" hidden>
+      <div class="jz-hlava"><span>APRENDO</span></div>
+      <div class="telo">
+        <h1 id="nadpisPriprava">Účty budou brzy</h1>
+        <p>Přihlášení ještě nefunguje, právě ho připravujeme. Učit se dá i bez něj a postup si zatím pamatuje tvůj prohlížeč.</p>
+        <p>Stejný postup na mobilu i na počítači a vlastní postavička:</p>
+        <div class="postavicky ukazka" id="ukazka"></div>
+        <a class="tl hlavni" href="../">Jít se učit</a>
       </div>
     </section>
 
-    <section id="dokonceni" hidden>
-      <form id="dokoncit">
-        <label>Přezdívka <input type="text" id="novaPrezdivka" minlength="2" maxlength="20" autocomplete="off" required></label>
-        <p class="tise">Nedávej sem celé jméno.</p>
-        <div id="vekDokonceni">
-        <fieldset class="vek">
-          <legend>Kolik ti je?</legend>
-          <label class="volba"><input type="radio" name="vek2" value="15"> 15 nebo víc</label>
-          <label class="volba"><input type="radio" name="vek2" value="rodic"> Méně než 15</label>
-          <label class="volba souhlas" hidden><input type="checkbox"> Rodič o účtu ví, přečetl si zásady a souhlasí</label>
-        </fieldset>
-        <p class="tise">Dokončením souhlasíš se <a href="../zasady/">zásadami ochrany údajů</a>.</p>
+    <section id="prihlaseni" class="jizdenka kup" hidden>
+      <div class="jz-hlava"><span>NASTUP</span></div>
+      <div class="telo">
+        <h1 id="nadpis">Přihlásit se</h1>
+        <p class="duvod" id="duvod" hidden>Vlastní procvičování se ukládá do tvého účtu, ne na veřejnou stránku. Nejdřív nastup.</p>
+        <p class="tise">S účtem máš stejný postup na mobilu i na počítači. Učit se dá i bez něj.</p>
+        <form id="vekRegistrace" hidden>
+          <fieldset class="vek">
+            <legend>Kolik ti je?</legend>
+            <label class="volba"><input type="radio" name="vek1" value="15"> 15 nebo víc</label>
+            <label class="volba"><input type="radio" name="vek1" value="rodic"> Méně než 15</label>
+            <label class="volba souhlas" hidden><input type="checkbox"> Rodič o účtu ví, přečetl si zásady a souhlasí</label>
+          </fieldset>
+          <p class="tise">Vytvořením účtu souhlasíš se <a href="../zasady/">zásadami ochrany údajů</a>.</p>
+        </form>
+        <button class="tl" id="google" type="button">Pokračovat přes Google</button>
+        <div class="nebo">nebo e-mailem</div>
+        <form id="formular">
+          <label>E-mail <input type="email" id="email" autocomplete="email" required></label>
+          <label id="poleHeslo">Heslo <input type="password" id="heslo" minlength="8" required></label>
+          <button class="tl hlavni" id="odeslat" type="submit"></button>
+        </form>
+        <div class="radek">
+          <button class="odkaz" id="prepnout" type="button"></button>
+          <button class="odkaz" id="zapomenute" type="button">Zapomenuté heslo</button>
         </div>
-        <button class="tl hlavni" type="submit">Dokončit</button>
-      </form>
-      <button class="odkaz" id="nechci" type="button">Účet nechci, smazat</button>
+      </div>
     </section>
 
-    <section id="muj" hidden>
-      <p>Přihlášený účet: <strong id="kdo"></strong></p>
-      <form id="zmenaPrezdivky">
-        <label>Přezdívka <input type="text" id="prezdivka" minlength="2" maxlength="20" autocomplete="off" required></label>
-        <button class="tl" type="submit">Uložit přezdívku</button>
-      </form>
-      <fieldset>
-        <legend>Vyber si postavičku</legend>
-        <div class="postavicky" id="postavicky"></div>
-      </fieldset>
-      <a class="tl hlavni" id="dal" href="../">Jít se učit</a>
-      <a class="tl" id="mojeTridy" href="../tridy/" hidden>Moje třídy</a>
-      <button class="tl" id="odhlasit" type="button">Odhlásit se</button>
-      <p class="tise">Odhlášení uklidí postup z tohohle zařízení. V účtu zůstane.</p>
-      <button class="odkaz" id="smazat" type="button">Smazat účet</button>
-      <form id="potvrzeni" hidden>
-        <p>Účet i postup v něm se smažou napořád. V tomhle prohlížeči postup zůstane.</p>
-        <label id="poleOvereni">Pro potvrzení napiš heslo <input type="password" id="overeni" autocomplete="current-password"></label>
-        <button class="tl" type="submit">Opravdu smazat účet</button>
-        <button class="odkaz" id="nesmazat" type="button">Nechat účet být</button>
-      </form>
+    <section id="dokonceni" class="jizdenka kup" hidden>
+      <div class="jz-hlava"><span>JÍZDENKA</span></div>
+      <div class="telo">
+        <h1 id="nadpisDokonceni">Ještě přezdívka</h1>
+        <form id="dokoncit">
+          <label>Přezdívka <input type="text" id="novaPrezdivka" minlength="2" maxlength="20" autocomplete="off" required></label>
+          <p class="tise">Nedávej sem celé jméno.</p>
+          <div id="vekDokonceni">
+          <fieldset class="vek">
+            <legend>Kolik ti je?</legend>
+            <label class="volba"><input type="radio" name="vek2" value="15"> 15 nebo víc</label>
+            <label class="volba"><input type="radio" name="vek2" value="rodic"> Méně než 15</label>
+            <label class="volba souhlas" hidden><input type="checkbox"> Rodič o účtu ví, přečetl si zásady a souhlasí</label>
+          </fieldset>
+          <p class="tise">Dokončením souhlasíš se <a href="../zasady/">zásadami ochrany údajů</a>.</p>
+          </div>
+          <button class="tl hlavni" type="submit">Dokončit</button>
+        </form>
+        <button class="odkaz" id="nechci" type="button">Účet nechci, smazat</button>
+      </div>
     </section>
 
-    <section class="udaje tise" id="udaje" hidden>
+    <section id="muj" class="jizdenka stred" hidden>
+      <div class="jz-hlava"><span>APRENDO</span></div>
+      <div class="avatar velky" style="margin: 24px auto 10px"><img id="mojeAvatar" src="" alt="" width="96" height="96"></div>
+      <h1 id="jmenoProfil"></h1>
+      <p class="email" id="kdo"></p>
+      <div class="jz-cara" aria-hidden="true"></div>
+      <div class="velka-tl">
+        <button class="tl velke" id="otevriJmeno" type="button">Změnit jméno</button>
+        <form id="zmenaPrezdivky" class="rozbal-formular" hidden>
+          <label>Nové jméno <input type="text" id="prezdivka" minlength="2" maxlength="20" autocomplete="off" required></label>
+          <button class="tl hlavni" type="submit">Uložit jméno</button>
+        </form>
+        <button class="tl velke" id="otevriPostavicky" type="button">Změnit postavičku</button>
+        <div id="rozbalPostavicky" hidden>
+          <div class="postavicky" id="postavicky"></div>
+        </div>
+        <button class="tl velke plne" id="odhlasit" type="button">Odhlásit se</button>
+        <p class="tise" style="margin: -2px 0 6px">Odhlášení uklidí postup z tohohle zařízení. V účtu zůstane.</p>
+        <button class="tl velke smazat" id="smazat" type="button">Smazat účet</button>
+        <form id="potvrzeni" hidden>
+          <p>Účet i postup v něm se smažou napořád. V tomhle prohlížeči postup zůstane.</p>
+          <label id="poleOvereni">Pro potvrzení napiš heslo <input type="password" id="overeni" autocomplete="current-password"></label>
+          <button class="tl smazat" type="submit">Opravdu smazat účet</button>
+          <button class="odkaz" id="nesmazat" type="button">Nechat účet být</button>
+        </form>
+      </div>
+      <a id="dal" href="../" hidden></a><a id="mojeTridy" href="../tridy/" hidden></a>
+    </section>
+
+    <section class="udaje sklo" id="udaje" hidden>
       <h2>Co se o tobě ukládá</h2>
       <p>E-mail, přezdívka, postavička, potvrzení věku a postup v aplikacích, u přihlášení přes Google i jméno a adresa profilové fotky z Googlu. Přezdívku a postavičku vidíš jen ty. Účet si můžeš kdykoli smazat.</p>
       <p><a href="../zasady/">Celé zásady ochrany údajů</a></p>
     </section>
   </main>
 
+  <script src="../js/ulice.js"></script>
+  <script type="module" src="../js/shell.js"></script>
   <script type="module">
     import { zapnuto, TRIDY, firebase, synchronizuj, pripoj, odhlas, smazUcet, nactiProfil, ulozProfil, POSTAVICKY } from "../js/ucet.js";
     const $ = id => document.getElementById(id);
@@ -118,7 +139,7 @@
     const NIC = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
     let profil = null, registrace = false, pracuje = false, odhlasitBezUlozeni = false;
 
-    function rekni(text, chyba) { $("zprava").textContent = text || ""; $("zprava").className = chyba ? "chyba" : ""; }
+    function rekni(text, chyba) { $("zprava").textContent = text || ""; $("zprava").className = "zprava-mimo" + (chyba ? " chyba" : ""); }
     function rezim(r) {
       registrace = r;
       $("nadpis").textContent = r ? "Vytvořit účet" : "Přihlásit se";
@@ -131,15 +152,16 @@
     }
     function ukaz(uzivatel) {
       $("prihlaseni").hidden = !!uzivatel; $("muj").hidden = !uzivatel || !profil; $("dokonceni").hidden = !uzivatel || !!profil; $("udaje").hidden = false;
+      $("duvod").hidden = !new URLSearchParams(location.search).has("tvorba");
       $("potvrzeni").hidden = true;
       if (!uzivatel) { rezim(registrace); return; }
       if (!profil) {
-        $("nadpis").textContent = "Ještě přezdívka";
         $("vekDokonceni").hidden = !!vek("vekRegistrace");
         return;
       }
-      $("nadpis").textContent = "Ahoj, " + profil.prezdivka;
+      $("jmenoProfil").textContent = profil.prezdivka;
       $("prezdivka").value = profil.prezdivka;
+      $("mojeAvatar").src = "../img/postavicky/" + profil.postavicka + ".svg";
       if (TRIDY && sessionStorage.getItem("aprendo-pozvanka")) { $("dal").textContent = "Pokračovat do třídy"; $("dal").href = "../tridy/"; }
       $("kdo").textContent = uzivatel.email;
       $("mojeTridy").hidden = !TRIDY;
@@ -152,7 +174,7 @@
         i.src = "../img/postavicky/" + id + ".svg"; i.alt = "";
         b.type = "button"; b.append(i, nazev);
         b.setAttribute("aria-pressed", String(profil.postavicka === id));
-        b.onclick = () => delej(async () => { await zmenProfil({ postavicka: id }); ukazPostavicky(); rekni(nazev + " je tvoje postavička."); });
+        b.onclick = () => delej(async () => { await zmenProfil({ postavicka: id }); ukazPostavicky(); $("mojeAvatar").src = "../img/postavicky/" + id + ".svg"; rekni(nazev + " je tvoje postavička."); });
         return b;
       }));
     }
@@ -200,7 +222,6 @@
     }
 
     if (!zapnuto) {
-      $("nadpis").textContent = "Účty budou brzy";
       $("ukazka").append(...Object.entries(POSTAVICKY).map(([id, nazev]) => {
         const d = document.createElement("div"), i = new Image(64, 64);
         i.src = "../img/postavicky/" + id + ".svg"; i.alt = "";
@@ -237,11 +258,13 @@
           });
         };
         $("nechci").onclick = () => delej(async () => { await smazUcet(); vycisti(); ukaz(null); rekni("Účet je smazaný."); });
+        $("otevriJmeno").onclick = () => { $("zmenaPrezdivky").hidden = !$("zmenaPrezdivky").hidden; if (!$("zmenaPrezdivky").hidden) $("prezdivka").focus(); };
+        $("otevriPostavicky").onclick = () => { $("rozbalPostavicky").hidden = !$("rozbalPostavicky").hidden; };
         $("zmenaPrezdivky").onsubmit = ev => {
           ev.preventDefault();
           const prezdivka = $("prezdivka").value.trim();
           if (prezdivka.length < 2) { rekni("Přezdívka musí mít aspoň 2 znaky.", true); return; }
-          delej(async () => { await zmenProfil({ prezdivka }); ukaz(auth.currentUser); rekni("Přezdívka je uložená."); });
+          delej(async () => { await zmenProfil({ prezdivka }); $("zmenaPrezdivky").hidden = true; ukaz(auth.currentUser); rekni("Jméno je uložené."); });
         };
         $("prepnout").onclick = () => { rekni(""); rezim(!registrace); };
         $("zapomenute").onclick = () => {

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Statistiky – Aprendo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#142228">
+  <link rel="icon" href="../img/ikona-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/uvod.css?v=5">
+  <link rel="stylesheet" href="../css/appka.css?v=1">
+  <script defer src="../js/mereni.js"></script>
+</head>
+<body>
+  <div class="ulice" aria-hidden="true"></div>
+  <canvas class="kapky" aria-hidden="true"></canvas>
+  <main>
+    <div id="obsah" hidden>
+    <h1 class="velky-nadpis">Statistiky</h1>
+    <div class="stat-mrizka">
+      <div class="stat sklo tachometr">
+        <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62A50 50 0 0 1 110 62" fill="none" stroke="rgb(255 255 255 / .16)" stroke-width="12" stroke-linecap="round"/><path id="oblouk" d="M10 62A50 50 0 0 1 110 62" fill="none" stroke="#ffb52e" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+        <strong id="uspesnost">–</strong><span>průměr nejlepších testů</span>
+      </div>
+      <div class="stat sklo cedule">
+        <div class="znacka"><b id="umim">0</b></div>
+        <span>úloh, které<br>už umíš</span>
+      </div>
+      <div class="stat sklo serie sirsi">
+        <div class="svetla" id="svetla"></div>
+        <strong id="serie">0 dní v kuse</strong><span id="serie2">Dny se počítají od chvíle, kdy sis tohle zapnul(a), a jen v tomhle prohlížeči.</span>
+      </div>
+    </div>
+    <h2 class="nadpis-ukazek">Nejlepší testy</h2>
+    <div class="vysledky sklo" id="vysledky"></div>
+    </div>
+    <section class="strana-prazdna sklo" id="host" hidden>
+      <strong>Tohle je jen pro přihlášené</strong>
+      <p>Nastup a uvidíš tady svoje věci.</p>
+      <a class="tl svetlo velke" href="../ucet/">Nastup</a>
+    </section>
+  </main>
+  <script src="../js/ulice.js"></script>
+  <script type="module" src="../js/shell.js"></script>
+  <script type="module">
+    import { prihlasen } from "../js/ucet.js";
+    const $ = id => document.getElementById(id);
+    if (!prihlasen()) $("host").hidden = false;
+    else {
+      $("obsah").hidden = false;
+      /* ivt, fyzika a chemie ukládají { umim: { id: 1 }, nejlepsi: procenta z testu } */
+      const APKY = [["Informatika", "Python", "aprendo-ivt-python-v1", "#4fc3d4"], ["Fyzika", "Teplo a plyny", "aprendo-fyzika-teplo-v1", "#9dbbff"], ["Chemie", "Reakce a rovnováha", "aprendo-chemie-reakce-v1", "#7be0a0"]];
+      let umim = 0; const testy = [];
+      const radky = APKY.map(([predmet, nazev, klic, barva]) => {
+        let s = {}; try { s = JSON.parse(localStorage.getItem(klic)) || {}; } catch (e) { /* nic */ }
+        umim += Object.keys(s.umim || {}).length;
+        if (typeof s.nejlepsi === "number") testy.push(s.nejlepsi);
+        const d = document.createElement("div"); d.style.setProperty("--barva", barva);
+        const jmeno = document.createElement("strong"), cislo = document.createElement("span"), mensi = document.createElement("small"), pruh = document.createElement("div"), v = document.createElement("i");
+        jmeno.append(predmet + " · " + nazev); cislo.textContent = typeof s.nejlepsi === "number" ? s.nejlepsi + " %" : "bez testu"; jmeno.append(cislo);
+        pruh.className = "pruh"; v.style.width = (typeof s.nejlepsi === "number" ? Math.max(2, s.nejlepsi) : 0) + "%"; pruh.append(v);
+        d.append(jmeno, pruh); return d;
+      });
+      $("vysledky").append(...radky);
+      $("umim").textContent = umim;
+      if (testy.length) {
+        const p = Math.round(testy.reduce((a, b) => a + b, 0) / testy.length);
+        $("uspesnost").textContent = p + " %"; $("oblouk").setAttribute("stroke-dasharray", p + " 100");
+      }
+      /* dny, kdy ses učil: zapisuje js/mereni.js do aprendo-dny-v1 */
+      let dny = []; try { dny = JSON.parse(localStorage.getItem("aprendo-dny-v1")) || []; } catch (e) { /* nic */ }
+      const den = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, "0")).join("-");
+      const ZKR = ["ne", "po", "út", "st", "čt", "pá", "so"];
+      const svetla = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i);
+        const x = document.createElement("i"); x.textContent = ZKR[d.getDay()]; if (dny.includes(den(d))) x.className = "on"; svetla.push(x);
+      }
+      $("svetla").append(...svetla);
+      let serie = 0; const d = new Date(); d.setHours(12, 0, 0, 0);
+      if (!dny.includes(den(d))) d.setDate(d.getDate() - 1);
+      while (dny.includes(den(d))) { serie++; d.setDate(d.getDate() - 1); }
+      $("serie").textContent = serie + (serie === 1 ? " den v kuse" : serie >= 2 && serie <= 4 ? " dny v kuse" : " dní v kuse");
+    }
+  </script>
+</body>
+</html>

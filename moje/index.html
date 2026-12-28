@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Moje procvičování – Aprendo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#142228">
+  <link rel="icon" href="../img/ikona-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/uvod.css?v=5">
+  <link rel="stylesheet" href="../css/appka.css?v=1">
+  <script defer src="../js/mereni.js"></script>
+</head>
+<body>
+  <div class="ulice" aria-hidden="true"></div>
+  <canvas class="kapky" aria-hidden="true"></canvas>
+  <main>
+    <div id="obsah" hidden>
+    <h1 class="velky-nadpis">Moje procvičování</h1>
+    <section class="strana-prazdna sklo">
+      <strong>Zatím tu nic není</strong>
+      <p>Až půjde vytvářet vlastní procvičování, najdeš je tady, od posledního použitého.</p>
+    </section>
+    <a class="tl velka-karta tvorba" id="tvorba" href="#">
+      <span class="vk-text"><strong>Vytvořit procvičování</strong></span>
+      <span class="plus-kolo" aria-hidden="true">+</span>
+    </a>
+    </div>
+    <section class="strana-prazdna sklo" id="host" hidden>
+      <strong>Tohle je jen pro přihlášené</strong>
+      <p>Nastup a uvidíš tady svoje věci.</p>
+      <a class="tl svetlo velke" href="../ucet/">Nastup</a>
+    </section>
+  </main>
+  <script src="../js/ulice.js"></script>
+  <script type="module" src="../js/shell.js"></script>
+  <script type="module">
+    import { prihlasen } from "../js/ucet.js";
+    import { toast } from "../js/shell.js";
+    if (!prihlasen()) document.getElementById("host").hidden = false;
+    else {
+      document.getElementById("obsah").hidden = false;
+      document.getElementById("tvorba").addEventListener("click", e => { e.preventDefault(); toast("Tvorba procvičování se teprve chystá."); });
+    }
+  </script>
+</body>
+</html>
