@@ -9,6 +9,8 @@ const ikony = {
   moje: SIP + '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM9 9h6M9 13h6"/></svg>',
   nastup: SIP + '<path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   chat: SIP + '<path d="M4 5h16v11H9l-5 4z"/></svg>',
+  domu: SIP + '<path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>',
+  hvezda: SIP + '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
   plocha: SIP + '<path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg>'
 };
 const ucetOdkaz = R + "ucet/";
@@ -23,20 +25,10 @@ function pilulky() {
        <a class="pilulka" href="${R}statistiky/"${tady(R + "statistiky/")}>${ikony.statistiky}Statistiky</a>
        <a class="pilulka" href="${R}moje/"${tady(R + "moje/")}>${ikony.moje}Moje procvičování</a>`
     : `<a class="pilulka" href="${ucetOdkaz}"${tady(ucetOdkaz)}>${ikony.nastup}Nastup (přihlásit se)</a>`;
-  return `${ucet}
+  return `<a class="pilulka" href="${R}"${tady(R)}>${ikony.domu}Hlavní stránka</a>
+    ${ucet}
     <span class="pilulka vypnuta" aria-disabled="true">${ikony.chat}Třídy a chaty <em>Brzy</em></span>
-    <details class="pilulka-plocha">
-      <summary>${ikony.plocha}Přidat na plochu</summary>
-      <div class="navod-telo">
-        <p>Aprendo pak otevřeš jedním klepnutím jako aplikaci. Na iPhonu v Safari:</p>
-        <ol>
-          <li><img src="${R}img/navod/plocha-1.jpg" width="720" height="217" loading="lazy" alt="Dole v Safari je podsvícené tlačítko Sdílet, čtverec se šipkou nahoru"><span>Klepni dole na <b>Sdílet</b>, čtverec se šipkou nahoru.</span></li>
-          <li><img src="${R}img/navod/plocha-2.jpg" width="720" height="201" loading="lazy" alt="V nabídce je podsvícený řádek Přidat na plochu"><span>V nabídce sjeď níž a vyber <b>Přidat na plochu</b>.</span></li>
-          <li><img src="${R}img/navod/plocha-3.jpg" width="720" height="320" loading="lazy" alt="Vpravo nahoře je podsvícené modré tlačítko Přidat"><span>Vpravo nahoře klepni na <b>Přidat</b>. Hotovo, ikona je na ploše.</span></li>
-        </ol>
-        <p>Na Androidu v Chromu klepni na tři tečky vpravo nahoře a vyber <b>Přidat na plochu</b> nebo <b>Nainstalovat aplikaci</b>.</p>
-      </div>
-    </details>`;
+    <a class="pilulka" href="${R}plocha/"${tady(R + "plocha/")}>${ikony.plocha}Přidat na plochu</a>`;
 }
 
 const main = document.querySelector("main");
@@ -57,7 +49,7 @@ document.body.insertAdjacentHTML("beforeend", `
     <nav class="zasuvka-odkazy" aria-label="Hlavní nabídka">
       <div class="pilulky">${pilulky()}</div>
       <div class="obycejne">
-        <a href="${R}dotaznik/" class="zpetna"><span>Zajímá nás, co si myslíš</span><small>Řekni nám to v krátkém dotazníku</small></a>
+        <a class="pilulka" href="${R}dotaznik/">${ikony.hvezda}Zajímá nás, co si myslíš</a>
         <a href="${R}zasady/" class="drobne">Ochrana osobních údajů</a>
       </div>
     </nav>
