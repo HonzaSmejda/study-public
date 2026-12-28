@@ -3,7 +3,7 @@
    Firebase (lib/firebase/) a postavičky tu schválně nejsou, uloží se samy při první návštěvě přihlášeného.
    Nová aplikace nebo nový soubor: připiš ho do SOUBORY a zvyš VERZE. */
 "use strict";
-const VERZE = "aprendo-20";
+const VERZE = "aprendo-21";
 const PISMA = "aprendo-pisma";
 const SOUBORY = [
   "./",
@@ -95,8 +95,15 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil((async () => {
     /* Mazat jen vlastní staré verze, na stejné adrese můžou bydlet i jiné weby. */
-    for (const k of await caches.keys()) if (k.startsWith("aprendo-") && k !== VERZE && k !== PISMA) await caches.delete(k);
+    let aktualizace = false;
+    for (const k of await caches.keys()) if (k.startsWith("aprendo-") && k !== VERZE && k !== PISMA) { await caches.delete(k); aktualizace = true; }
     await self.clients.claim();
+    /* Po aktualizaci se otevřené stránky Aprenda (úvod, účet, statistiky, moje, plocha) samy načtou znovu, ať nezůstane stará verze.
+       Aplikace s procvičováním se nechávají být, aby nikomu nezmizel rozdělaný test. */
+    if (aktualizace) for (const c of await self.clients.matchAll({ type: "window" })) {
+      const cesta = new URL(c.url).pathname.replace(/index\.html$/, "");
+      if (/^(\/[^/]+)?\/(ucet\/|statistiky\/|moje\/|plocha\/)?$/.test(cesta) || /\/(ucet|statistiky|moje|plocha)\/$/.test(cesta)) c.navigate(c.url).catch(() => {});
+    }
   })());
 });
 
