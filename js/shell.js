@@ -11,6 +11,7 @@ const ikony = {
   chat: SIP + '<path d="M4 5h16v11H9l-5 4z"/></svg>',
   domu: SIP + '<path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>',
   hvezda: SIP + '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
+  kniha: SIP + '<path d="M5 5a2 2 0 012-2h12v16H7a2 2 0 00-2 2zM5 19V5M9 7h6M9 11h6"/></svg>',
   plocha: SIP + '<path d="M12 4v10M8 10l4 4 4-4M5 20h14"/></svg>'
 };
 const ucetOdkaz = R + "ucet/";
@@ -50,6 +51,7 @@ document.body.insertAdjacentHTML("beforeend", `
       <div class="pilulky">${pilulky()}</div>
       <div class="obycejne">
         <a class="pilulka" href="${R}dotaznik/">${ikony.hvezda}Zajímá nás, co si myslíš</a>
+        <a class="pilulka" href="${R}pribeh/"${tady(R + "pribeh/")}>${ikony.kniha}Příběh Aprenda</a>
         <a href="${R}zasady/" class="drobne">Ochrana osobních údajů</a>
       </div>
     </nav>
@@ -77,4 +79,17 @@ export function toast(text) {
   const t = document.getElementById("toast");
   t.textContent = text; t.hidden = false;
   clearTimeout(casovac); casovac = setTimeout(() => { t.hidden = true; }, 2800);
+}
+
+/* Okno uprostřed se na iPhonu při psaní schová pod klávesnici, protože Safari klávesnicí nezmenší stránku, jen viditelnou část.
+   Tahle funkce natáhne překrytí jen na viditelnou část a po zavření vrátí původní stav. */
+export function prilepNaViditelnou(clona) {
+  const vv = window.visualViewport;
+  if (!vv) return () => {};
+  const uprav = () => {
+    clona.style.inset = "auto"; clona.style.left = "0"; clona.style.right = "0";
+    clona.style.top = vv.offsetTop + "px"; clona.style.height = vv.height + "px";
+  };
+  uprav(); vv.addEventListener("resize", uprav); vv.addEventListener("scroll", uprav);
+  return () => { vv.removeEventListener("resize", uprav); vv.removeEventListener("scroll", uprav); clona.removeAttribute("style"); };
 }
