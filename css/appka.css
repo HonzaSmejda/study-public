@@ -296,3 +296,12 @@ details.pilulka-plocha p { margin: 4px 0 10px; color: var(--text-2); }
 .plocha-navod li span::before { content: counter(krok); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: #1d1a14; color: var(--led); font-weight: 800; font-size: .95rem; }
 .nadpis-knihovna + .linka-v { margin-bottom: 18px; }
 .zasuvka-odkazy .obycejne a.pilulka { min-height: 58px; padding: 8px 18px 8px 10px; font-size: 1.12rem; font-weight: 800; color: var(--text); }
+
+.dlg-chyba { margin: 10px 0 0; color: #ffa294; font-weight: 700; }
+.dlg-chyba:empty { display: none; }
+.dlg .dlg-pole { margin-bottom: 4px; }
+.dlg input.dlg-pole { font-size: 1rem; }
+.dlg .dlg-vyber button { aspect-ratio: 1; }
+.plocha-navod .pod { margin: 0 0 4px; color: #5b543f; font-weight: 700; font-size: 1.05rem; }
+.plocha-navod li { gap: 10px; }
+.plocha-navod li span { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
