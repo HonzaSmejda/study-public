@@ -12,7 +12,7 @@ Zabere to asi 20 minut. Firebase konzole je anglicky a názvy tlačítek se obč
 ## 2. Přihlašování
 1. Vlevo **Security > Authentication**, pak **Get started**.
 2. Záložka **Sign-in method**: zapni **Email/Password** (druhý přepínač, Email link, nech vypnutý) a **Google**. U Googlu vyber podpůrný e-mail. Uživatelé ho uvidí v přihlašovacím okně.
-3. Záložka **Settings > Authorized domains**: přidej `honzasmejda.github.io`.
+3. Záložka **Settings > Authorized domains**: přidej `aprenduj.cz`, `www.aprenduj.cz` a `honzasmejda.github.io`.
 4. **Settings > Password policy**: nejmíň 8 znaků, **Require**.
 5. **Settings > User actions**: ochrana proti zjišťování e-mailů (Email enumeration protection) má být zapnutá.
 
