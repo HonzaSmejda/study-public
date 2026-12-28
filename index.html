@@ -17,7 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/uvod.css?v=4">
+  <link rel="stylesheet" href="css/uvod.css?v=5">
+  <link rel="stylesheet" href="css/appka.css?v=1">
   <script defer src="js/mereni.js"></script>
 </head>
 <body>
@@ -25,38 +26,6 @@
   <canvas class="kapky" aria-hidden="true"></canvas>
 
   <main>
-    <header class="lista sklo">
-      <a class="logo" href="./" aria-label="Aprendo, úvodní stránka"><img src="img/logo.svg" alt="" width="400" height="90"></a>
-      <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
-      <button class="tl menu-ikona sklo" id="menu-otevri" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2" fill="#ffb52e"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></svg>
-      </button>
-    </header>
-
-    <div class="clona" id="clona" hidden></div>
-    <aside class="zasuvka" id="menu" aria-label="Menu" aria-hidden="true" inert>
-      <div class="zasuvka-hlava">
-        <strong>Menu</strong>
-        <button class="tl zavri" id="menu-zavri" type="button" aria-label="Zavřít menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <nav class="zasuvka-odkazy" aria-label="Hlavní nabídka">
-        <a href="#predmety">Předměty</a>
-        <a id="tridy" href="tridy/" hidden>Třídy</a>
-        <a class="ucet" href="ucet/" hidden>Přihlásit se</a>
-        <a href="dotaznik/">Dotazník <small>8 klikacích otázek</small></a>
-      </nav>
-      <details class="navod" id="navod">
-        <summary>Přidat Aprendo na plochu</summary>
-        <p>Aprendo pak otevřeš jedním klepnutím jako aplikaci. Na iPhonu v Safari:</p>
-        <ol>
-          <li><img src="img/navod/plocha-1.jpg" width="720" height="217" loading="lazy" alt="Dole v Safari je podsvícené tlačítko Sdílet, čtverec se šipkou nahoru"><span>Klepni dole na <b>Sdílet</b>, čtverec se šipkou nahoru.</span></li>
-          <li><img src="img/navod/plocha-2.jpg" width="720" height="201" loading="lazy" alt="V nabídce je podsvícený řádek Přidat na plochu"><span>V nabídce sjeď níž a vyber <b>Přidat na plochu</b>.</span></li>
-          <li><img src="img/navod/plocha-3.jpg" width="720" height="320" loading="lazy" alt="Vpravo nahoře je podsvícené modré tlačítko Přidat"><span>Vpravo nahoře klepni na <b>Přidat</b>. Hotovo, ikona je na ploše.</span></li>
-        </ol>
-        <p class="tise">Na Androidu v Chromu klepni na tři tečky vpravo nahoře a vyber <b>Přidat na plochu</b> nebo <b>Nainstalovat aplikaci</b>.</p>
-      </details>
-    </aside>
-
     <section class="vyzva stehovani" id="stehovani" hidden>
       <div>
         <h2>Aprendo se stěhuje na aprenduj.cz</h2>
@@ -65,76 +34,23 @@
       <a class="tl svetlo velke" href="ucet/">Přihlásit se</a>
     </section>
 
-    <section class="vyzva" id="vyzva" aria-labelledby="vyzva-nadpis">
-      <div>
-        <h2 id="vyzva-nadpis">Pomoz vylepšit Aprendo</h2>
-        <p>8 otázek na klikání, anonymně. Zabere to 1 minutu 18 sekund.</p>
-      </div>
-      <a class="tl svetlo velke" href="dotaznik/">Vyplnit dotazník</a>
-    </section>
+    <a class="tl velka-karta tvorba" id="tvorba" href="ucet/?tvorba=1">
+      <span class="vk-text"><strong>Vytvořit procvičování</strong><em class="host-jen">Uloží se do tvého účtu</em></span>
+      <span class="plus-kolo" aria-hidden="true">+</span>
+    </a>
+    <a class="tl velka-karta pokracuj" id="pokracuj" href="#" hidden>
+      <span class="vk-text"><strong>Kde jsem skončil</strong><em></em></span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+    </a>
 
-    <div class="uvitani" id="predmety">
-      <h1 id="smer" aria-live="polite">Kam to dneska bude?</h1>
-      <a class="tl sklo" id="pokracovat" href="#" hidden><span>Pokračovat: <b></b></span>
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-    </div>
-
-    <nav class="linka sklo" aria-label="Předměty" hidden><div></div></nav>
-
-    <!-- Nová aplikace = nové <li>: data-p je předmět (barva v css/uvod.css), kresba je <symbol> v img/predmety.svg.
-         Zastávka nového předmětu se do linky nad kartami přidá sama. -->
-    <ul class="zastavky">
-      <li data-p="zemepis"><a class="karta sklo" href="zemepis/asie-naslepo/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#asie"/></svg></div>
-        <strong>Asie naslepo</strong><em>Zeměpis</em><span>Slepá mapa, kvíz, test</span></a></li>
-      <li data-p="spanelstina"><a class="karta sklo" href="spanelstina/slovicka/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#slovicka"/></svg></div>
-        <strong>Slovíčka</strong><em>Španělština</em><span>Aventura nueva 2, lekce 6 a 7</span></a></li>
-      <li data-p="cestina"><a class="karta sklo" href="cestina/literatura/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#literatura"/></svg></div>
-        <strong>Literatura</strong><em>Čeština</em><span>Komenský, klasicismus, osvícenství</span></a></li>
-      <li data-p="cestina"><a class="karta sklo" href="cestina/jazyky-sveta/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#jazyky"/></svg></div>
-        <strong>Jazyky světa</strong><em>Čeština</em><span>Funkce jazyka, jazykové skupiny, útvary češtiny</span></a></li>
-      <li data-p="ivt"><a class="karta sklo" href="ivt/python/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#ivt"/></svg></div>
-        <strong>Python</strong><em>Informatika</em><span>Co program vypíše, najdi chybu, test</span></a></li>
-      <li data-p="fyzika"><a class="karta sklo" href="fyzika/teplo-a-plyny/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#fyzika"/></svg></div>
-        <strong>Teplo a plyny</strong><em>Fyzika</em><span>Výpočty s postupem, vzorce, grafy</span></a></li>
-      <li data-p="chemie"><a class="karta sklo" href="chemie/reakce-a-rovnovaha/">
-        <div class="vyhled"><svg aria-hidden="true"><use href="img/predmety.svg#chemie"/></svg></div>
-        <strong>Reakce a rovnováha</strong><em>Chemie</em><span>Rychlost, Le Chatelier, rovnice</span></a></li>
-    </ul>
-
-    <footer class="sklo"><span id="pata">Web nepotřebuje přihlášení. Postup v aplikacích si pamatuje jen tvůj prohlížeč.</span> <a href="zasady/">Ochrana údajů</a></footer>
+    <h2 class="nadpis-knihovna">Vyzkoušej si</h2>
+    <ol class="linka-v" id="linka"></ol>
   </main>
 
   <script src="js/ulice.js"></script>
   <script>if (location.hostname === "honzasmejda.github.io") document.getElementById("stehovani").hidden = false;</script>
-  <script src="js/uvod.js?v=4"></script>
-  <script type="module">
-    import { zapnuto, TRIDY, prihlasen, postavicka } from "./js/ucet.js";
-    const ucty = document.querySelectorAll(".ucet"), tridy = document.getElementById("tridy");   // účet je v liště i v menu na mobilu
-    for (const x of ucty) x.hidden = false;
-    tridy.hidden = !TRIDY;
-    if (!zapnuto) {
-      for (const x of ucty) x.textContent = "Účet (brzy)";
-      document.getElementById("pata").textContent = "Učit se dá bez přihlášení. Účty se připravují.";
-    } else {
-      if (prihlasen()) for (const x of ucty) {
-        x.textContent = "Můj účet";
-        if (postavicka()) {
-          const obrazek = new Image(30, 30);
-          obrazek.src = "img/postavicky/" + postavicka() + ".svg"; obrazek.alt = "";
-          x.prepend(obrazek);
-        }
-      }
-      document.getElementById("pata").textContent = prihlasen()
-        ? "Postup se ukládá do tvého účtu."
-        : "Učit se dá i bez přihlášení. Postup si pak pamatuje jen tvůj prohlížeč.";
-    }
-  </script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="js/domu.js"></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () { /* jen bez offline režimu */ });</script>
 </body>
 </html>
