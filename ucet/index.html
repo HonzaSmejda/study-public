@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="../css/uvod.css?v=5">
-  <link rel="stylesheet" href="../css/appka.css?v=3">
+  <link rel="stylesheet" href="../css/appka.css?v=4">
   <script defer src="../js/mereni.js"></script>
 </head>
 <body>
@@ -117,7 +117,7 @@
   <script src="../js/ulice.js"></script>
   <script type="module" src="../js/shell.js"></script>
   <script type="module">
-    import { toast } from "../js/shell.js";
+    import { toast, prilepNaViditelnou } from "../js/shell.js";
     import { zapnuto, TRIDY, firebase, synchronizuj, pripoj, odhlas, smazUcet, nactiProfil, ulozProfil, POSTAVICKY } from "../js/ucet.js";
     const $ = id => document.getElementById(id);
     const CHYBY = {
@@ -144,16 +144,19 @@
       if (!zustane && text && !TICHE.includes(text)) toast(text);
     }
     /* okno uprostřed obrazovky: jedna věc, jedno rozhodnutí */
+    let odpoj = () => {};
+    function zavri() { $("dlg").hidden = true; document.documentElement.style.overflow = ""; odpoj(); odpoj = () => {}; }
     function okno(nadpis, telo, ano, text) {
       $("dlgNadpis").textContent = nadpis; $("dlgTelo").replaceChildren(...telo); $("dlgChyba").textContent = "";
       $("dlgAno").textContent = text || "Ano"; $("dlgNe").textContent = text ? "Zrušit" : "Ne";
-      $("dlg").hidden = false;
-      $("dlgNe").onclick = () => { $("dlg").hidden = true; };
+      $("dlg").hidden = false; $("dlg").classList.toggle("s-klavesnici", !!$("dlgTelo").querySelector("input"));
+      document.documentElement.style.overflow = "hidden"; odpoj(); odpoj = prilepNaViditelnou($("dlg"));
+      $("dlgNe").onclick = zavri;
       $("dlgForm").onsubmit = ev => { ev.preventDefault(); ano(); };
-      return { zavri: () => { $("dlg").hidden = true; }, chyba: t => { $("dlgChyba").textContent = t; } };
+      return { zavri, chyba: t => { $("dlgChyba").textContent = t; } };
     }
-    addEventListener("keydown", e => { if (e.key === "Escape") $("dlg").hidden = true; });
-    $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").hidden = true; });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !$("dlg").hidden) zavri(); });
+    $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) zavri(); });
     function rezim(r) {
       registrace = r;
       $("nadpis").textContent = r ? "Vytvořit účet" : "Přihlásit se";
@@ -283,8 +286,8 @@
           const o = okno("Změnit postavičku", [mrizka], () => {
             o.zavri();
             if (nova === profil.postavicka) return;
-            delej(async () => { await zmenProfil({ postavicka: nova }); $("mojeAvatar").src = "../img/postavicky/" + nova + ".svg"; rekni(POSTAVICKY[nova] + " je tvoje postavička."); });
-          }, "Uložit postavičku");
+            delej(async () => { await zmenProfil({ postavicka: nova }); $("mojeAvatar").src = "../img/postavicky/" + nova + ".svg"; rekni("Tvoje postavička je uložená."); });
+          }, "Uložit");
         };
         $("prepnout").onclick = () => { rekni(""); rezim(!registrace); };
         $("zapomenute").onclick = () => {

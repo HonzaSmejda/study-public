@@ -32,6 +32,11 @@ for (const [p, kresba, nazev, apky] of PREDMETY) {
   }
   li.append(b, ul); linka.append(li);
 }
+/* poslední zastávka: Vytvořit procvičování */
+const posledni = document.createElement("li");
+posledni.className = "zast posledni";
+posledni.innerHTML = `<a class="tl tvorba" href="ucet/?tvorba=1"><span class="vk-text"><strong>Vytvořit procvičování</strong><em class="host-jen">Uloží se do tvého účtu</em></span><span class="plus-kolo" aria-hidden="true">+</span></a>`;
+linka.append(posledni);
 linka.addEventListener("click", e => {
   const a = e.target.closest("ul a");
   if (a) { try { localStorage.setItem(KLIC, a.getAttribute("href")); } catch (x) { /* nic */ } return; }
