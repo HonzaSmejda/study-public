@@ -55,8 +55,7 @@ ukazPosledni();
 addEventListener("pageshow", ukazPosledni);   // návrat tlačítkem Zpět
 
 /* Vytvořit procvičování: tvorba zatím nefunguje, hostovi se nejdřív nabídne účet */
-const tvorba = document.getElementById("tvorba");
-if (prihlasen()) {
+if (prihlasen()) for (const tvorba of document.querySelectorAll(".tvorba")) {
   tvorba.querySelector(".host-jen").hidden = true;
   tvorba.href = "#";
   tvorba.addEventListener("click", e => { e.preventDefault(); toast("Tvorba procvičování se teprve chystá."); });

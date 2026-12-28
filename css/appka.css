@@ -281,3 +281,18 @@ details.pilulka-plocha p { margin: 4px 0 10px; color: var(--text-2); }
 .jizdenka .rozbal { margin: 0 20px 12px; }
 .ucet-nadpis { margin: 6px 2px 14px; }
 .telo > h1 { margin: 20px 0 12px; }
+
+/* doladění po prvním použití */
+.pilulka[aria-current="page"] { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 2px var(--led); color: var(--text); }
+.pilulka[aria-current="page"] > svg { background: var(--led); color: #17120a; }
+.obycejne { padding-top: 18px; }
+.zasuvka-odkazy .obycejne a.drobne { margin-top: 18px; }
+.strana-prazdna { margin-bottom: 14px; }
+.plocha-navod { padding: 0 20px 20px; }
+.plocha-navod h1 { margin: 20px 0 8px; }
+.plocha-navod ol { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 18px; counter-reset: krok; }
+.plocha-navod li { counter-increment: krok; display: grid; gap: 8px; }
+.plocha-navod li img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 2px #1d1a14; }
+.plocha-navod li span::before { content: counter(krok); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: #1d1a14; color: var(--led); font-weight: 800; font-size: .95rem; }
+.nadpis-knihovna + .linka-v { margin-bottom: 18px; }
+.zasuvka-odkazy .obycejne a.pilulka { min-height: 58px; padding: 8px 18px 8px 10px; font-size: 1.12rem; font-weight: 800; color: var(--text); }
