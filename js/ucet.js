@@ -33,8 +33,15 @@ const KLICE = {
   "aventura2-v4": (m, c) => ({ ...c, ...m, views: { ...c.views, ...m.views } }),
   "aprendo-ivt-python-v1": spojUlohy,
   "aprendo-fyzika-teplo-v1": spojUlohy,
-  "aprendo-chemie-reakce-v1": spojUlohy
+  "aprendo-chemie-reakce-v1": spojUlohy,
+  /* dny, kdy byl člověk na webu: ["2026-12-28", ...] */
+  "aprendo-dny-v1": (m, c) => [...new Set([...(c || []), ...(m || [])])].sort().slice(-120)
 };
+
+/* Dny v kuse jsou volitelné: dokud se pravidla ve Firebase neaktualizují, DB je odmítne.
+   Pak se synchronizace opakuje bez nich a postup v aplikacích se ukládá dál. */
+let bezDnu = false;
+const vsechny = () => Object.keys(KLICE).filter(k => !(bezDnu && k === "aprendo-dny-v1"));
 
 /* { umim: { id: 1 }, chyby: [id], nejlepsi } */
 function spojUlohy(m, c) {
@@ -156,12 +163,21 @@ export function synchronizuj(cela) {
 }
 
 async function jednaSynchronizace(cela) {
+  try { return await synchronizace(cela); }
+  catch (e) {
+    if (bezDnu || !e || e.code !== "permission-denied") throw e;
+    bezDnu = true;
+    return synchronizace(cela);
+  }
+}
+
+async function synchronizace(cela) {
   const { F, auth, db } = await firebase();
   const ucet = ctiUcet(), uzivatel = auth.currentUser;
   if (!ucet) return false;
   if (!uzivatel || uzivatel.uid !== ucet.uid) { upravUcet({ odhlasen: true }); return false; }
   const odkaz = F.doc(db, "postup", uzivatel.uid);
-  const klice = Object.keys(KLICE), mistni = {};
+  const klice = vsechny(), mistni = {};
   for (const k of klice) mistni[k] = cti(k);
 
   const zaklad = await F.runTransaction(db, async t => {
@@ -188,7 +204,7 @@ async function jednaSynchronizace(cela) {
   let prepsano = false;
   if (cela) for (const k of klice) {
     if (zaklad[k] == null || zaklad[k] === mistni[k]) continue;
-    if (cti(k) === mistni[k]) { pis(k, zaklad[k]); prepsano = true; }
+    if (cti(k) === mistni[k]) { pis(k, zaklad[k]); if (k !== KLIC_DNY) prepsano = true; }
     else zaklad[k] = ucet.zaklad[k];   // aplikace mezitím uložila něco nového, spojí se to příště
   }
   upravUcet({ zaklad, odhlasen: undefined });
@@ -245,7 +261,7 @@ export async function smazUcet() {
 if (zapnuto && prihlasen() && document.querySelector("script[data-aplikace]")) {
   const zmeneno = () => {
     const u = ctiUcet();
-    return !!u && !u.odhlasen && Object.keys(KLICE).some(k => cti(k) !== (u.zaklad[k] ?? null));
+    return !!u && !u.odhlasen && vsechny().some(k => cti(k) !== (u.zaklad[k] ?? null));
   };
   window.addEventListener("aprendo-bod", e => { if (prihlasen()) zapisBod(e.detail); });
   const posli = () => {

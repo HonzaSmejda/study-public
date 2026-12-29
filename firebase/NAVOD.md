@@ -36,7 +36,9 @@ Zabere to asi 20 minut. Firebase konzole je anglicky a názvy tlačítek se obč
 Přidej její klíč z localStorage a způsob spojení do `KLICE` v `js/ucet.js` a do `firestore.rules` (a pravidla znovu publikuj) a na konec její stránky vlož `<script type="module" src="../../js/ucet.js" data-aplikace></script>`.
 
 ## Třídy (zatím vypnuté)
-Vypíná je `TRIDY = false` v `js/ucet.js`. Účet teď slouží jen k přenosu postupu. Kód tříd i pravidla zůstávají, zapnou se přepsáním na `true` (a pak se musí znovu projít zásady ochrany údajů).
+Vypíná je `TRIDY = false` v `js/ucet.js`. Účet teď slouží jen k přenosu postupu. Kód tříd zůstává, ale pravidla tříd jsou v databázi zavřená (29. 12.), takže do `tridy`, `kody` a `katalog` nejde nic zapsat. Při zapnutí tříd je vrať z historie gitu (commit před „Zavřít třídy“) a znovu projdi zásady ochrany údajů.
+
+Dny v kuse (`aprendo-dny-v1`) se ukládají do účtu jako další klíč postupu. Dokud nejsou zveřejněná nová pravidla, web je při odmítnutí přeskočí a zbytek postupu se ukládá dál.
 
 ## Body do třídy (až se třídy zapnou)
 Aplikace při správné odpovědi zavolá `window.dispatchEvent(new CustomEvent("aprendo-bod", { detail: "nazev-aplikace|otazka" }))`. Text otázky musí být pokaždé stejný, protože za stejnou otázku je bod jen jednou denně. Počítá se to na každém zařízení zvlášť.
