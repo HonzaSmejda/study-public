@@ -46,11 +46,13 @@
   <script src="../js/ulice.js"></script>
   <script type="module" src="../js/shell.js"></script>
   <script type="module">
-    import { prihlasen } from "../js/ucet.js";
+    import { prihlasen, synchronizuj } from "../js/ucet.js";
     const $ = id => document.getElementById(id);
     if (!prihlasen()) $("host").hidden = false;
     else {
       $("obsah").hidden = false;
+      const kresli = () => {
+      $("vysledky").textContent = ""; $("svetla").textContent = "";
       /* ivt, fyzika a chemie ukládají { umim: { id: 1 }, nejlepsi: procenta z testu } */
       const APKY = [["Informatika", "Python", "aprendo-ivt-python-v1", "#4fc3d4"], ["Fyzika", "Teplo a plyny", "aprendo-fyzika-teplo-v1", "#9dbbff"], ["Chemie", "Reakce a rovnováha", "aprendo-chemie-reakce-v1", "#7be0a0"]];
       let umim = 0; const testy = [];
@@ -84,6 +86,10 @@
       if (!dny.includes(den(d))) d.setDate(d.getDate() - 1);
       while (dny.includes(den(d))) { serie++; d.setDate(d.getDate() - 1); }
       $("serie").textContent = serie + (serie === 1 ? " den v kuse" : serie >= 2 && serie <= 4 ? " dny v kuse" : " dní v kuse");
+      };
+      kresli();
+      /* dny a postup z účtu: po spojení se vykreslí znovu (bez internetu zůstane, co je v prohlížeči) */
+      Promise.race([synchronizuj(true), new Promise((_, ne) => setTimeout(ne, 4000))]).then(kresli, () => {});
     }
   </script>
 </body>
