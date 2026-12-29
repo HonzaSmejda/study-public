@@ -217,7 +217,10 @@ export async function pripoj(uid, profil) {
   await synchronizuj(true);
 }
 
-function uklidPostup() { [...Object.keys(KLICE), KLIC_BODU].forEach(smaz); }
+/* Tohle všechno patří jen tomu, kdo je v prohlížeči přihlášený, a při odhlášení nebo při cizím účtu se uklidí:
+   postup v aplikacích, body, ukazatel „Kde jsem skončil“ (js/domu.js) a dny pro Statistiky (js/mereni.js). */
+const KLIC_POSLEDNI = "aprendo-naposledy", KLIC_DNY = "aprendo-dny-v1";
+function uklidPostup() { [...Object.keys(KLICE), KLIC_BODU, KLIC_POSLEDNI, KLIC_DNY].forEach(smaz); }
 
 /* Odhlášení uklidí postup z prohlížeče, aby ho na společném počítači nedostal někdo další. */
 export async function odhlas() {
