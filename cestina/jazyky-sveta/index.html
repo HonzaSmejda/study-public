@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" data-predmet="cestina">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,11 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="../../css/navigace.css">
   <style>
 /* Jazyky světa – mobile first. Stejný vzhled jako Literatura (čeština = žlutá). */
 :root {
   --pozadi: #f6f4ee; --plocha: #ffffff; --plocha-2: #efece3; --text: #1d2430; --text-2: #5b6575; --okraj: #dcd8cc;
-  --zluta: #f5c518; --zluta-text: #1d2430; --akcent: #8a6100; --zluta-jemna: #fdf3cf;
+  --zluta: var(--predmet); --zluta-text: var(--na-predmetu); --akcent: var(--predmet-odkaz); --zluta-jemna: var(--predmet-jemna);   /* css/navigace.css */
   --dobre: #1f7a4d; --dobre-jemna: #dcf1e5; --spatne: #b3382f; --spatne-jemna: #f9e1de;
   --radius: 10px;
   --pismo: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -24,14 +25,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --pozadi: #14181f; --plocha: #1d232c; --plocha-2: #252c37; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
-    --zluta: #f5c518; --zluta-text: #14181f; --akcent: #f5c518; --zluta-jemna: #3a3215;
     --dobre: #6fd3a6; --dobre-jemna: #15332a; --spatne: #f09186; --spatne-jemna: #3a211f;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --pozadi: #14181f; --plocha: #1d232c; --plocha-2: #252c37; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
-  --zluta: #f5c518; --zluta-text: #14181f; --akcent: #f5c518; --zluta-jemna: #3a3215;
   --dobre: #6fd3a6; --dobre-jemna: #15332a; --spatne: #f09186; --spatne-jemna: #3a211f;
   color-scheme: dark;
 }
@@ -43,10 +42,6 @@ a { color: var(--akcent); }
 :focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
 button { font: inherit; color: inherit; }
 
-.lista { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--pozadi); border-bottom: 1px solid var(--okraj); }
-.domu { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--okraj); border-radius: var(--radius); text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; }
-.domu:hover { border-color: var(--akcent); }
-.nazev { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
 
 main { max-width: 760px; margin: 0 auto; padding: 20px 16px 120px; outline: none; }
 main:focus-visible { outline: none; }
@@ -55,8 +50,6 @@ h2 { font-size: 1.15rem; margin: 28px 0 10px; }
 .veta { color: var(--text-2); margin: 0 0 20px; }
 .mala { font-size: 0.85rem; color: var(--text-2); }
 .stitek { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--akcent); }
-.zpet { display: flex; width: fit-content; align-items: center; gap: 4px; font-size: 0.9rem; color: var(--text-2); text-decoration: none; padding: 4px 0; }
-.zpet:hover { color: var(--text); }
 
 .tl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; border-radius: var(--radius);
   border: 1px solid var(--okraj); background: var(--plocha); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; }
@@ -124,18 +117,12 @@ a.karta:hover { border-color: var(--akcent); }
   .mrizka2.vic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .prubeh i { transition: none; } }
-@media print { .lista, .dole, .neprint { display: none !important; } body { background: #fff; color: #000; } main { padding: 0; max-width: none; } }
+@media print { .dole, .neprint { display: none !important; } body { background: #fff; color: #000; } main { padding: 0; max-width: none; } }
   </style>
   <script defer src="../../js/mereni.js"></script>
 </head>
 <body>
-  <header class="lista">
-    <a class="domu" href="../../" aria-label="Aprendo, všechny předměty">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Aprendo</span>
-    </a>
-    <a class="nazev" href="#/">Jazyky světa</a>
-  </header>
+  <script src="../../js/navigace.js" data-nazev="Jazyky světa"></script>
   <main id="app" tabindex="-1"></main>
 
 <script>
@@ -321,11 +308,10 @@ var KARTICKY = [
       '<p class="mala" style="margin-top:24px">Postup si pamatuje jen tenhle prohlížeč.</p>';
   }
   function karta(h, t, m, hl) { return '<a class="karta' + (hl ? " hl" : "") + '" href="' + h + '"><strong>' + t + '</strong><span class="mala">' + m + '</span></a>'; }
-  function zpet() { return '<a class="zpet" href="#/">‹ Zpět</a>'; }
 
   function prehled() {
     var g = function (nazev, jazyky) { return '<div class="skup"><b>' + nazev + '</b>' + jazyky + '</div>'; };
-    app.innerHTML = zpet() + '<h1>Přehled</h1><p class="veta">Prezentace Český jazyk 3 v kostce. Tučné věci se nejčastěji ptají.</p>' +
+    app.innerHTML = '<h1>Přehled</h1><p class="veta">Prezentace Český jazyk 3 v kostce. Tučné věci se nejčastěji ptají.</p>' +
       '<ul class="obsah neprint"><li><a href="#p1">Jazyk</a></li><li><a href="#p2">Jazyky světa</a></li><li><a href="#p3">Indoevropské</a></li><li><a href="#p4">Slovanské</a></li><li><a href="#p5">Čeština</a></li><li><a href="#p6">Národní jazyk</a></li></ul>' +
 
       '<h2 id="p1">1. Jazyk a jeho funkce</h2><div class="blok"><ul class="body">' +
@@ -380,10 +366,10 @@ var KARTICKY = [
     function kresli() {
       if (i >= poradi.length) {
         if (neumim.length) { poradi = zamichat(neumim); neumim = []; i = 0; }
-        else { app.innerHTML = zpet() + '<h1>Hotovo</h1><p class="veta">Všechny kartičky umíš.</p><a class="tl hlavni siroke" href="#/kviz">Pokračuj kvízem</a>'; dole(""); return; }
+        else { app.innerHTML = '<h1>Hotovo</h1><p class="veta">Všechny kartičky umíš.</p><a class="tl hlavni siroke" href="#/kviz">Pokračuj kvízem</a>'; dole(""); return; }
       }
       var k = poradi[i];
-      app.innerHTML = zpet() + '<div class="radek mala" style="margin-top:6px">Kartička ' + (i + 1) + ' z ' + poradi.length + '</div>' +
+      app.innerHTML = '<div class="radek mala" style="margin-top:6px">Kartička ' + (i + 1) + ' z ' + poradi.length + '</div>' +
         '<div class="prubeh"><i style="width:' + (i / poradi.length * 100) + '%"></i></div>' +
         '<div class="kartic" id="k" role="button" tabindex="0"><div class="predni">' + esc(k[0]) + '</div>' +
         (otoceno ? '<div class="zadni">' + esc(k[1]) + '</div>' : '<div class="pokyn">Řekni si odpověď a klepni pro otočení</div>') + '</div>';
@@ -406,10 +392,14 @@ var KARTICKY = [
   /* Kvíz: zpětná vazba hned. Test: zpětná vazba až na konci. */
   function hra(nazev, sada, test, poHre) {
     var i = 0, dobre = 0, spatne = [];
+    /* test se vyhodnotí až na konci, odchodem uprostřed by odpovědi zmizely. Ptá se js/navigace.js. */
+    window.aprendoRozdelano = function () {
+      return test && i < sada.length && (i || app.querySelector(".vybrano")) ? "Test není dokončený. Jsi na otázce " + (i + 1) + " z " + sada.length + " a výsledek se neuloží." : "";
+    };
     function kresli() {
       if (i >= sada.length) return konec();
       var o = sada[i], vybrano = null;
-      app.innerHTML = zpet() + '<div class="mala" style="margin-top:6px">' + nazev + ' · ' + (i + 1) + ' / ' + sada.length + '</div>' +
+      app.innerHTML = '<div class="mala" style="margin-top:6px">' + nazev + ' · ' + (i + 1) + ' / ' + sada.length + '</div>' +
         '<div class="prubeh"><i style="width:' + (i / sada.length * 100) + '%"></i></div>' +
         '<p class="otazka">' + esc(o.q) + '</p>' + (o.velke ? '<div class="velke">' + esc(o.velke) + '</div>' : '') +
         '<div class="moznosti' + (o.dve ? " dve" : "") + '">' + o.moznosti.map(function (m, n) { return '<button class="moznost" data-n="' + n + '">' + esc(m) + '</button>'; }).join("") + '</div>' +
@@ -447,7 +437,7 @@ var KARTICKY = [
       var pr = Math.round(dobre / sada.length * 100);
       if (test && (S.nejlepsi == null || pr > S.nejlepsi)) { S.nejlepsi = pr; uloz(); }
       var znamka = pr >= 90 ? 1 : pr >= 75 ? 2 : pr >= 50 ? 3 : pr >= 30 ? 4 : 5;
-      app.innerHTML = zpet() + '<h1>' + nazev + ': výsledek</h1><div class="skore">' + dobre + ' / ' + sada.length + '</div>' +
+      app.innerHTML = '<h1>' + nazev + ': výsledek</h1><div class="skore">' + dobre + ' / ' + sada.length + '</div>' +
         '<p class="veta">' + pr + ' %' + (test ? ' · orientačně známka ' + znamka : '') + '</p>' +
         (spatne.length ? '<h2>Co opravit</h2>' + spatne.map(function (s) {
           return '<div class="chyba-polozka"><div><b>' + esc(s.o.q) + (s.o.velke ? ' ' + esc(s.o.velke) : '') + '</b></div>' +
@@ -467,7 +457,7 @@ var KARTICKY = [
 
   function route() {
     var h = location.hash.replace(/^#\/?/, "");
-    dole("");
+    dole(""); window.aprendoRozdelano = null;
     if (h === "prehled") prehled();
     else if (h === "karticky") karticky();
     else if (h === "kviz") hra("Kvíz", sadaKviz(12), false);

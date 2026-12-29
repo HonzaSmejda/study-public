@@ -1,7 +1,7 @@
 /* Fyzika – mobile first. Stejný základ jako ostatní aplikace na Aprendu, barva předmětu je modrá. */
 :root {
   --pozadi: #f6f4ee; --plocha: #ffffff; --plocha-2: #efece3; --text: #1d2430; --text-2: #5b6575; --okraj: #dcd8cc;
-  --barva: #3355b5; --barva-text: #ffffff; --akcent: #3355b5; --barva-jemna: #e3e9fa;
+  --barva: var(--predmet); --barva-text: var(--na-predmetu); --akcent: var(--predmet-odkaz); --barva-jemna: var(--predmet-jemna);   /* css/navigace.css */
   --dobre: #1f7a4d; --dobre-jemna: #dcf1e5; --spatne: #b3382f; --spatne-jemna: #f9e1de;
   --radius: 10px;
   --pismo: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -10,14 +10,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --pozadi: #14181f; --plocha: #1d232c; --plocha-2: #252c37; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
-    --barva: #9dbbff; --barva-text: #101a33; --akcent: #9dbbff; --barva-jemna: #1f2c4d;
     --dobre: #6fd3a6; --dobre-jemna: #15332a; --spatne: #f09186; --spatne-jemna: #3a211f;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --pozadi: #14181f; --plocha: #1d232c; --plocha-2: #252c37; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
-  --barva: #9dbbff; --barva-text: #101a33; --akcent: #9dbbff; --barva-jemna: #1f2c4d;
   --dobre: #6fd3a6; --dobre-jemna: #15332a; --spatne: #f09186; --spatne-jemna: #3a211f;
   color-scheme: dark;
 }
@@ -29,10 +27,6 @@ a { color: var(--akcent); }
 :focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
 button { font: inherit; color: inherit; }
 
-.lista { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--pozadi); border-bottom: 1px solid var(--okraj); }
-.domu { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--okraj); border-radius: var(--radius); text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; }
-.domu:hover { border-color: var(--akcent); }
-.nazev { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
 
 main { max-width: 760px; margin: 0 auto; padding: 20px 16px 120px; outline: none; }
 main:focus-visible { outline: none; }
@@ -41,8 +35,6 @@ h2 { font-size: 1.15rem; margin: 28px 0 10px; }
 .veta { color: var(--text-2); margin: 0 0 20px; }
 .mala { font-size: 0.85rem; color: var(--text-2); }
 .stitek { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--akcent); }
-.zpet { display: flex; width: fit-content; align-items: center; gap: 4px; font-size: 0.9rem; color: var(--text-2); text-decoration: none; padding: 4px 0; }
-.zpet:hover { color: var(--text); }
 
 .tl { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; border-radius: var(--radius);
   border: 1px solid var(--okraj); background: var(--plocha); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; }
@@ -105,7 +97,7 @@ a.karta:hover { border-color: var(--akcent); }
   .mrizka2.vic { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .prubeh i { transition: none; } }
-@media print { .lista, .dole, .neprint { display: none !important; } body { background: #fff; color: #000; } main { padding: 0; max-width: none; } }
+@media print { .dole, .neprint { display: none !important; } body { background: #fff; color: #000; } main { padding: 0; max-width: none; } }
 
 /* ---------- vzorce, zadání, grafy ---------- */
 .zl { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.3; }

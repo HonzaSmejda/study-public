@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" data-predmet="spanelstina">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aventura nueva 2 – slovíčka</title>
+<title>Slovíčka – Aprendo</title>
+<meta name="theme-color" content="#8232b4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../css/navigace.css">
 <style>
 :root{
   --ground:#F2F1F6;
@@ -17,9 +18,9 @@
   --ink-2:#55516E;
   --ink-3:#8B87A2;
   --line:#DEDBE8;
-  --accent:#5B3FA8;
-  --accent-ink:#FFFFFF;
-  --accent-soft:#EDE7FB;
+  --accent:var(--predmet-odkaz);   /* css/navigace.css */
+  --accent-ink:var(--na-predmetu);
+  --accent-soft:var(--predmet-jemna);
   --gold:#A97708;
   --gold-soft:#F8EED6;
   --good:#226E51;
@@ -39,9 +40,6 @@
     --ink-2:#ABA6C6;
     --ink-3:#7E799B;
     --line:#332F4D;
-    --accent:#A98CFF;
-    --accent-ink:#17132B;
-    --accent-soft:#2B2450;
     --gold:#E7B74F;
     --gold-soft:#332A16;
     --good:#6FD3A6;
@@ -60,9 +58,6 @@
   --ink-2:#ABA6C6;
   --ink-3:#7E799B;
   --line:#332F4D;
-  --accent:#A98CFF;
-  --accent-ink:#17132B;
-  --accent-soft:#2B2450;
   --gold:#E7B74F;
   --gold-soft:#332A16;
   --good:#6FD3A6;
@@ -94,31 +89,14 @@ body{
   gap:22px;
 }
 
-/* ---------- top navigation ---------- */
-.topbar{display:flex;align-items:center;gap:10px}
-.tabs{
-  flex:1;min-width:0;
-  display:flex;gap:4px;align-items:center;
-  overflow-x:auto;scrollbar-width:none;
-  background:var(--surface-2);border-radius:999px;padding:4px;
-}
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-  font:inherit;font-size:14.5px;
-  border:0;background:transparent;color:var(--ink-2);
-  padding:8px 16px;border-radius:999px;cursor:pointer;
-  white-space:nowrap;flex:none;
-  display:inline-flex;align-items:center;gap:8px;
-  transition:background .15s,color .15s;
-}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.tab .n{
-  font-family:"IBM Plex Mono",ui-monospace,monospace;
-  font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;
-}
-.tab[aria-selected="true"] .n{color:var(--accent)}
-.tabs .div{flex:none;width:1px;height:20px;background:var(--line);margin:0 4px}
+/* ---------- začátek: výběr lekce ---------- */
+.lekce{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lekce a{display:block;padding:14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none}
+.lekce a:hover{border-color:var(--accent)}
+.lekce a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lekce a.vse{grid-column:1/-1;background:var(--accent-soft);border-color:var(--accent)}
+.lekce strong{display:block;font-size:17px;line-height:1.25}
+.lekce span{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--ink-2)}
 
 /* ---------- header ---------- */
 .eyebrow{
@@ -141,20 +119,6 @@ h1{
 }
 h1 em{font-style:italic;color:var(--accent)}
 .lede{margin:0;color:var(--ink-2);max-width:62ch}
-
-.icon-btn{
-  flex:none;
-  background:var(--surface);
-  border:1px solid var(--line);
-  color:var(--ink-2);
-  border-radius:999px;
-  width:38px;height:38px;
-  font-size:15px;
-  cursor:pointer;
-  display:grid;place-items:center;
-}
-a.icon-btn{text-decoration:none}
-.icon-btn:hover{color:var(--ink);border-color:var(--accent)}
 
 /* ---------- controls ---------- */
 .panel{
@@ -200,7 +164,7 @@ a.icon-btn{text-decoration:none}
 }
 .chip[aria-pressed="true"] .n{color:var(--accent)}
 
-.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px}
 .seg button{
   font:inherit;font-size:14px;
   border:0;background:transparent;color:var(--ink-2);
@@ -371,7 +335,6 @@ footer{
 @media (max-width:560px){
   .options{grid-template-columns:1fr}
   tr td:first-child{width:50%}
-  .tab{padding:8px 12px}
 }
 @media (prefers-reduced-motion:reduce){
   .card-inner{transition:none}
@@ -381,19 +344,19 @@ footer{
   <script defer src="../../js/mereni.js"></script>
 </head>
 <body>
+<script src="../../js/navigace.js" data-nazev="Slovíčka"></script>
 
 <div class="wrap">
-  <div class="topbar">
-    <a class="icon-btn" href="../../" title="Všechny předměty" aria-label="Zpět na všechny předměty"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></a>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Stránky"></nav>
-    <button class="icon-btn" id="themeBtn" title="Světlý / tmavý režim" aria-label="Přepnout světlý a tmavý režim">◐</button>
-  </div>
-
   <header>
     <p class="eyebrow" id="eyebrow"></p>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
   </header>
+
+  <section id="zacatek" hidden>
+    <div class="lekce" id="lekce"></div>
+    <p style="margin:22px 0 0"><button class="btn ghost" id="themeBtn" type="button">Přepnout světlý a tmavý vzhled</button></p>
+  </section>
 
   <section class="panel" id="panel" aria-label="Nastavení tréninku">
     <div class="ctrl-row">
@@ -438,7 +401,7 @@ footer{
    2) Do `themes` dej okruhy lekce (id je libovolná krátká zkratka, jen v rámci lekce).
    3) Do `words` dej slovíčka: {es:"...", cz:"...", t:"id-okruhu"}.
       Volitelně alt:["varianta1","varianta2"] = další přijatelné španělské zápisy v režimu Psaní.
-   Záložka, stránka lekce i „Procvičování“ se vytvoří automaticky.
+   Karta na začátku, stránka lekce i „Všechny lekce“ se vytvoří automaticky.
    ========================================================================== */
 const LESSONS = [
   {
@@ -692,7 +655,7 @@ const VIEWS = [
   {id:"procvicovani", type:"all"}
 ];
 
-/* Filtry stránky: u lekce okruhy, u „Procvičování“ jednotlivé lekce. */
+/* Filtry stránky: u lekce okruhy, u „Všech lekcí“ jednotlivé lekce. */
 function optionsOf(v){
   if(v.type === "lesson"){
     return v.lesson.themes.map(t => ({key:t.id, label:t.label, n:v.lesson.words.filter(w => w.t === t.id).length}));
@@ -786,24 +749,19 @@ function newRound(){
   render();
 }
 
-/* ---------- záložky a záhlaví ---------- */
+/* ---------- začátek a záhlaví ---------- */
 const $ = id => document.getElementById(id);
 
-function renderTabs(){
-  const el = $("tabs"); el.innerHTML = "";
-  VIEWS.forEach(v => {
-    if(v.type === "all"){
-      const d = document.createElement("span"); d.className = "div"; d.setAttribute("aria-hidden","true"); el.appendChild(d);
-    }
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "tab"; b.setAttribute("role","tab");
-    b.setAttribute("aria-selected", v === state.view);
-    const label = v.type === "lesson" ? "Lekce "+v.lesson.num : "Procvičování";
-    b.innerHTML = label + ' <span class="n">'+viewCount(v)+'</span>';
-    b.addEventListener("click", () => { go(v.id); });
-    el.appendChild(b);
-    if(v === state.view) setTimeout(() => { try{ b.scrollIntoView({block:"nearest", inline:"nearest"}); }catch(e){} }, 0);
-  });
+const nazev = v => v.type === "lesson" ? "Lekce "+v.lesson.num : "Všechny lekce";
+function renderZacatek(){
+  $("eyebrow").textContent = "Španělština · Aventura nueva 2";
+  $("title").textContent = "Slovíčka";
+  $("lede").textContent = "Vyber lekci a trénuj kartičkami, kvízem nebo psaním.";
+  $("footer").textContent = "Podle slovníčků v učebnici Aventura nueva 2.";
+  $("lekce").innerHTML = VIEWS.map(v =>
+    '<a href="#'+v.id+'"'+(v.type === "all" ? ' class="vse"' : '')+'><strong>'+nazev(v)+'</strong><span>'+
+    (v.type === "lesson" ? v.lesson.title.replace(/<[^>]+>/g,"")+" · " : "Dohromady ")+viewCount(v)+' slovíček'+
+    (v.id === store.last ? " · naposledy" : "")+'</span></a>').join("");
 }
 
 function renderHeader(){
@@ -816,7 +774,7 @@ function renderHeader(){
     $("filterLabel").textContent = "Okruhy";
   }else{
     $("eyebrow").textContent = "Aventura nueva 2 · Všechny lekce";
-    $("title").innerHTML = "Procvičování <em>všeho</em>";
+    $("title").innerHTML = "Všechny <em>lekce</em>";
     $("lede").textContent = "Slovíčka ze všech lekcí v jednom balíčku. Zapni jen lekce, které chceš zkoušet, a trénuj kartičkami, kvízem nebo psaním.";
     $("footer").textContent = "Slovíčka se přebírají ze stránek jednotlivých lekcí — nové lekce se přidají samy.";
     $("filterLabel").textContent = "Lekce";
@@ -845,7 +803,7 @@ function renderChips(){
 }
 
 function renderChrome(){
-  renderTabs(); renderHeader();
+  renderHeader();
   const empty = isEmptyView(state.view);
   $("panel").hidden = empty;
   if(!empty){
@@ -856,9 +814,20 @@ function renderChrome(){
 }
 
 /* ---------- přepínání stránek ---------- */
+const CASTI = ["panel","meter","stage"];
+function zacatek(){
+  state.view = null; state.queue = [];
+  CASTI.forEach(id => { $(id).hidden = true; });
+  $("zacatek").hidden = false;
+  stage.innerHTML = "";
+  renderZacatek(); window.scrollTo(0, 0);
+}
 function setView(id){
-  const v = VIEWS.find(x => x.id === id) || VIEWS[0];
+  const v = VIEWS.find(x => x.id === id);
+  if(!v) return zacatek();
   if(state.view === v) return;
+  $("zacatek").hidden = true;
+  CASTI.forEach(id => { $(id).hidden = false; });
   state.view = v;
   const s = store.views[v.id] || {};
   state.dir  = s.dir === "cz-es" ? "cz-es" : "es-cz";
@@ -866,16 +835,10 @@ function setView(id){
   state.off  = new Set(Array.isArray(s.off) ? s.off : []);
   if(activeKeys().size === 0) state.off.clear();     // ochrana: nic nesmí být vypnuté úplně
   store.last = v.id; saveStore();
-  renderChrome(); newRound();
+  renderChrome(); newRound(); window.scrollTo(0, 0);
 }
-function go(id){
-  setView(id);
-  try{ if(location.hash !== "#"+id) location.hash = id; }catch(e){}
-}
-window.addEventListener("hashchange", () => {
-  const id = location.hash.replace(/^#/, "");
-  if(VIEWS.some(v => v.id === id)) setView(id);
-});
+const zAdresy = () => location.hash.replace(/^#\/?/, "");
+window.addEventListener("hashchange", () => setView(zAdresy()));
 
 /* ---------- ovládání ---------- */
 document.querySelectorAll("#dirSeg button").forEach(b => {
@@ -937,7 +900,7 @@ function renderEmpty(){
     '<div class="empty">'+
       '<span class="tag">Brzy</span>'+
       '<p class="word">Slovíčka '+num+'. lekce zatím nejsou přidaná</p>'+
-      '<p class="note">Jakmile je doplníme, objeví se tu kartičky, kvíz, psaní i seznam — stejně jako u ostatních lekcí. Zároveň se přidají do záložky Procvičování.</p>'+
+      '<p class="note">Jakmile je doplníme, objeví se tu kartičky, kvíz, psaní i seznam — stejně jako u ostatních lekcí. Zároveň se přidají i do Všech lekcí.</p>'+
     '</div>';
 }
 
@@ -1115,13 +1078,7 @@ document.addEventListener("keydown", e => {
 
 /* ---------- start ---------- */
 loadStore();
-(function boot(){
-  const hashId = location.hash.replace(/^#/, "");
-  const first = VIEWS.some(v => v.id === hashId) ? hashId
-              : VIEWS.some(v => v.id === store.last) ? store.last
-              : VIEWS[0].id;
-  setView(first);
-})();
+setView(zAdresy());
 </script>
   <script type="module" src="../../js/ucet.js" data-aplikace></script>
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../../sw.js").catch(function () { /* jen bez offline režimu */ });</script>

@@ -1,0 +1,48 @@
+/* Jednotná navigace a barvy předmětů pro všechna procvičování. Lištu vkládá js/navigace.js, popis je v NAVIGACE.md.
+   Nový předmět = jeden řádek níž. s = světlý režim, t = tmavý. Výplň, text na výplni, barva odkazů na pozadí, jemný podklad. */
+html { --s: #4b5563; --s-na: #fff; --s-odkaz: #4b5563; --s-jemna: #e8eaee; --t: #b8c0cc; --t-jemna: #2a313c; }
+html[data-predmet="cestina"]     { --s: #f5c518; --s-na: #1d2430; --s-odkaz: #8a6100; --s-jemna: #fdf3cf; --t: #ffd23d; --t-jemna: #3a3215; }
+html[data-predmet="zemepis"]     { --s: #f58a1f; --s-na: #1d2430; --s-odkaz: #b34700; --s-jemna: #ffe6d3; --t: #ff9a45; --t-jemna: #40260f; }
+html[data-predmet="spanelstina"] { --s: #8232b4; --s-na: #fff; --s-odkaz: #7a2cab; --s-jemna: #f3e4fc; --t: #d09bff; --t-jemna: #36204a; }
+html[data-predmet="fyzika"]      { --s: #4347c9; --s-na: #fff; --s-odkaz: #4347c9; --s-jemna: #e5e6fd; --t: #98a0ff; --t-jemna: #23264f; }
+html[data-predmet="ivt"]         { --s: #0a7775; --s-na: #fff; --s-odkaz: #0a7371; --s-jemna: #d5f1ef; --t: #41d3cb; --t-jemna: #123836; }
+html[data-predmet="chemie"]      { --s: #1b7a43; --s-na: #fff; --s-odkaz: #1b7a43; --s-jemna: #def2e6; --t: #7be0a0; --t-jemna: #173a26; }
+html[data-predmet="dejepis"]     { --s: #b3261e; --s-na: #fff; --s-odkaz: #b3261e; --s-jemna: #fbe3e0; --t: #ff857c; --t-jemna: #431d1a; }
+html[data-predmet="anglictina"]  { --s: #b8246b; --s-na: #fff; --s-odkaz: #b8246b; --s-jemna: #fbe2ee; --t: #ff9bc8; --t-jemna: #421c30; }
+html[data-predmet="matematika"]  { --s: #1a63b8; --s-na: #fff; --s-odkaz: #1a63b8; --s-jemna: #dfecfb; --t: #7cbcff; --t-jemna: #172f4a; }
+html[data-predmet="biologie"]    { --s: #56700f; --s-na: #fff; --s-odkaz: #56700f; --s-jemna: #ecf3d3; --t: #bfdc62; --t-jemna: #2d3714; }
+html[data-predmet="nemcina"]     { --s: #7a5230; --s-na: #fff; --s-odkaz: #7a5230; --s-jemna: #f3e8dd; --t: #dfb48c; --t-jemna: #3a2a1c; }
+
+html { --predmet: var(--s); --na-predmetu: var(--s-na); --predmet-odkaz: var(--s-odkaz); --predmet-jemna: var(--s-jemna);
+  --nav-pozadi: #fff; --nav-text: #1d2430; --nav-okraj: #dcd8cc; scroll-padding-top: 68px; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-tema="svetle"]) { --predmet: var(--t); --na-predmetu: #14181f; --predmet-odkaz: var(--t); --predmet-jemna: var(--t-jemna);
+    --nav-pozadi: #1d232c; --nav-text: #e8ebf0; --nav-okraj: #3a4351; }
+}
+html[data-theme="dark"], html[data-tema="tmave"] { --predmet: var(--t); --na-predmetu: #14181f; --predmet-odkaz: var(--t); --predmet-jemna: var(--t-jemna);
+  --nav-pozadi: #1d232c; --nav-text: #e8ebf0; --nav-okraj: #3a4351; }
+
+/* Lišta: vlevo vždycky ven na Aprendo, vedle vždycky začátek tohohle procvičování. */
+.nav-aprendo { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 6px; height: 56px; box-sizing: border-box; padding: 0 12px;
+  background: var(--nav-pozadi); color: var(--nav-text); border-bottom: 3px solid var(--predmet); font: 600 15px/1.2 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.nav-aprendo a { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; color: inherit; text-decoration: none; white-space: nowrap; box-sizing: border-box; }
+.nav-aprendo svg { flex: none; }
+.nav-aprendo .nav-ven { flex: none; padding: 0 10px 0 8px; }
+.nav-aprendo .nav-ven:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.nav-aprendo .nav-delic { flex: none; opacity: .5; }
+.nav-aprendo .nav-zacatek { min-width: 0; font-weight: 700; background: var(--predmet); color: var(--na-predmetu); height: 38px; }
+.nav-aprendo .nav-zacatek span { overflow: hidden; text-overflow: ellipsis; }
+/* Na začátku procvičování už není kam se vracet: jen název, bez šipky. */
+.nav-aprendo .nav-zacatek[aria-current] { background: transparent; color: inherit; padding: 0 8px; }
+.nav-aprendo .nav-zacatek[aria-current] svg { display: none; }
+.nav-aprendo a:focus-visible { outline: 3px solid var(--nav-text); outline-offset: 1px; }
+@media (max-width: 340px) { .nav-aprendo .nav-ven span { display: none; } }
+
+.nav-okno { max-width: 340px; width: calc(100% - 32px); box-sizing: border-box; padding: 20px; border: 1px solid var(--nav-okraj); border-radius: 14px; background: var(--nav-pozadi); color: var(--nav-text); font: 400 16px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.nav-okno::backdrop { background: rgb(10 14 20 / .55); }
+.nav-okno strong { display: block; font-size: 18px; }
+.nav-okno p { margin: 6px 0 16px; }
+.nav-okno button { display: block; width: 100%; min-height: 48px; margin: 8px 0 0; padding: 0 14px; border-radius: 10px; border: 1px solid var(--nav-okraj); background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.nav-okno .nav-zustat { background: var(--predmet); border-color: var(--predmet); color: var(--na-predmetu); }
+.nav-okno button:focus-visible { outline: 3px solid var(--nav-text); outline-offset: 2px; }
+@media print { .nav-aprendo { display: none; } }

@@ -31,12 +31,13 @@ export function vykresli(el, ctx) {
             <span class="dlazdice-veta">${veta}</span>
           </a>`).join('')}
       </div>
+      <p class="paticka"><button type="button" class="tl-nastaveni">Nastavení</button></p>
       <p class="maly paticka">Web neukládá žádný pokrok. Po zavření stránky začínáš znovu.</p>
-      <p class="maly paticka"><a href="https://honzasmejda.github.io/study-public/">Další předměty</a></p>
     </section>`;
   const vybrano = el.querySelector('.vybrano');
   const prepocitej = () => { vybrano.textContent = `Vybráno ${ctx.objektyVRozsahu().length} pojmů.`; };
   cipyKategorii(el.querySelector('.start-cipy'), ctx, prepocitej);
   prepocitej();
+  el.querySelector('.tl-nastaveni').addEventListener('click', ctx.otevriNastaveni);
   return uklid;
 }
