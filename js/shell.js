@@ -81,15 +81,13 @@ export function toast(text) {
   clearTimeout(casovac); casovac = setTimeout(() => { t.hidden = true; }, 2800);
 }
 
-/* Okno uprostřed se na iPhonu při psaní schová pod klávesnici, protože Safari klávesnicí nezmenší stránku, jen viditelnou část.
-   Tahle funkce natáhne překrytí jen na viditelnou část a po zavření vrátí původní stav. */
+/* Okno se na iPhonu při psaní schová pod klávesnici: Safari klávesnicí nezmenší stránku, jen posune viditelnou část.
+   Ztmavené pozadí proto zůstává přes celou stránku (a ještě 100 vh přesahu v css/appka.css, ať pod klávesnicí nezůstane světlý pruh)
+   a posouvá se jen samotné okno za viditelnou částí. Po zavření vrátí funkce původní stav. */
 export function prilepNaViditelnou(clona) {
-  const vv = window.visualViewport;
-  if (!vv) return () => {};
-  const uprav = () => {
-    clona.style.inset = "auto"; clona.style.left = "0"; clona.style.right = "0";
-    clona.style.top = vv.offsetTop + "px"; clona.style.height = vv.height + "px";
-  };
+  const vv = window.visualViewport, okno = clona.firstElementChild;
+  if (!vv || !okno) return () => {};
+  const uprav = () => { okno.style.transform = vv.offsetTop > 0 ? "translateY(" + vv.offsetTop + "px)" : ""; };
   uprav(); vv.addEventListener("resize", uprav); vv.addEventListener("scroll", uprav);
-  return () => { vv.removeEventListener("resize", uprav); vv.removeEventListener("scroll", uprav); clona.removeAttribute("style"); };
+  return () => { vv.removeEventListener("resize", uprav); vv.removeEventListener("scroll", uprav); okno.style.transform = ""; };
 }

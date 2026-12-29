@@ -183,7 +183,7 @@
 #odl-seznam[hidden] { display: none; }
 #odl-seznam .pc { filter: saturate(.55) brightness(.8); }
 /* dialog a toast */
-.dlg-clona { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / .65); }
+.dlg-clona { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / .65); box-shadow: 0 0 0 100vh rgb(0 0 0 / .65); }
 .dlg-clona[hidden] { display: none; }
 .dlg { width: min(380px, 100%); padding: 22px 20px 20px; border-radius: 22px; background: #0d1519; box-shadow: 0 20px 50px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .2); }
 .dlg h2 { margin: 0 0 14px; font-size: 1.4rem; line-height: 1.15; font-weight: 800; }
