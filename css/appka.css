@@ -337,9 +337,9 @@ details.pilulka-plocha p { margin: 4px 0 10px; color: var(--text-2); }
 /* jízdenka přijede a odjede */
 @keyframes prijed { from { opacity: 0; transform: translateX(46px) rotate(2.5deg); } to { opacity: 1; transform: none; } }
 @keyframes odjed { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-120%) rotate(-5deg); } }
-.jizdenka.prijed { animation: prijed .45s cubic-bezier(.2, .9, .3, 1) both; }
-.jizdenka.odjizdi { animation: odjed .45s cubic-bezier(.6, 0, .9, .5) both; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .jizdenka.prijed, .jizdenka.odjizdi { animation: none; } .nacitani::after { animation-duration: 3s; } }
+.prijed { animation: prijed .45s cubic-bezier(.2, .9, .3, 1) both; }
+.odjizdi { animation: odjed .45s cubic-bezier(.6, 0, .9, .5) both; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .jizdenka.prijed, .odjizdi { animation: none; } .nacitani::after { animation-duration: 3s; } }
 
 /* drobnosti: uložené jméno zazáří, nová postavička poskočí, „Kde jsem skončil“ vyjede */
 @keyframes zazar { 0% { text-shadow: 0 0 0 transparent; } 35% { text-shadow: 0 0 0 transparent; color: #b8860b; transform: scale(1.06); } 100% { transform: none; } }
@@ -349,3 +349,21 @@ details.pilulka-plocha p { margin: 4px 0 10px; color: var(--text-2); }
 #mojeAvatar.poskok { animation: poskok .45s cubic-bezier(.3, 1.4, .5, 1); }
 #pokracuj.vyjede { animation: vyjed .4s cubic-bezier(.2, .9, .3, 1) both; }
 @media (prefers-reduced-motion: reduce) { #jmenoProfil.ulozeno, #mojeAvatar.poskok, #pokracuj.vyjede { animation: none; } }
+
+/* nepřihlášený nemá jízdenku: nadpis a dvě velká tlačítka přímo na okně autobusu */
+.nastup { display: grid; gap: 14px; padding-top: 26px; }
+.nastup h1 { margin: 0; font-size: 2.3rem; }
+.nastup .duvod, .nastup .tise { margin: 0; }
+.nastup .tise { color: var(--text-2); }
+.nastup-tl { display: grid; gap: 12px; margin-top: 8px; }
+.nastup-novy { text-align: center; }
+.nastup-novy .odkaz { padding: 0 2px; }
+.dlg .odkaz { display: block; padding: 10px 0; }
+.dlg .vek { border: 0; margin: 6px 0; padding: 0; }
+.dlg .vek legend { font-weight: 800; margin-bottom: 4px; }
+.dlg .volba { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-weight: 600; }
+.dlg .volba[hidden] { display: none; }
+.nastup .tl.hlavni { background: var(--led); color: #17120a; border-color: var(--led); box-shadow: none; font-weight: 800; }
+.dlg .volba { flex-direction: row; justify-content: flex-start; text-align: left; padding: 0; min-height: 44px; border-radius: 0; }
+.dlg .volba input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--led); }
+.dlg .vek { text-align: left; }
