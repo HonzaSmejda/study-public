@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="../css/uvod.css?v=5">
-  <link rel="stylesheet" href="../css/appka.css?v=5">
+  <link rel="stylesheet" href="../css/appka.css?v=6">
   <script defer src="../js/mereni.js"></script>
 </head>
 <body>
@@ -19,6 +19,7 @@
 
   <main>
     <p id="zprava" class="zprava-mimo" role="status"></p>
+    <div class="nacitani" id="nacitani" role="progressbar" aria-label="Načítám"></div>
 
     <section id="priprava" class="jizdenka kup" hidden>
       <div class="jz-hlava"><span>APRENDO</span></div>
@@ -167,8 +168,19 @@
       $("heslo").autocomplete = r ? "new-password" : "current-password";
       $("heslo").placeholder = r ? "aspoň 8 znaků" : "";
     }
+    /* karta, která se objeví, přijede; ta, která mizí, před tím odjede (viz odjed) */
+    const prijed = karta => { karta.classList.remove("prijed", "odjizdi"); void karta.offsetWidth; karta.classList.add("prijed"); };
+    const snizeny = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function odjed(karta) {
+      if (snizeny || karta.hidden) return Promise.resolve();
+      karta.classList.add("odjizdi");
+      return new Promise(hotovo => setTimeout(hotovo, 450));
+    }
     function ukaz(uzivatel) {
+      $("nacitani").hidden = true;
+      const bylo = ["prihlaseni", "muj", "dokonceni"].filter(id => !$(id).hidden);
       $("prihlaseni").hidden = !!uzivatel; $("muj").hidden = !uzivatel || !profil; $("dokonceni").hidden = !uzivatel || !!profil; $("udaje").hidden = false;
+      ["prihlaseni", "muj", "dokonceni"].forEach(id => { $(id).classList.remove("odjizdi"); if (!$(id).hidden && !bylo.includes(id)) prijed($(id)); });
       $("duvod").hidden = !new URLSearchParams(location.search).has("tvorba");
       if (!uzivatel) { rezim(registrace); return; }
       if (!profil) {
@@ -231,7 +243,7 @@
         d.append(i, nazev);
         return d;
       }));
-      $("priprava").hidden = false;
+      $("priprava").hidden = false; $("nacitani").hidden = true;
     } else {
       rekni("Načítám…");
       firebase(true).then(({ U, auth }) => {
@@ -307,6 +319,7 @@
             }
           }
           await odhlas(); vycisti(); odhlasitBezUlozeni = false;
+          await odjed($("muj"));
           ukaz(null); rekni("Hotovo, jsi mimo účet.");
         });
         $("smazat").onclick = () => {
@@ -326,6 +339,7 @@
               if (hodnota !== null && heslo) await U.reauthenticateWithCredential(u, U.EmailAuthProvider.credential(u.email, hodnota));
               else await U.reauthenticateWithPopup(u, new U.GoogleAuthProvider());
               await smazUcet(); vycisti();
+              await odjed($("muj"));
               ukaz(null); rekni("Účet je smazaný.");
             });
           });
