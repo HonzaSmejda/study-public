@@ -52,7 +52,9 @@ function ukazPosledni() {
   const karta = document.getElementById("pokracuj");
   let adresa = null; try { adresa = localStorage.getItem(KLIC); } catch (e) { /* nic */ }
   for (const [, , predmet, apky] of PREDMETY) for (const [a, jmeno] of apky) if (a === adresa) {
-    karta.href = a; karta.querySelector("em").textContent = jmeno + " · " + predmet; karta.hidden = false; return;
+    karta.href = a; karta.querySelector("em").textContent = jmeno + " · " + predmet;
+    if (karta.hidden) { karta.classList.remove("vyjede"); void karta.offsetWidth; karta.classList.add("vyjede"); }   // poprvé se ukáže, vyjede zdola
+    karta.hidden = false; return;
   }
   karta.hidden = true;
 }

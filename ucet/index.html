@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="../css/uvod.css?v=5">
-  <link rel="stylesheet" href="../css/appka.css?v=6">
+  <link rel="stylesheet" href="../css/appka.css?v=7">
   <script defer src="../js/mereni.js"></script>
 </head>
 <body>
@@ -170,6 +170,7 @@
     }
     /* karta, která se objeví, přijede; ta, která mizí, před tím odjede (viz odjed) */
     const prijed = karta => { karta.classList.remove("prijed", "odjizdi"); void karta.offsetWidth; karta.classList.add("prijed"); };
+    const bliknout = (el, trida) => { el.classList.remove(trida); void el.offsetWidth; el.classList.add(trida); };
     const snizeny = matchMedia("(prefers-reduced-motion: reduce)").matches;
     function odjed(karta) {
       if (snizeny || karta.hidden) return Promise.resolve();
@@ -281,7 +282,7 @@
             const prezdivka = pole.value.trim();
             if (prezdivka.length < 2) { o.chyba("Jméno musí mít aspoň 2 znaky."); return; }
             o.zavri();
-            delej(async () => { await zmenProfil({ prezdivka }); ukaz(auth.currentUser); rekni("Jméno je uložené."); });
+            delej(async () => { await zmenProfil({ prezdivka }); ukaz(auth.currentUser); bliknout($("jmenoProfil"), "ulozeno"); rekni("Jméno je uložené."); });
           }, "Uložit");
           pole.focus(); pole.select();
         };
@@ -298,7 +299,7 @@
           const o = okno("Změnit postavičku", [mrizka], () => {
             o.zavri();
             if (nova === profil.postavicka) return;
-            delej(async () => { await zmenProfil({ postavicka: nova }); $("mojeAvatar").src = "../img/postavicky/" + nova + ".svg"; rekni("Tvoje postavička je uložená."); });
+            delej(async () => { await zmenProfil({ postavicka: nova }); $("mojeAvatar").src = "../img/postavicky/" + nova + ".svg"; bliknout($("mojeAvatar"), "poskok"); rekni("Tvoje postavička je uložená."); });
           }, "Uložit");
         };
         $("prepnout").onclick = () => { rekni(""); rezim(!registrace); };
