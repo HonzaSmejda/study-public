@@ -35,7 +35,7 @@ for (const [p, kresba, nazev, apky] of PREDMETY) {
 /* poslední zastávka: Vytvořit procvičování */
 const posledni = document.createElement("li");
 posledni.className = "zast posledni";
-posledni.innerHTML = `<a class="tl tvorba" href="ucet/?tvorba=1"><span class="vk-text"><strong>Vytvořit procvičování</strong><em class="host-jen">Uloží se do tvého účtu</em></span><span class="plus-kolo" aria-hidden="true">+</span></a>`;
+posledni.innerHTML = `<a class="tl tvorba" href="ucet/?tvorba=1"><span class="vk-text"><strong>Vytvořit procvičování</strong></span><span class="plus-kolo" aria-hidden="true">+</span></a>`;
 linka.append(posledni);
 linka.addEventListener("click", e => {
   const a = e.target.closest("ul a");
@@ -63,7 +63,7 @@ addEventListener("pageshow", ukazPosledni);   // návrat tlačítkem Zpět
 
 /* Vytvořit procvičování: tvorba zatím nefunguje, hostovi se nejdřív nabídne účet */
 if (prihlasen()) for (const tvorba of document.querySelectorAll(".tvorba")) {
-  tvorba.querySelector(".host-jen").hidden = true;
+  const host = tvorba.querySelector(".host-jen"); if (host) host.hidden = true;
   tvorba.href = "#";
   tvorba.addEventListener("click", e => { e.preventDefault(); toast("Tvorba procvičování se teprve chystá."); });
 }

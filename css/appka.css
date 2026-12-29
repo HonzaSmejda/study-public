@@ -369,3 +369,4 @@ details.pilulka-plocha p { margin: 4px 0 10px; color: var(--text-2); }
 .dlg .vek { text-align: left; }
 
 #vytvorit { margin-top: 10px; background: transparent; box-shadow: inset 0 0 0 2px var(--led); color: var(--led); }
+#vytvorit { background: rgb(255 181 46 / .22); box-shadow: inset 0 0 0 2px rgb(255 181 46 / .7); color: #ffd27a; }
