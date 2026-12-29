@@ -29,6 +29,7 @@
       (dil == null ? "" : '<span class="prubeh" style="display:block"><i style="width:' + dil + '%"></i></span>') + '</a>';
   }
   function start() {
+    K = null;
     var n = S.chyby.length;
     app.innerHTML = '<span class="stitek">Chemie</span><h1>Reakce a rovnováha</h1>' +
       '<p class="veta">K laboratorkám o rychlosti reakcí a Le Chatelierově principu. Část úloh má pokaždé jiné zadání.</p>' +
@@ -42,7 +43,8 @@
       '<h2>Podle typu úlohy</h2><div class="mrizka2">' + Object.keys(DRUHY).map(function (d) { return karta("#/druh/" + d, DRUHY[d][0], DRUHY[d][1]); }).join("") + '</div>';
   }
   function tahak() {
-    app.innerHTML = '<a class="zpet" href="#/">‹ Zpět</a><h1>Tahák</h1>' + TEMATA.map(function (t) {
+    K = null;
+    app.innerHTML = '<h1>Tahák</h1>' + TEMATA.map(function (t) {
       return '<section><h2>' + t.nazev + '</h2><div class="blok"><table class="tabulka"><tbody>' +
         t.vzorce.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join("") + '</tbody></table>' +
         t.pozor.map(function (p) { return '<p class="pozn">' + p + '</p>'; }).join("") + '</div>' +
@@ -71,13 +73,14 @@
     if (sada.length) uloha(); else prazdno();
   }
   function prazdno() {
-    app.innerHTML = '<a class="zpet" href="#/">‹ Zpět</a><h1>Žádné chyby</h1><p class="veta">Co spleteš, objeví se tady, dokud to neodpovíš správně.</p><a class="tl hlavni" href="#/">Zpátky na úvod</a>';
+    K = null;
+    app.innerHTML = '<h1>Žádné chyby</h1><p class="veta">Co spleteš, objeví se tady, dokud to neodpovíš správně.</p><a class="tl hlavni" href="#/">Zpátky na úvod</a>';
   }
   function dano(o) { return o.dano ? '<ul class="dano">' + o.dano.map(function (d) { return "<li>" + d + "</li>"; }).join("") + "</ul>" : ""; }
 
   function uloha() {
     var o = K.sada[K.i], m = zamichat([o.spravne].concat(o.spatne));
-    app.innerHTML = '<a class="zpet" href="#/">‹ Konec</a><div class="mala">' + K.nazev + " · " + (K.i + 1) + " z " + K.sada.length + '</div>' +
+    app.innerHTML = '<div class="mala">' + K.nazev + " · " + (K.i + 1) + " z " + K.sada.length + '</div>' +
       '<div class="prubeh"><i style="width:' + (100 * K.i / K.sada.length) + '%"></i></div>' +
       '<h1 class="otazka" tabindex="-1">' + o.q + '</h1>' + dano(o) +
       '<div class="moznosti' + (m.every(function (x) { return x.replace(/<[^>]+>/g, "").length < 16; }) && m.length === 4 ? " dve" : o.druh === "rovnice" ? " vzorce" : "") + '">' +
@@ -113,10 +116,17 @@
     }
   }
 
+  /* test se vyhodnotí až na konci, odchodem uprostřed by odpovědi zmizely. Ptá se js/navigace.js. */
+  window.aprendoRozdelano = function () {
+    var n = K && K.test && !K.hotovo ? K.dobre + K.chybne.length : 0;
+    return n ? "Test není dokončený. Máš " + n + " z " + K.sada.length + " a výsledek se neuloží." : "";
+  };
+
   function konec() {
+    K.hotovo = true;
     var n = K.sada.length, p = Math.round(100 * K.dobre / n);
     if (K.test && (S.nejlepsi == null || p > S.nejlepsi)) { S.nejlepsi = p; uloz(); }
-    app.innerHTML = '<a class="zpet" href="#/">‹ Zpět</a><span class="stitek">' + K.nazev + '</span><div class="skore">' + K.dobre + " / " + n + '</div>' +
+    app.innerHTML = '<span class="stitek">' + K.nazev + '</span><div class="skore">' + K.dobre + " / " + n + '</div>' +
       '<p class="veta">' + (p === 100 ? "Bez jediné chyby." : "To je " + p + " %. Chyby najdeš níž i v části Opakuj chyby.") + '</p>' +
       '<div class="mrizka2"><button class="tl hlavni" id="znovu">Další kolo</button><a class="tl" href="#/">Na úvod</a></div>' +
       (K.chybne.length ? '<h2>Co se nepovedlo</h2>' + K.chybne.map(function (o) {

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="../css/uvod.css?v=5">
-  <link rel="stylesheet" href="../css/appka.css?v=11">
+  <link rel="stylesheet" href="../css/appka.css?v=12">
   <script defer src="../js/mereni.js"></script>
 </head>
 <body>
@@ -54,7 +54,7 @@
       const kresli = () => {
       $("vysledky").textContent = ""; $("svetla").textContent = "";
       /* ivt, fyzika a chemie ukládají { umim: { id: 1 }, nejlepsi: procenta z testu } */
-      const APKY = [["Informatika", "Python", "aprendo-ivt-python-v1", "#4fc3d4"], ["Fyzika", "Teplo a plyny", "aprendo-fyzika-teplo-v1", "#9dbbff"], ["Chemie", "Reakce a rovnováha", "aprendo-chemie-reakce-v1", "#7be0a0"]];
+      const APKY = [["Informatika", "Python", "aprendo-ivt-python-v1", "#41d3cb"], ["Fyzika", "Teplo a plyny", "aprendo-fyzika-teplo-v1", "#98a0ff"], ["Chemie", "Reakce a rovnováha", "aprendo-chemie-reakce-v1", "#7be0a0"]];
       let umim = 0; const testy = [];
       const radky = APKY.map(([predmet, nazev, klic, barva]) => {
         let s = {}; try { s = JSON.parse(localStorage.getItem(klic)) || {}; } catch (e) { /* nic */ }

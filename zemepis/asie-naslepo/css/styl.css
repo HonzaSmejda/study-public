@@ -5,7 +5,7 @@
   --text: #1d2430;
   --text-2: #5b6575;
   --okraj: #dcd8cc;
-  --akcent: #c2410c;          /* oranžovo-cihlová – tlačítka, odkazy, vybraný objekt */
+  --akcent: var(--predmet-odkaz, #c2410c);          /* oranžovo-cihlová – tlačítka, odkazy, vybraný objekt */
   --akcent-text: #ffffff;
   --ok: #2e7d32;
   --ok-svetla: #e3f1e4;
@@ -34,7 +34,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="svetle"]) {
     --pozadi: #14181f; --plocha: #1d232c; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
-    --akcent: #fb8c4b; --akcent-text: #14181f; --ok: #66bb6a; --ok-svetla: #1f3322; --chyba: #ef5350; --chyba-svetla: #3a1f1f;
+    --akcent: var(--predmet-odkaz, #fb8c4b); --akcent-text: #14181f; --ok: #66bb6a; --ok-svetla: #1f3322; --chyba: #ef5350; --chyba-svetla: #3a1f1f;
     --varovani: #ffb74d; --varovani-svetla: #3a2e17; --cil: #ffa726; --vazba: #ce93d8; --trasa: #cfd8dc; --pin: #455a64; --navic: #7d8592;
     --more: #1b2b3a; --pevnina: #2c3138; --hranice: #6b6355; --sit: #22364a; --reka: #5c9bd6; --reka-svetla: #3d6a94; --halo: #14181f;
     color-scheme: dark;
@@ -42,7 +42,7 @@
 }
 :root[data-tema="tmave"] {
   --pozadi: #14181f; --plocha: #1d232c; --text: #e8ebf0; --text-2: #a3acb9; --okraj: #2e3642;
-  --akcent: #fb8c4b; --akcent-text: #14181f; --ok: #66bb6a; --ok-svetla: #1f3322; --chyba: #ef5350; --chyba-svetla: #3a1f1f;
+  --akcent: var(--predmet-odkaz, #fb8c4b); --akcent-text: #14181f; --ok: #66bb6a; --ok-svetla: #1f3322; --chyba: #ef5350; --chyba-svetla: #3a1f1f;
   --varovani: #ffb74d; --varovani-svetla: #3a2e17; --cil: #ffa726; --vazba: #ce93d8; --trasa: #cfd8dc; --pin: #455a64; --navic: #7d8592;
   --more: #1b2b3a; --pevnina: #2c3138; --hranice: #6b6355; --sit: #22364a; --reka: #5c9bd6; --reka-svetla: #3d6a94; --halo: #14181f;
   color-scheme: dark;
@@ -88,7 +88,7 @@ button, .tlacitko { font: inherit; font-weight: 600; border: 1px solid var(--okr
   padding: 10px 16px; border-radius: var(--radius); cursor: pointer; min-height: 44px; }
 button:hover { border-color: var(--akcent); }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
-.hlavni { background: var(--akcent); color: var(--akcent-text); border-color: var(--akcent); }
+.hlavni { background: var(--predmet, var(--akcent)); color: var(--na-predmetu, var(--akcent-text)); border-color: var(--predmet, var(--akcent)); }
 button:disabled { opacity: 0.5; cursor: default; }
 
 /* čipy kategorií */

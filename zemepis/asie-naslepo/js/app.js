@@ -102,7 +102,8 @@ async function spust() {
       '<div class="karta vazba-chyba"><h2>Mapu se nepodařilo načíst</h2><p>Zkontroluj připojení k internetu a obnov stránku.</p></div>';
     return;
   }
-  document.getElementById('tlacitko-nastaveni').addEventListener('click', () => otevriNastaveni(ctx, zobraz));
+  ctx.otevriNastaveni = () => otevriNastaveni(ctx, zobraz);   // tlačítko je na začátku (stranky/start.js), mimo Aprendo i v liště
+  document.getElementById('tlacitko-nastaveni')?.addEventListener('click', ctx.otevriNastaveni);
   window.addEventListener('hashchange', zobraz);
   zobraz();
 }

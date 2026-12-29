@@ -310,7 +310,7 @@
   }
 
   function domu() {
-    var h = "<h1>Literatura</h1><p class=\"veta\">" + esc(D.obdobi.map(function (o, i) { var t = o.kapitola === o.nazev ? o.nazev.toLowerCase() : o.kapitola; return (i && i === D.obdobi.length - 1 ? "a " : "") + t; }).join(", ").replace(", a ", " a ")) + ". Jen klikání, nic se nepíše.</p>";
+    var h = "<span class=\"stitek\">Čeština</span><h1>Literatura</h1><p class=\"veta\">" + esc(D.obdobi.map(function (o, i) { var t = o.kapitola === o.nazev ? o.nazev.toLowerCase() : o.kapitola; return (i && i === D.obdobi.length - 1 ? "a " : "") + t; }).join(", ").replace(", a ", " a ")) + ". Jen klikání, nic se nepíše.</p>";
     h += osa();
     h += "<h2>Kapitoly</h2><ul class=\"karty\">";
     D.obdobi.forEach(function (o) {
@@ -333,7 +333,7 @@
   function strankaObdobi(oid) {
     var o = obdobi(oid); if (!o) return domu();
     var jinyNazev = o.kapitola !== o.nazev;
-    var h = '<a class="zpet" href="#/">← Časová osa</a><p class="stitek">' + esc((jinyNazev ? o.nazev + " · " : "") + o.roky) + "</p><h1>" + esc(o.kapitola) + '</h1><p class="veta">' + esc(o.kratceKapitoly || o.kratce) + "</p>";
+    var h = '<p class="stitek">' + esc((jinyNazev ? o.nazev + " · " : "") + o.roky) + "</p><h1>" + esc(o.kapitola) + '</h1><p class="veta">' + esc(o.kratceKapitoly || o.kratce) + "</p>";
     h += '<a class="tl hlavni siroke" href="#/procvicovani/obdobi-' + oid + '">Procvičit ' + (jinyNazev ? "kapitolu" : "celé období") + "</a>";
     if (jinyNazev) h += '<p class="mala">Z období ' + esc(o.nazev.toLowerCase()) + " se učíš jen Komenského. Doba a znaky období jsou níž jako pozadí.</p>";
     var hk = '';
@@ -367,7 +367,7 @@
   function hlavickaAutora(id, krok) {
     var a = autor(id), o = obdobi(a.obdobi), n = kroky(id), st = stavAutora(id);
     var nazvy = n === 4 ? ["Seznam se", "Doplň", "Poznej", "Rozbor"] : ["Seznam se", "Procvič"];
-    var h = '<a class="zpet" href="#/obdobi/' + o.id + '">← ' + esc(o.kapitola) + "</a>";
+    var h = '<a class="zpet" href="#/obdobi/' + o.id + '">‹ ' + esc(o.kapitola) + "</a>";
     h += '<p class="stitek">' + esc(a.zeme) + (zivotRoky(a) ? " · " + zivotRoky(a) : "") + "</p><h1>" + esc(a.jmeno) + "</h1>";
     h += '<nav class="kroky' + (n === 2 ? " dva" : "") + '">' + nazvy.map(function (nz, i) {
       var k = i + 1;
@@ -468,7 +468,7 @@
 
   function test(rozsah) {
     if (!rozsah) {
-      var h = '<a class="zpet" href="#/">← Časová osa</a><h1>Test</h1><p class="veta">15 otázek jako v písemce. Výsledek a vysvětlení uvidíš až na konci.</p><div class="karty" style="display:grid;gap:10px">';
+      var h = '<h1>Test</h1><p class="veta">15 otázek jako v písemce. Výsledek a vysvětlení uvidíš až na konci.</p><div class="karty" style="display:grid;gap:10px">';
       h += '<a class="tl hlavni siroke" href="#/test/vse">Všechny kapitoly</a>';
       D.obdobi.forEach(function (o) { h += '<a class="tl siroke" href="#/test/' + o.id + '">' + esc(o.kapitola) + "</a>"; });
       app.innerHTML = h + "</div>";
@@ -481,14 +481,14 @@
 
   function chyby() {
     if (!S.chyby.length) {
-      app.innerHTML = '<a class="zpet" href="#/">← Časová osa</a><h1>Chyby</h1><p class="veta">Zatím žádné. Co pokazíš v lekci, procvičování nebo testu, objeví se tady. Když to tu pak dáš správně, zmizí to.</p>';
+      app.innerHTML = '<h1>Chyby</h1><p class="veta">Zatím žádné. Co pokazíš v lekci, procvičování nebo testu, objeví se tady. Když to tu pak dáš správně, zmizí to.</p>';
       return;
     }
     spustKviz({ otazky: zamichat(S.chyby).slice(0, 12), nadpis: "Opakování chyb", zpet: "#/", rezim: "chyby" });
   }
 
   function tahak() {
-    var h = '<a class="zpet neprint" href="#/">← Časová osa</a><h1>Tahák</h1><p class="veta neprint">Celá látka na jedné stránce. <button class="tl" onclick="window.print()" style="min-height:36px;padding:4px 12px">Vytisknout</button></p>';
+    var h = '<h1>Tahák</h1><p class="veta neprint">Celá látka na jedné stránce. <button class="tl" onclick="window.print()" style="min-height:36px;padding:4px 12px">Vytisknout</button></p>';
     D.obdobi.forEach(function (o) {
       h += "<h2>" + esc(o.kapitola) + ' <span class="mala">' + esc((o.kapitola !== o.nazev ? o.nazev + ", " : "") + o.roky) + "</span></h2><p class=\"mala\">" + esc(o.znaky.slice(0, 4).join(" · ")) + "</p>";
       h += '<div style="overflow-x:auto"><table class="tahak-tab"><thead><tr><th>Autor</th><th>Díla</th></tr></thead><tbody>';
@@ -501,6 +501,13 @@
     });
     app.innerHTML = h;
   }
+
+  /* Co se ukládá až na konci (test, krok lekce), by odchodem uprostřed zmizelo. Ptá se js/navigace.js. */
+  window.aprendoRozdelano = function () {
+    if (dopl && dopl.i > 0 && dopl.i < dopl.mezery.length) return "Doplňování není dokončené. Máš " + dopl.i + " z " + dopl.mezery.length + " a příště začneš znovu.";
+    var n = kviz && (kviz.test || kviz.hotovo) && kviz.i < kviz.otazky.length ? kviz.odpovedi.length : 0;
+    return n ? (kviz.test ? "Test není dokončený" : "Tenhle krok není dokončený") + ". Máš " + n + " z " + kviz.otazky.length + " a výsledek se neuloží." : "";
+  };
 
   /* ---------- směrování ---------- */
   function route() {

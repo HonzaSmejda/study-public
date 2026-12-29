@@ -89,6 +89,10 @@ export function vykresli(el, ctx) {
     uklid();
     const t = sestav(ctx);
     let odevzdano = false;
+    // rozepsaný test se nikam neukládá: před odchodem se zeptá js/navigace.js
+    window.aprendoRozdelano = () => (!odevzdano && el.querySelector('.tl-odevzdat')
+      && [...el.querySelectorAll('input')].some((i) => (i.type === 'radio' ? i.checked : i.value.trim()))
+      ? 'Test není odevzdaný. Co máš vyplněné, se neuloží.' : '');
     const vstupMapy = (prefix, objekty) => objekty.map((o, i) => `
       <label class="radek-popis" data-cast="${prefix}" data-i="${i}"><span class="cislo">${i + 1}.</span>
         <input type="text" data-cast="${prefix}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
