@@ -1,0 +1,4 @@
+# Ověřené plané poplachy: veřejný webový klíč Firebase (má být ve stránce) a název klíče v localStorage.
+0d76572326f25be5cf7c4ab72033e0956f904b6c:js/firebase-config.js:gcp-api-key:5
+8f08f260e14154266590bdc713175d31004f4115:spanelstina/slovicka/index.html:generic-api-key:711
+ede40257c409e4064dfb61900fc56661183f23d5:js/firebase-config.js:gcp-api-key:5
