@@ -236,7 +236,9 @@ export async function pripoj(uid, profil) {
 /* Tohle všechno patří jen tomu, kdo je v prohlížeči přihlášený, a při odhlášení nebo při cizím účtu se uklidí:
    postup v aplikacích, body, ukazatel „Kde jsem skončil“ (js/domu.js) a dny pro Statistiky (js/mereni.js). */
 const KLIC_POSLEDNI = "aprendo-naposledy", KLIC_DNY = "aprendo-dny-v1";
-function uklidPostup() { [...Object.keys(KLICE), KLIC_BODU, KLIC_POSLEDNI, KLIC_DNY].forEach(smaz); }
+/* odpovědi u vytvořených sad (sada/prehravac.js) */
+function uklidSady() { try { Object.keys(localStorage).filter(k => k.startsWith("aprendo-sada-")).forEach(smaz); } catch (e) { /* bez úložiště */ } }
+function uklidPostup() { [...Object.keys(KLICE), KLIC_BODU, KLIC_POSLEDNI, KLIC_DNY].forEach(smaz); uklidSady(); }
 
 /* Odhlášení uklidí postup z prohlížeče, aby ho na společném počítači nedostal někdo další. */
 export async function odhlas() {
@@ -246,15 +248,25 @@ export async function odhlas() {
   await U.signOut(auth);
 }
 
+/* Procvičování vytvořená z fotek leží na serveru tvorby, ne ve Firebase. Když je nejde smazat, účet se nesmaže,
+   ať po něm na serveru nic nezbude. 404 a 405: server bez mazání všeho (starší verze) nebo nic nemá. */
+async function smazTvorby() {
+  if (!(await import("./tvorba-config.js")).SERVER) return;
+  try { await (await import("./tvorba.js")).server("/tvorby", { method: "DELETE" }); }
+  catch (e) { if (e.stav !== 404 && e.stav !== 405) throw e; }
+}
+
 export async function smazUcet() {
   const { U, F, auth, db } = await firebase();
   const uid = auth.currentUser.uid;
+  await smazTvorby();
   if (TRIDY) await (await import("./tridy.js")).opustVsechny();
   await F.deleteDoc(F.doc(db, "postup", uid));
   await F.deleteDoc(F.doc(db, "profily", uid));
   await U.deleteUser(auth.currentUser);
   smaz(KLIC_UCTU);
   smaz(KLIC_BODU);
+  uklidSady();
 }
 
 /* ---------- v aplikacích: <script type="module" src="../../js/ucet.js" data-aplikace> ---------- */
