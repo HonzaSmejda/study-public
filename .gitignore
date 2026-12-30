@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env*
+.dev.vars*
+!.env.example
+!.dev.vars.example
+*.pem
+*service-account*.json

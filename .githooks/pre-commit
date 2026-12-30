@@ -1,0 +1,4 @@
+#!/bin/sh
+# Zapnutí jednou v každém klonu: git config core.hooksPath .githooks
+command -v gitleaks >/dev/null || { echo "Chybí gitleaks (https://github.com/gitleaks/gitleaks), commit zastaven."; exit 1; }
+exec gitleaks protect --staged --redact --no-banner
