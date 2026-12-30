@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Moje procvičování – Aprendo</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/ikona-180.png">
+  <link rel="stylesheet" href="../css/navigace.css">
+  <link rel="stylesheet" href="styl.css">
+  <script defer src="../js/mereni.js"></script>
+</head>
+<body>
+  <main id="app" tabindex="-1"><p>Načítám…</p></main>
+  <script type="module">
+    import { server, tvorbaZapnuta } from "../js/tvorba.js";
+    const hlaska = t => { document.getElementById("app").innerHTML = '<p></p><p><a href="../moje/">Zpět na Moje procvičování</a></p>'; document.querySelector("#app p").textContent = t; };
+    try {
+      if (!tvorbaZapnuta()) throw new Error("Tady se musíš nejdřív přihlásit.");
+      const sada = await server("/tvorby/" + encodeURIComponent(new URLSearchParams(location.search).get("id") || ""));
+      window.SADA = sada;
+      document.documentElement.dataset.predmet = sada.barva;
+      document.title = sada.rozbor.nazev + " – Aprendo";
+      const nav = document.createElement("script");
+      nav.src = "../js/navigace.js"; nav.dataset.nazev = sada.rozbor.nazev;
+      nav.onload = () => import("./prehravac.js");
+      document.body.prepend(nav);
+    } catch (e) { hlaska(e.message); }
+  </script>
+</body>
+</html>

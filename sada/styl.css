@@ -1,0 +1,32 @@
+/* Přehrávač vygenerovaných procvičování. Barvy předmětu dodává navigace.css (--predmet…). */
+:root{--pozadi:#f6f4ee;--plocha:#fff;--plocha-2:#efece3;--text:#1d2430;--text-2:#5b6575;--okraj:#dcd8cc;--dobre:#1f7a4d;--dobre-j:#dcf1e5;--spatne:#b3382f;--spatne-j:#f9e1de;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pozadi:#14181f;--plocha:#1d232c;--plocha-2:#252c37;--text:#e8ebf0;--text-2:#a3acb9;--okraj:#2e3642;--dobre:#6fd3a6;--dobre-j:#15332a;--spatne:#f09186;--spatne-j:#3a211f;color-scheme:dark}}
+:root[data-theme="dark"]{--pozadi:#14181f;--plocha:#1d232c;--plocha-2:#252c37;--text:#e8ebf0;--text-2:#a3acb9;--okraj:#2e3642;--dobre:#6fd3a6;--dobre-j:#15332a;--spatne:#f09186;--spatne-j:#3a211f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--pozadi);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+main{max-width:720px;margin:0 auto;padding:18px 16px 96px;outline:none}
+h1{font:700 2rem/1.15 "Source Serif 4",Georgia,serif;margin:4px 0 8px}h2{font-size:1.05rem;margin:26px 0 10px}a{color:var(--predmet-odkaz)}
+.mala{font-size:.85rem;color:var(--text-2)}.stitek{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--predmet-odkaz)}
+.karta{display:block;background:var(--plocha);border:1px solid var(--okraj);border-radius:10px;padding:14px;margin:10px 0;color:var(--text);text-decoration:none}a.karta:hover{border-color:var(--predmet)}
+.karta strong{display:block}.pruh{height:6px;border-radius:9px;background:var(--plocha-2);overflow:hidden;margin-top:8px}.pruh i{display:block;height:100%;background:var(--predmet)}
+.mrizka{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mrizka .karta{margin:0}
+.kroky{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:14px 0 18px}.kroky a{border:1px solid var(--okraj);border-radius:10px;background:var(--plocha);padding:8px 2px;text-align:center;font-size:.76rem;font-weight:600;text-decoration:none;color:var(--text-2);line-height:1.2}
+.kroky a[aria-current]{border-color:var(--predmet);background:var(--predmet-jemna);color:var(--text)}
+button,.tl{font:inherit;color:inherit;cursor:pointer}
+.tl{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:10px 0;padding:10px 16px;border-radius:10px;border:1px solid var(--okraj);background:var(--plocha);font-weight:600;text-decoration:none;color:var(--text)}
+.tl.hlavni{background:var(--predmet);border-color:var(--predmet);color:var(--na-predmetu)}
+.moznost{display:block;width:100%;text-align:left;min-height:50px;padding:12px 14px;margin:8px 0;border:1px solid var(--okraj);border-radius:10px;background:var(--plocha);line-height:1.35}
+.moznost:disabled{cursor:default;color:var(--text)}.moznost.ok{background:var(--dobre-j);border-color:var(--dobre)}.moznost.ne{background:var(--spatne-j);border-color:var(--spatne)}.moznost.vyb{border-color:var(--predmet);background:var(--predmet-jemna)}
+.otazka{font-size:1.12rem;font-weight:600;margin:6px 0 12px}.uryvek{font-family:"Source Serif 4",Georgia,serif;border-left:4px solid var(--predmet);background:var(--plocha);padding:10px 14px;margin:0 0 12px;border-radius:8px}
+.vysledek{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--plocha);border:1px solid var(--okraj)}.vysledek.ok{border-color:var(--dobre)}.vysledek.ne{border-color:var(--spatne)}
+.navic{display:inline-block;font-size:.72rem;font-weight:700;border:1px dashed var(--okraj);border-radius:99px;padding:1px 8px;color:var(--text-2);margin-bottom:6px}
+.dopl{background:var(--plocha);border:1px solid var(--okraj);border-radius:10px;padding:14px;line-height:2}
+.mez{display:inline-block;min-width:56px;border-bottom:2px solid var(--okraj);text-align:center;font-weight:700;padding:0 4px;color:var(--text-2)}.mez.akt{border-color:var(--predmet);background:var(--predmet-jemna);color:var(--text)}.mez.ok{color:var(--dobre);border-color:var(--dobre)}.mez.ne{color:var(--spatne);border-color:var(--spatne)}
+.banka{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--pozadi);border-top:1px solid var(--okraj);padding:10px 0;max-height:40vh;overflow:auto}
+.cip{min-height:42px;padding:6px 14px;border-radius:99px;border:1px solid var(--okraj);background:var(--plocha);font-weight:600}.cip.ne{border-color:var(--spatne);background:var(--spatne-j)}
+pre{background:var(--plocha-2);border-radius:10px;padding:12px;overflow-x:auto;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:normal}
+table{width:100%;border-collapse:collapse;background:var(--plocha);font-size:.9rem}td{border:1px solid var(--okraj);padding:8px;vertical-align:top}
+.zl{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}.zl>span+span{border-top:1px solid currentColor}.zl>span{padding:0 3px}
+.graf{display:block;width:100%;max-width:150px}.grafy{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grafy .moznost{margin:0}
+.nahlas{background:none;border:0;padding:10px 0;text-decoration:underline;color:var(--text-2);font-size:.82rem}
+@media print{.tl,.kroky,.nahlas{display:none}body{background:#fff;color:#000}}

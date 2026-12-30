@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vytvořit procvičování – Aprendo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#142228">
+  <link rel="icon" href="../img/ikona-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/uvod.css?v=5">
+  <link rel="stylesheet" href="../css/appka.css?v=12">
+  <script defer src="../js/mereni.js"></script>
+  <style>
+    .vyber{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:34px 20px;border:2px dashed rgb(255 255 255/.45);border-radius:24px;background:none;color:var(--text);font:inherit;cursor:pointer}
+    .vyber strong{font-size:1.5rem;line-height:1.1}.vyber span{color:var(--text-2)}
+    .mrizka{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .foto{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#222}
+    .foto img{width:100%;height:100%;object-fit:cover;display:block}
+    .foto button{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;cursor:pointer}
+    .foto.pridej{display:grid;place-items:center;border:2px dashed rgb(255 255 255/.45);background:none;color:var(--led);font-size:2.2rem;cursor:pointer}
+    .rada{margin:6px 2px 16px;color:var(--text-2)}
+    #obsah .tl.svetlo{width:100%}
+  </style>
+</head>
+<body>
+  <div class="ulice" aria-hidden="true"></div>
+  <canvas class="kapky" aria-hidden="true"></canvas>
+  <main>
+    <h1 class="velky-nadpis">Vytvořit procvičování</h1>
+    <section class="strana-prazdna sklo" id="stav"><strong>Chvilku…</strong></section>
+    <div id="obsah" hidden>
+      <input type="file" id="soubor" accept="image/*" multiple hidden>
+      <button class="vyber" id="vyber" type="button"><strong>Vybrat z galerie</strong><span>Stránky sešitu, učebnice nebo tabule z jednoho tématu</span></button>
+      <div class="mrizka" id="mrizka" hidden></div>
+      <p class="rada">Foť stránku celou a zřetelně, bez obličejů. Fotky zpracuje AI od firmy Anthropic a po vytvoření se smažou.</p>
+      <button class="tl svetlo velke" id="start" type="button" hidden></button>
+    </div>
+  </main>
+  <script src="../js/ulice.js"></script>
+  <script type="module" src="../js/shell.js"></script>
+  <script type="module">
+    import { server, tvorbaZapnuta } from "../js/tvorba.js";
+    import { toast } from "../js/shell.js";
+    const $ = id => document.getElementById(id), fotky = [];
+    const hlaska = (nadpis, text = "") => { $("stav").hidden = false; $("obsah").hidden = true; $("stav").replaceChildren(Object.assign(document.createElement("strong"), { textContent: nadpis }), Object.assign(document.createElement("p"), { textContent: text })); };
+
+    /* zmenší fotku v telefonu; překreslením zmizí i poloha a další údaje o snímku */
+    async function zmensi(soubor) {
+      const img = new Image(), url = URL.createObjectURL(soubor);
+      img.src = url; await img.decode();
+      const m = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * m); c.height = Math.round(img.naturalHeight * m);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      return c.toDataURL("image/jpeg", .82);
+    }
+    function vykresli() {
+      const m = $("mrizka"), n = fotky.length;
+      m.hidden = !n; $("vyber").hidden = !!n; $("start").hidden = !n;
+      $("start").textContent = n === 1 ? "Vytvořit z 1 fotky" : "Vytvořit z " + n + " fotek";
+      m.replaceChildren(...fotky.map((src, i) => {
+        const d = document.createElement("div"), img = document.createElement("img"), x = document.createElement("button");
+        d.className = "foto"; img.src = src; img.alt = "Fotka " + (i + 1);
+        x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Odebrat fotku"); x.onclick = () => { fotky.splice(i, 1); vykresli(); };
+        d.append(img, x); return d;
+      }));
+      if (n && n < 15) { const p = document.createElement("button"); p.type = "button"; p.className = "foto pridej"; p.textContent = "+"; p.setAttribute("aria-label", "Přidat další"); p.onclick = () => $("soubor").click(); m.append(p); }
+    }
+    $("vyber").onclick = () => $("soubor").click();
+    $("soubor").onchange = async e => {
+      const nove = [...e.target.files]; e.target.value = "";
+      for (const f of nove) {
+        if (fotky.length >= 15) { toast("Nejvýš 15 fotek najednou."); break; }
+        try { fotky.push(await zmensi(f)); vykresli(); } catch (x) { toast("Jednu fotku se nepodařilo otevřít."); }
+      }
+    };
+    $("start").onclick = async () => {
+      $("start").disabled = true; $("start").textContent = "Posílám fotky…";
+      try {
+        await server("/tvorby", { method: "POST", body: JSON.stringify({ fotky: fotky.map(f => ({ typ: "image/jpeg", data: f.split(",")[1] })) }) });
+        location.href = "../moje/";
+      } catch (e) { toast(e.message); $("start").disabled = false; vykresli(); }
+    };
+
+    if (!tvorbaZapnuta()) hlaska("Tvorba se teprve chystá", "Až ji spustíme, vytvoříš si tady procvičování z fotek.");
+    else server("/tvorby").then(() => { $("stav").hidden = true; $("obsah").hidden = false; }, e => {
+      if (e.stav === 403) hlaska("Tvorba se teprve chystá", "Zatím ji zkoušíme.");
+      else hlaska("Teď to nejde", e.message);
+    });
+  </script>
+</body>
+</html>

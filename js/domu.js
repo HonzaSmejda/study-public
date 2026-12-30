@@ -2,6 +2,7 @@
    Nová ukázka = nová položka v PREDMETY: jednotlivá procvičování se ukážou až po rozbalení předmětu. */
 import { prihlasen } from "./ucet.js";
 import { toast } from "./shell.js";
+import { tvorbaZapnuta } from "./tvorba.js";
 
 /* [id předmětu (barva v css/appka.css), kresba z img/predmety.svg, název, [[adresa, název, popis]]] */
 const PREDMETY = [
@@ -61,9 +62,10 @@ function ukazPosledni() {
 ukazPosledni();
 addEventListener("pageshow", ukazPosledni);   // návrat tlačítkem Zpět
 
-/* Vytvořit procvičování: tvorba zatím nefunguje, hostovi se nejdřív nabídne účet */
+/* Vytvořit procvičování: hostovi se nejdřív nabídne účet. Když tvorba ještě neběží, jen hláška. */
 if (prihlasen()) for (const tvorba of document.querySelectorAll(".tvorba")) {
   const host = tvorba.querySelector(".host-jen"); if (host) host.hidden = true;
+  if (tvorbaZapnuta()) { tvorba.href = "tvorba/"; continue; }
   tvorba.href = "#";
   tvorba.addEventListener("click", e => { e.preventDefault(); toast("Tvorba procvičování se teprve chystá."); });
 }

@@ -20,7 +20,8 @@
   <main>
     <div id="obsah" hidden>
     <h1 class="velky-nadpis">Moje procvičování</h1>
-    <section class="strana-prazdna sklo">
+    <div class="moje-seznam" id="seznam"></div>
+    <section class="strana-prazdna sklo" id="prazdno">
       <strong>Zatím tu nic není</strong>
       <p>Až půjde vytvářet vlastní procvičování, najdeš je tady, od posledního použitého.</p>
     </section>
@@ -40,10 +41,41 @@
   <script type="module">
     import { prihlasen } from "../js/ucet.js";
     import { toast } from "../js/shell.js";
-    if (!prihlasen()) document.getElementById("host").hidden = false;
+    import { server, tvorbaZapnuta } from "../js/tvorba.js";
+    const $ = id => document.getElementById(id);
+    const BARVY = { cestina: "#ffd23d", zemepis: "#ff9a45", spanelstina: "#d09bff", fyzika: "#98a0ff", ivt: "#41d3cb", chemie: "#7be0a0", dejepis: "#ff857c", anglictina: "#ff9bc8", matematika: "#7cbcff", biologie: "#bfdc62", nemcina: "#dfb48c" };
+    const udelej = (tag, trida, text) => Object.assign(document.createElement(tag), { className: trida || "", textContent: text || "" });
+    let casovac;
+
+    function karta(t) {
+      const d = udelej("div", "pc"); d.style.setProperty("--b", BARVY[t.predmet] || "#c3ced3");
+      const a = udelej(t.stav === "hotovo" ? "a" : "div", "pc-hl"); if (t.stav === "hotovo") a.href = "../sada/?id=" + encodeURIComponent(t.id);
+      const text = udelej("span", "pc-t");
+      const nadpis = t.stav === "hotovo" ? t.nazev : t.stav === "vyrabim" ? "Připravuje se" : "Nepovedlo se";
+      const pod = t.stav === "hotovo" ? [t.uloh + " otázek", t.zprava].filter(Boolean).join(". ") : t.stav === "vyrabim" ? t.krok + ". Appku můžeš zavřít." : t.zprava;
+      text.append(udelej("strong", "", nadpis), udelej("small", "", pod));
+      a.append(text);
+      const x = udelej("button", "pc-tri", "✕"); x.type = "button"; x.setAttribute("aria-label", "Smazat");
+      x.onclick = async () => {
+        if (!confirm("Smazat tohle procvičování?")) return;
+        try { await server("/tvorby/" + t.id, { method: "DELETE" }); nacti(); } catch (e) { toast(e.message); }
+      };
+      d.append(a, x); return d;
+    }
+    async function nacti() {
+      clearTimeout(casovac);
+      try {
+        const vse = await server("/tvorby");
+        $("seznam").replaceChildren(...vse.map(karta)); $("prazdno").hidden = vse.length > 0;
+        if (vse.some(t => t.stav === "vyrabim")) casovac = setTimeout(nacti, 5000);
+      } catch (e) { if (e.stav !== 403) { toast(e.message); casovac = setTimeout(nacti, 15000); } }
+    }
+
+    if (!prihlasen()) $("host").hidden = false;
     else {
-      document.getElementById("obsah").hidden = false;
-      document.getElementById("tvorba").addEventListener("click", e => { e.preventDefault(); toast("Tvorba procvičování se teprve chystá."); });
+      $("obsah").hidden = false;
+      if (tvorbaZapnuta()) { $("tvorba").href = "../tvorba/"; $("prazdno").querySelector("p").textContent = "Vytvoř si první z fotek zápisků."; nacti(); }
+      else $("tvorba").addEventListener("click", e => { e.preventDefault(); toast("Tvorba procvičování se teprve chystá."); });
     }
   </script>
 </body>
