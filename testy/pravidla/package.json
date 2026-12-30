@@ -1,0 +1,7 @@
+{
+  "name": "aprendo-pravidla",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "firebase emulators:exec --only firestore --project demo-aprendo \"node test.mjs\"" },
+  "devDependencies": { "@firebase/rules-unit-testing": "^5", "firebase": "^12", "firebase-tools": "^15" }
+}

@@ -7,8 +7,16 @@ export const tvorbaZapnuta = () => !!SERVER && prihlasen();
 export async function server(cesta, volby = {}) {
   const { auth } = await firebase();
   if (!auth.currentUser) throw Object.assign(new Error("Přihlas se znovu."), { stav: 401 });
-  const r = await fetch(SERVER + cesta, { ...volby, headers: { authorization: "Bearer " + await auth.currentUser.getIdToken() } });
+  const u = auth.currentUser;
+  /* Ověření e-mailu se do přihlášení propíše až po obnovení; bez toho by člověk čekal až hodinu. */
+  if (!u.emailVerified) await u.reload().catch(() => {});
+  let token = await u.getIdToken();
+  if (u.emailVerified && (await u.getIdTokenResult()).claims.email_verified !== true) token = await u.getIdToken(true);
+  const r = await fetch(SERVER + cesta, { ...volby, headers: { authorization: "Bearer " + token } });
   const telo = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(telo.chyba || "Server neodpověděl."), { stav: r.status });
+  if (!r.ok) {
+    const chyba = r.status === 403 && !u.emailVerified ? "Nejdřív ověř e-mail: na stránce Účet si nech poslat odkaz a klikni na něj." : telo.chyba || "Server neodpověděl.";
+    throw Object.assign(new Error(chyba), { stav: r.status });
+  }
   return telo;
 }
