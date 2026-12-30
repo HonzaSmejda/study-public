@@ -73,6 +73,10 @@
       <p class="email" id="kdo"></p>
       <div class="jz-cara" aria-hidden="true"></div>
       <div class="velka-tl">
+        <div id="overit" hidden>
+          <p class="tise">E-mail ještě není ověřený. Bez toho nepůjde tvořit procvičování z fotek.</p>
+          <button class="tl velke" id="poslatOvereni" type="button">Poslat ověřovací e-mail</button>
+        </div>
         <button class="tl velke" id="otevriJmeno" type="button">Změnit jméno</button>
         <button class="tl velke" id="otevriPostavicky" type="button">Změnit postavičku</button>
         <button class="tl velke plne" id="odhlasit" type="button">Odhlásit se</button>
@@ -165,6 +169,10 @@
       $("mojeAvatar").src = "../img/postavicky/" + profil.postavicka + ".svg";
       if (TRIDY && sessionStorage.getItem("aprendo-pozvanka")) { $("dal").textContent = "Pokračovat do třídy"; $("dal").href = "../tridy/"; }
       $("kdo").textContent = uzivatel.email;
+      /* účet s heslem si e-mail ověřuje odkazem; po kliknutí stačí stránku otevřít znovu */
+      const neovereny = () => !(maHeslo(uzivatel) && !uzivatel.emailVerified);
+      $("overit").hidden = neovereny();
+      if (!uzivatel.emailVerified) uzivatel.reload().then(() => { $("overit").hidden = neovereny(); }, () => {});
       $("mojeTridy").hidden = !TRIDY;
     }
     async function zmenProfil(zmena) { const novy = { ...profil, ...zmena }; await ulozProfil(novy); profil = novy; if (TRIDY) await (await import("../js/tridy.js")).prejmenujVeTridach(novy); }
@@ -265,7 +273,12 @@
               const jak = novy ? U.createUserWithEmailAndPassword : U.signInWithEmailAndPassword;
               const v = await jak(auth, email.value.trim(), heslo.value);
               vekZ = novy ? kolik : null; o.zavri();
-              delej(() => poPrihlaseni(v.user));
+              delej(async () => {
+                let poslano = false;
+                if (novy) try { await U.sendEmailVerification(v.user); poslano = true; } catch (e) { console.error(e); }
+                await poPrihlaseni(v.user);
+                if (poslano) rekni("Na " + v.user.email + " jsme poslali odkaz pro ověření e-mailu. Klikni na něj, koukni i do spamu.");
+              });
             } catch (e) { console.error(e); o.chyba(CHYBY[e.code] || "Něco se nepovedlo. Zkus to prosím znovu."); }
             $("dlgAno").disabled = false;
           }, novy ? "Vytvořit účet" : "Přihlásit se");
@@ -297,6 +310,10 @@
           }, "Uložit");
           pole.focus(); pole.select();
         };
+        $("poslatOvereni").onclick = () => delej(async () => {
+          await U.sendEmailVerification(auth.currentUser);
+          rekni("Na " + auth.currentUser.email + " jsme poslali odkaz. Klikni na něj a pak tuhle stránku načti znovu. Koukni i do spamu.");
+        });
         $("otevriPostavicky").onclick = () => {
           let nova = profil.postavicka;
           const mrizka = document.createElement("div"); mrizka.className = "dlg-vyber";
