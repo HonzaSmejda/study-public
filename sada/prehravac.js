@@ -44,7 +44,7 @@ function vysledek(box, ok, proc, omyl) {
 }
 function vyber(data) {
   return (box, hotovo, { test } = {}) => {
-    const q = data(), t = q.kod ? esc : h, spravne = q.moznosti[0];
+    const q = data(), t = q.kod ? escHtml : h, spravne = q.moznosti[0];
     if (q.html) box.append(...el("<div>" + q.html + "</div>").childNodes);
     else box.append(el(`<p class="otazka">${h(q.otazka)}</p>`));
     if (q.dano?.length) box.append(el(`<p class="mala">${q.dano.map(h).join(" · ")}</p>`));
