@@ -57,20 +57,13 @@
       text.append(udelej("strong", "", nadpis), udelej("small", "", pod));
       a.append(text);
       if (t.stav === "zastaveno") {
-        /* pokračování je vypnuté, dokud se neopraví příčina ceny; záznam k rozboru nic nestojí */
-        const zz = udelej("button", "tl svetlo", "Stáhnout záznam"); zz.type = "button"; zz.style.cssText = "margin-top:10px;background:#17130a;color:#fff";
-        let soubor;
-        zz.onclick = async () => {
-          if (soubor) {
-            if (navigator.canShare?.({ files: [soubor] })) return navigator.share({ files: [soubor] }).catch(() => {});
-            const u = URL.createObjectURL(soubor); Object.assign(document.createElement("a"), { href: u, download: soubor.name }).click(); return setTimeout(() => URL.revokeObjectURL(u), 60000);
-          }
-          zz.disabled = true;
-          try { soubor = new File([JSON.stringify(await server("/tvorby/" + t.id + "/zaznam"))], "zaznam-aprendo.txt", { type: "text/plain" }); zz.textContent = "Uložit soubor"; }
-          catch (e) { toast(e.message); }
-          zz.disabled = false;
+        /* placené pokračování je vypnuté, dokud se výroba neopraví; skládání z uloženého nic nestojí */
+        const sl = udelej("button", "tl svetlo", "Složit z hotového (zdarma)"); sl.type = "button"; sl.style.cssText = "margin-top:10px;background:#17130a;color:#fff";
+        sl.onclick = async () => {
+          sl.disabled = true;
+          try { await server("/tvorby/" + t.id + "/slozit", { method: "POST" }); nacti(); } catch (e) { toast(e.message); sl.disabled = false; }
         };
-        text.append(zz);
+        text.append(sl);
       }
       const x = udelej("button", "pc-tri", "✕"); x.type = "button"; x.setAttribute("aria-label", "Smazat");
       x.onclick = async () => {
