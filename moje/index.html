@@ -52,10 +52,19 @@
       const d = udelej("div", "pc"); d.style.setProperty("--b", BARVY[t.predmet] || "#c3ced3");
       const a = udelej(t.stav === "hotovo" ? "a" : "div", "pc-hl"); if (t.stav === "hotovo") a.href = "../sada/?id=" + encodeURIComponent(t.id);
       const text = udelej("span", "pc-t");
-      const nadpis = t.stav === "hotovo" ? t.nazev : t.stav === "vyrabim" ? "Připravuje se" : "Nepovedlo se";
+      const nadpis = t.stav === "hotovo" ? t.nazev : t.stav === "vyrabim" ? "Připravuje se" : t.stav === "zastaveno" ? "Zastavilo se" : "Nepovedlo se";
       const pod = t.stav === "hotovo" ? [t.uloh + " otázek", t.zprava].filter(Boolean).join(". ") : t.stav === "vyrabim" ? t.krok + ". Appku můžeš zavřít." : t.zprava;
       text.append(udelej("strong", "", nadpis), udelej("small", "", pod));
       a.append(text);
+      if (t.stav === "zastaveno") {
+        const dal = udelej("button", "tl svetlo", "Pokračovat"); dal.type = "button"; dal.style.cssText = "margin-top:10px;background:#17130a;color:#fff";
+        dal.onclick = async () => {
+          if (!confirm("Pokračovat? Hotové se znovu neplatí. Z kreditu se utratí nejvýš dalších 3,5 $.")) return;
+          dal.disabled = true;
+          try { await server("/tvorby/" + t.id + "/pokracovat", { method: "POST" }); nacti(); } catch (e) { toast(e.message); dal.disabled = false; }
+        };
+        text.append(dal);
+      }
       const x = udelej("button", "pc-tri", "✕"); x.type = "button"; x.setAttribute("aria-label", "Smazat");
       x.onclick = async () => {
         if (!confirm("Smazat tohle procvičování?")) return;
