@@ -57,17 +57,24 @@
       text.append(udelej("strong", "", nadpis), udelej("small", "", pod));
       a.append(text);
       if (t.stav === "zastaveno") {
-        const dal = udelej("button", "tl svetlo", "Pokračovat"); dal.type = "button"; dal.style.cssText = "margin-top:10px;background:#17130a;color:#fff";
-        dal.onclick = async () => {
-          if (!confirm("Pokračovat? Hotové se znovu neplatí. Z kreditu se utratí nejvýš dalších 3,5 $.")) return;
-          dal.disabled = true;
-          try { await server("/tvorby/" + t.id + "/pokracovat", { method: "POST" }); nacti(); } catch (e) { toast(e.message); dal.disabled = false; }
+        /* pokračování je vypnuté, dokud se neopraví příčina ceny; záznam k rozboru nic nestojí */
+        const zz = udelej("button", "tl svetlo", "Stáhnout záznam"); zz.type = "button"; zz.style.cssText = "margin-top:10px;background:#17130a;color:#fff";
+        let soubor;
+        zz.onclick = async () => {
+          if (soubor) {
+            if (navigator.canShare?.({ files: [soubor] })) return navigator.share({ files: [soubor] }).catch(() => {});
+            const u = URL.createObjectURL(soubor); Object.assign(document.createElement("a"), { href: u, download: soubor.name }).click(); return setTimeout(() => URL.revokeObjectURL(u), 60000);
+          }
+          zz.disabled = true;
+          try { soubor = new File([JSON.stringify(await server("/tvorby/" + t.id + "/zaznam"))], "zaznam-aprendo.txt", { type: "text/plain" }); zz.textContent = "Uložit soubor"; }
+          catch (e) { toast(e.message); }
+          zz.disabled = false;
         };
-        text.append(dal);
+        text.append(zz);
       }
       const x = udelej("button", "pc-tri", "✕"); x.type = "button"; x.setAttribute("aria-label", "Smazat");
       x.onclick = async () => {
-        if (!confirm("Smazat tohle procvičování?")) return;
+        if (!confirm(t.stav === "zastaveno" ? "Opravdu smazat? Přijdeš o všechnu zaplacenou práci." : "Smazat tohle procvičování?")) return;
         try { await server("/tvorby/" + t.id, { method: "DELETE" }); nacti(); } catch (e) { toast(e.message); }
       };
       d.append(a, x); return d;
